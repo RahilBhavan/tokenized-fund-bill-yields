@@ -1,0 +1,587 @@
+{
+  "sample": {
+    "start": "2021-01-04",
+    "end": "2026-03-31",
+    "weekday_rows": 1367
+  },
+  "target": {
+    "paper_sha256": "f98543e21976dace3fc50c02e872cd0a41cd0ae5af8c6b52d42f5c7ff524506a",
+    "horizon": 0,
+    "shock_usd_bn": 3.5,
+    "response_bp": -0.71,
+    "pass_band_bp": [
+      -1.42,
+      -0.355
+    ]
+  },
+  "baseline_gate": {
+    "status": "CLOSED",
+    "reason": "UNAVAILABLE",
+    "observed_baseline_bp": null,
+    "missing": [
+      "Study-vintage CoinMarketCap aggregate market caps",
+      "Study-vintage pair panel with the 12 Token Terminal substitutions",
+      "LSEG 3-month OIS announcement surprises",
+      "iMoneyNet daily MMF AUM and ETF.com short Treasury ETF flows",
+      "Published gold, dollar NEER, CESI, TGA and MCI series or exact source mappings"
+    ]
+  },
+  "public_proxy": {
+    "giv_details": {
+      "pairs_ever_active": 223,
+      "valid_calendar_days": 1912,
+      "median_active_pairs_on_valid_day": 89.0,
+      "pooled_median_growth_pp": 0.0,
+      "pooled_mad_pp": 0.10415594172261677,
+      "winsorized_active_pair_days": 35501
+    },
+    "market_cap_coverage": {
+      "USDT": {
+        "first_date": "2021-01-04",
+        "last_date": "2026-03-31",
+        "missing_days_after_first_observation": 0
+      },
+      "USDC": {
+        "first_date": "2021-01-04",
+        "last_date": "2026-03-31",
+        "missing_days_after_first_observation": 0
+      },
+      "TUSD": {
+        "first_date": "2021-01-04",
+        "last_date": "2026-03-31",
+        "missing_days_after_first_observation": 0
+      },
+      "BUSD": {
+        "first_date": "2021-01-04",
+        "last_date": "2026-03-31",
+        "missing_days_after_first_observation": 0
+      },
+      "FDUSD": {
+        "first_date": "2023-07-26",
+        "last_date": "2026-03-31",
+        "missing_days_after_first_observation": 0
+      },
+      "PYUSD": {
+        "first_date": "2023-08-21",
+        "last_date": "2026-03-31",
+        "missing_days_after_first_observation": 0
+      },
+      "RLUSD": {
+        "first_date": "2024-12-18",
+        "last_date": "2026-03-31",
+        "missing_days_after_first_observation": 0
+      }
+    },
+    "summary": {
+      "flow": {
+        "n": 1362,
+        "mean": 0.8809276998358593,
+        "sd": 1.738028867350076,
+        "min": -4.1787404444100344,
+        "max": 11.538685832330001
+      },
+      "giv5": {
+        "n": 1362,
+        "mean": 0.18570868637455581,
+        "sd": 0.5341656780856462,
+        "min": -2.0490265519895265,
+        "max": 2.502556062172318
+      },
+      "DGS3MO": {
+        "n": 1310,
+        "mean": 3.3727404580152673,
+        "sd": 2.096435962450745,
+        "min": 0.01,
+        "max": 5.63
+      },
+      "auction": {
+        "n": 1367,
+        "mean": 14.494824347549379,
+        "sd": 29.45100961355284,
+        "min": 0.0,
+        "max": 96.1363833
+      },
+      "tga": {
+        "n": 1314,
+        "mean": 653.4630981735161,
+        "sd": 292.99974416436635,
+        "min": 22.892,
+        "max": 1664.596
+      }
+    },
+    "unconditional_first_stage": {
+      "n": 1362,
+      "hac_lags": 1,
+      "usd_bn_per_giv_pp": 0.9952842093417023,
+      "hac_f": 46.65279135273597,
+      "r2": 0.09356904914345021,
+      "usd_bn_per_sd_giv": 0.5316466645709467
+    },
+    "impact_identity_max_abs_error_bp": 2.220446049250313e-16,
+    "impact_sensitivity_without_contemporaneous_3m_change": {
+      "n": 1154,
+      "first_date": "2021-01-11",
+      "last_date": "2026-03-31",
+      "hac_lags": 1,
+      "first_stage_usd_bn_per_giv_pp": 1.084021357978006,
+      "first_stage_hac_f": 61.354623616050866,
+      "response_bp_per_usd_bn": -0.15122325064636555,
+      "response_bp_per_3_5bn": -0.5292813772622794,
+      "se_bp_per_3_5bn": 0.36049880511040644
+    },
+    "local_projections": {
+      "0": {
+        "n": 1154,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-31",
+        "hac_lags": 1,
+        "first_stage_usd_bn_per_giv_pp": 1.0819401378223503,
+        "first_stage_hac_f": 61.247121210374594,
+        "response_bp_per_usd_bn": null,
+        "response_bp_per_3_5bn": null,
+        "se_bp_per_3_5bn": null,
+        "reason": "OUTCOME_SPANNED_BY_CONTROLS"
+      },
+      "1": {
+        "n": 1096,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-30",
+        "hac_lags": 2,
+        "first_stage_usd_bn_per_giv_pp": 1.0387664166230475,
+        "first_stage_hac_f": 43.49115553043862,
+        "response_bp_per_usd_bn": -0.13892257674154657,
+        "response_bp_per_3_5bn": -0.486229018595413,
+        "se_bp_per_3_5bn": 0.4289874369937928
+      },
+      "2": {
+        "n": 1096,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-27",
+        "hac_lags": 3,
+        "first_stage_usd_bn_per_giv_pp": 1.0655697037022018,
+        "first_stage_hac_f": 37.57346234280517,
+        "response_bp_per_usd_bn": -0.18096638423747294,
+        "response_bp_per_3_5bn": -0.6333823448311553,
+        "se_bp_per_3_5bn": 0.6023865746871274
+      },
+      "3": {
+        "n": 1094,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-26",
+        "hac_lags": 4,
+        "first_stage_usd_bn_per_giv_pp": 1.0643691997393838,
+        "first_stage_hac_f": 33.969179939583285,
+        "response_bp_per_usd_bn": -0.27808211198838506,
+        "response_bp_per_3_5bn": -0.9732873919593477,
+        "se_bp_per_3_5bn": 0.8160565859014837
+      },
+      "4": {
+        "n": 1099,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-25",
+        "hac_lags": 5,
+        "first_stage_usd_bn_per_giv_pp": 1.0485252127244475,
+        "first_stage_hac_f": 30.72971701169122,
+        "response_bp_per_usd_bn": -0.44396984162955544,
+        "response_bp_per_3_5bn": -1.553894445703444,
+        "se_bp_per_3_5bn": 0.924627835329196
+      },
+      "5": {
+        "n": 1105,
+        "first_date": "2021-01-12",
+        "last_date": "2026-03-24",
+        "hac_lags": 6,
+        "first_stage_usd_bn_per_giv_pp": 1.0638875989816488,
+        "first_stage_hac_f": 31.256670559225185,
+        "response_bp_per_usd_bn": -0.5520828438565201,
+        "response_bp_per_3_5bn": -1.9322899534978202,
+        "se_bp_per_3_5bn": 1.0175432651571554
+      },
+      "6": {
+        "n": 1096,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-23",
+        "hac_lags": 7,
+        "first_stage_usd_bn_per_giv_pp": 1.0665806013207968,
+        "first_stage_hac_f": 28.277310045835968,
+        "response_bp_per_usd_bn": -0.731033888167109,
+        "response_bp_per_3_5bn": -2.5586186085848817,
+        "se_bp_per_3_5bn": 1.1972757052157696
+      },
+      "7": {
+        "n": 1095,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-20",
+        "hac_lags": 8,
+        "first_stage_usd_bn_per_giv_pp": 1.0808597248807672,
+        "first_stage_hac_f": 28.601857387030773,
+        "response_bp_per_usd_bn": -0.9206638226333667,
+        "response_bp_per_3_5bn": -3.222323379216783,
+        "se_bp_per_3_5bn": 1.3353754860974238
+      },
+      "8": {
+        "n": 1093,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-19",
+        "hac_lags": 9,
+        "first_stage_usd_bn_per_giv_pp": 1.0659569353525828,
+        "first_stage_hac_f": 26.82772672626775,
+        "response_bp_per_usd_bn": -0.9827843924186762,
+        "response_bp_per_3_5bn": -3.439745373465367,
+        "se_bp_per_3_5bn": 1.4792854024136897
+      },
+      "9": {
+        "n": 1096,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-18",
+        "hac_lags": 10,
+        "first_stage_usd_bn_per_giv_pp": 1.047811621241265,
+        "first_stage_hac_f": 26.122436164910603,
+        "response_bp_per_usd_bn": -1.0053503251315516,
+        "response_bp_per_3_5bn": -3.5187261379604307,
+        "se_bp_per_3_5bn": 1.7013715356401038
+      },
+      "10": {
+        "n": 1102,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-17",
+        "hac_lags": 11,
+        "first_stage_usd_bn_per_giv_pp": 1.0272910347593815,
+        "first_stage_hac_f": 24.37007460812135,
+        "response_bp_per_usd_bn": -0.9963771700314072,
+        "response_bp_per_3_5bn": -3.4873200951099252,
+        "se_bp_per_3_5bn": 1.8163832239870388
+      },
+      "11": {
+        "n": 1093,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-16",
+        "hac_lags": 12,
+        "first_stage_usd_bn_per_giv_pp": 1.0312740658048845,
+        "first_stage_hac_f": 23.35857975836345,
+        "response_bp_per_usd_bn": -1.1488825388539945,
+        "response_bp_per_3_5bn": -4.021088885988981,
+        "se_bp_per_3_5bn": 1.9663540542764153
+      },
+      "12": {
+        "n": 1092,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-13",
+        "hac_lags": 13,
+        "first_stage_usd_bn_per_giv_pp": 1.049879253568384,
+        "first_stage_hac_f": 23.23655703525807,
+        "response_bp_per_usd_bn": -1.1735580268396886,
+        "response_bp_per_3_5bn": -4.10745309393891,
+        "se_bp_per_3_5bn": 2.0688000870693317
+      },
+      "13": {
+        "n": 1089,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-12",
+        "hac_lags": 14,
+        "first_stage_usd_bn_per_giv_pp": 1.0445118092696537,
+        "first_stage_hac_f": 22.587721027404637,
+        "response_bp_per_usd_bn": -1.1416330809619248,
+        "response_bp_per_3_5bn": -3.995715783366737,
+        "se_bp_per_3_5bn": 2.2548310280239434
+      },
+      "14": {
+        "n": 1090,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-11",
+        "hac_lags": 15,
+        "first_stage_usd_bn_per_giv_pp": 1.01999202217871,
+        "first_stage_hac_f": 21.068982186314237,
+        "response_bp_per_usd_bn": -1.2592595514682536,
+        "response_bp_per_3_5bn": -4.407408430138887,
+        "se_bp_per_3_5bn": 2.491099135972699
+      },
+      "15": {
+        "n": 1099,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-10",
+        "hac_lags": 16,
+        "first_stage_usd_bn_per_giv_pp": 1.054304423040859,
+        "first_stage_hac_f": 21.83077580792509,
+        "response_bp_per_usd_bn": -1.1545128442847818,
+        "response_bp_per_3_5bn": -4.040794954996737,
+        "se_bp_per_3_5bn": 2.4128146001727107
+      },
+      "16": {
+        "n": 1087,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-09",
+        "hac_lags": 17,
+        "first_stage_usd_bn_per_giv_pp": 1.0406104238790728,
+        "first_stage_hac_f": 20.58655984694196,
+        "response_bp_per_usd_bn": -1.2143729645751946,
+        "response_bp_per_3_5bn": -4.2503053760131815,
+        "se_bp_per_3_5bn": 2.6052217646328164
+      },
+      "17": {
+        "n": 1088,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-06",
+        "hac_lags": 18,
+        "first_stage_usd_bn_per_giv_pp": 1.0665638266033992,
+        "first_stage_hac_f": 20.64368003754455,
+        "response_bp_per_usd_bn": -1.1660201520776257,
+        "response_bp_per_3_5bn": -4.08107053227169,
+        "se_bp_per_3_5bn": 2.545024994875053
+      },
+      "18": {
+        "n": 1085,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-05",
+        "hac_lags": 19,
+        "first_stage_usd_bn_per_giv_pp": 1.068322220040816,
+        "first_stage_hac_f": 20.772061571441846,
+        "response_bp_per_usd_bn": -1.1328158167525655,
+        "response_bp_per_3_5bn": -3.9648553586339794,
+        "se_bp_per_3_5bn": 2.5622230075516157
+      },
+      "19": {
+        "n": 1087,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-04",
+        "hac_lags": 20,
+        "first_stage_usd_bn_per_giv_pp": 1.0934577074499987,
+        "first_stage_hac_f": 22.376460380671876,
+        "response_bp_per_usd_bn": -1.3096874674027708,
+        "response_bp_per_3_5bn": -4.5839061359096975,
+        "se_bp_per_3_5bn": 2.5715945827473363
+      },
+      "20": {
+        "n": 1098,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-03",
+        "hac_lags": 21,
+        "first_stage_usd_bn_per_giv_pp": 1.0834728937561977,
+        "first_stage_hac_f": 21.861939218780087,
+        "response_bp_per_usd_bn": -1.4928222408048537,
+        "response_bp_per_3_5bn": -5.224877842816988,
+        "se_bp_per_3_5bn": 2.618070330093302
+      },
+      "21": {
+        "n": 1083,
+        "first_date": "2021-01-11",
+        "last_date": "2026-03-02",
+        "hac_lags": 22,
+        "first_stage_usd_bn_per_giv_pp": 1.077627780877811,
+        "first_stage_hac_f": 21.76711186207519,
+        "response_bp_per_usd_bn": -1.48455085314427,
+        "response_bp_per_3_5bn": -5.1959279860049445,
+        "se_bp_per_3_5bn": 2.734338857348331
+      },
+      "22": {
+        "n": 1083,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-27",
+        "hac_lags": 23,
+        "first_stage_usd_bn_per_giv_pp": 1.0630006685378623,
+        "first_stage_hac_f": 21.265710545990043,
+        "response_bp_per_usd_bn": -1.5852966760761713,
+        "response_bp_per_3_5bn": -5.5485383662666,
+        "se_bp_per_3_5bn": 2.8211290967553153
+      },
+      "23": {
+        "n": 1079,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-26",
+        "hac_lags": 24,
+        "first_stage_usd_bn_per_giv_pp": 1.064209217190657,
+        "first_stage_hac_f": 21.68944861433589,
+        "response_bp_per_usd_bn": -1.4703190557543546,
+        "response_bp_per_3_5bn": -5.1461166951402415,
+        "se_bp_per_3_5bn": 2.9031087449142863
+      },
+      "24": {
+        "n": 1087,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-25",
+        "hac_lags": 25,
+        "first_stage_usd_bn_per_giv_pp": 1.0413352826847726,
+        "first_stage_hac_f": 21.04570875583026,
+        "response_bp_per_usd_bn": -1.337896019864364,
+        "response_bp_per_3_5bn": -4.682636069525274,
+        "se_bp_per_3_5bn": 2.9232106429253277
+      },
+      "25": {
+        "n": 1088,
+        "first_date": "2021-01-12",
+        "last_date": "2026-02-24",
+        "hac_lags": 26,
+        "first_stage_usd_bn_per_giv_pp": 1.019745872263084,
+        "first_stage_hac_f": 20.10179493774668,
+        "response_bp_per_usd_bn": -1.3111282624853033,
+        "response_bp_per_3_5bn": -4.588948918698562,
+        "se_bp_per_3_5bn": 2.919966470889569
+      },
+      "26": {
+        "n": 1081,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-20",
+        "hac_lags": 27,
+        "first_stage_usd_bn_per_giv_pp": 0.9808023454669561,
+        "first_stage_hac_f": 20.77200628739178,
+        "response_bp_per_usd_bn": -1.2045485160100664,
+        "response_bp_per_3_5bn": -4.215919806035233,
+        "se_bp_per_3_5bn": 3.21587553272374
+      },
+      "27": {
+        "n": 1081,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-20",
+        "hac_lags": 28,
+        "first_stage_usd_bn_per_giv_pp": 1.0259000337158186,
+        "first_stage_hac_f": 20.31061535992555,
+        "response_bp_per_usd_bn": -1.145581129975602,
+        "response_bp_per_3_5bn": -4.009533954914607,
+        "se_bp_per_3_5bn": 2.969128061239177
+      },
+      "28": {
+        "n": 1082,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-19",
+        "hac_lags": 29,
+        "first_stage_usd_bn_per_giv_pp": 1.0004961993416241,
+        "first_stage_hac_f": 19.331550430531248,
+        "response_bp_per_usd_bn": -0.8308918115822638,
+        "response_bp_per_3_5bn": -2.908121340537923,
+        "se_bp_per_3_5bn": 3.1227713074420316
+      },
+      "29": {
+        "n": 1075,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-18",
+        "hac_lags": 30,
+        "first_stage_usd_bn_per_giv_pp": 1.0061233376288952,
+        "first_stage_hac_f": 19.275625606735467,
+        "response_bp_per_usd_bn": -0.4738338152411997,
+        "response_bp_per_3_5bn": -1.658418353344199,
+        "se_bp_per_3_5bn": 3.0416574338854616
+      },
+      "30": {
+        "n": 1083,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-13",
+        "hac_lags": 31,
+        "first_stage_usd_bn_per_giv_pp": 1.017267835903843,
+        "first_stage_hac_f": 19.3570185964137,
+        "response_bp_per_usd_bn": -0.5098310829279025,
+        "response_bp_per_3_5bn": -1.7844087902476586,
+        "se_bp_per_3_5bn": 3.074250060985035
+      },
+      "31": {
+        "n": 1081,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-13",
+        "hac_lags": 32,
+        "first_stage_usd_bn_per_giv_pp": 1.037640241152575,
+        "first_stage_hac_f": 19.604341491575102,
+        "response_bp_per_usd_bn": -0.3702183794789323,
+        "response_bp_per_3_5bn": -1.2957643281762632,
+        "se_bp_per_3_5bn": 3.1114981114476774
+      },
+      "32": {
+        "n": 1087,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-13",
+        "hac_lags": 33,
+        "first_stage_usd_bn_per_giv_pp": 1.0578655172330096,
+        "first_stage_hac_f": 20.21159329123506,
+        "response_bp_per_usd_bn": -0.15000491252100456,
+        "response_bp_per_3_5bn": -0.525017193823516,
+        "se_bp_per_3_5bn": 3.032339728736679
+      },
+      "33": {
+        "n": 1076,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-12",
+        "hac_lags": 34,
+        "first_stage_usd_bn_per_giv_pp": 1.044078163072945,
+        "first_stage_hac_f": 19.451362473358927,
+        "response_bp_per_usd_bn": -0.041750592058525236,
+        "response_bp_per_3_5bn": -0.14612707220483834,
+        "se_bp_per_3_5bn": 2.992968024382818
+      },
+      "34": {
+        "n": 1073,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-11",
+        "hac_lags": 35,
+        "first_stage_usd_bn_per_giv_pp": 1.0459812481395225,
+        "first_stage_hac_f": 19.692995475972502,
+        "response_bp_per_usd_bn": -0.2541202239255224,
+        "response_bp_per_3_5bn": -0.8894207837393284,
+        "se_bp_per_3_5bn": 2.886652907678018
+      },
+      "35": {
+        "n": 1078,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-10",
+        "hac_lags": 36,
+        "first_stage_usd_bn_per_giv_pp": 1.0341722142005325,
+        "first_stage_hac_f": 19.100826427440925,
+        "response_bp_per_usd_bn": -0.4494712152920638,
+        "response_bp_per_3_5bn": -1.5731492535222233,
+        "se_bp_per_3_5bn": 2.8974825723032893
+      },
+      "36": {
+        "n": 1082,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-09",
+        "hac_lags": 37,
+        "first_stage_usd_bn_per_giv_pp": 1.0323759777162203,
+        "first_stage_hac_f": 18.230402885123876,
+        "response_bp_per_usd_bn": -0.23761095700807736,
+        "response_bp_per_3_5bn": -0.8316383495282708,
+        "se_bp_per_3_5bn": 2.9812106611925873
+      },
+      "37": {
+        "n": 1075,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-06",
+        "hac_lags": 38,
+        "first_stage_usd_bn_per_giv_pp": 1.0186080753793176,
+        "first_stage_hac_f": 17.047453032507306,
+        "response_bp_per_usd_bn": -0.03593989204264059,
+        "response_bp_per_3_5bn": -0.12578962214924205,
+        "se_bp_per_3_5bn": 3.1505973130261866
+      },
+      "38": {
+        "n": 1068,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-05",
+        "hac_lags": 39,
+        "first_stage_usd_bn_per_giv_pp": 1.0289228768545329,
+        "first_stage_hac_f": 18.14334277377064,
+        "response_bp_per_usd_bn": -0.07764611652389002,
+        "response_bp_per_3_5bn": -0.2717614078336151,
+        "se_bp_per_3_5bn": 3.0765454532119514
+      },
+      "39": {
+        "n": 1072,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-04",
+        "hac_lags": 40,
+        "first_stage_usd_bn_per_giv_pp": 1.0596700400093209,
+        "first_stage_hac_f": 19.4498861460006,
+        "response_bp_per_usd_bn": -0.010438533231622058,
+        "response_bp_per_3_5bn": -0.036534866310677205,
+        "se_bp_per_3_5bn": 2.8751059397994454
+      },
+      "40": {
+        "n": 1073,
+        "first_date": "2021-01-11",
+        "last_date": "2026-02-03",
+        "hac_lags": 41,
+        "first_stage_usd_bn_per_giv_pp": 1.0582980842102172,
+        "first_stage_hac_f": 19.347375364306085,
+        "response_bp_per_usd_bn": -0.1037310258172979,
+        "response_bp_per_3_5bn": -0.36305859036054267,
+        "se_bp_per_3_5bn": 3.0269330629751736
+      }
+    }
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "access_date_utc": "2026-11-26",
+  "inputs": {
+    "BUSD.json": {
+      "bytes": 4817573,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://stablecoins.llama.fi/stablecoin/4",
+      "http_status": 200,
+      "sha256": "49e04d6e9b402dba1170e21bbaee8e782096d78740071088af42fdf24b49c448",
+      "url": "https://stablecoins.llama.fi/stablecoin/4"
+    },
+    "DCOILBRENTEU.csv": {
+      "bytes": 23193,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "6ae4c5af91edcf413133975eab09e0b2c82141930d35ab3f74fd4f41ac98d128",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "DGS1.csv": {
+      "bytes": 21666,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "d7340b1b25d071c6d8c0beea5fd4d46221e9b334c9699a4315c266edbecb4c65",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "DGS10.csv": {
+      "bytes": 21667,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "6f996c781feab958e43cdb8ae12b3cc723792aaa43ee10711534ef07383f0349",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "DGS1MO.csv": {
+      "bytes": 21668,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1MO&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "82d7cdb5d842d3fd900940c2615313f7b83b1e576a5cafb417a9908c734b2562",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1MO&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "DGS2.csv": {
+      "bytes": 21666,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "a76e3767d1fc82523ff782826476d22692e0f6baff7c21dfb85e5ac546974fd5",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "DGS3MO.csv": {
+      "bytes": 21668,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "69d271bfffa78f11378853cf0058e9c3a2eafaec807e276effdd25e6469f74d2",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "DGS6MO.csv": {
+      "bytes": 21668,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS6MO&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "490d5b9d78cbfd19af8cbe3c2502d3378c815990bad9bb8013fc76520261d6da",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS6MO&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "DTWEXBGS.csv": {
+      "bytes": 26910,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "e2b4258c5be50e26521f5bc48203ad625942cd30589d2c831fdb39ce71449cc9",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "EFFR.csv": {
+      "bytes": 21682,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EFFR&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "cb2cfd874d80b2e502bc072b648765011c39f0e71c37434e7f187ff758efc509",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EFFR&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "FDUSD.json": {
+      "bytes": 605524,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://stablecoins.llama.fi/stablecoin/119",
+      "http_status": 200,
+      "sha256": "4eb4703db95434cc463b3d3b898043f964a15f5ed5bd2a8eef80b2bd2dc37590",
+      "url": "https://stablecoins.llama.fi/stablecoin/119"
+    },
+    "PYUSD.json": {
+      "bytes": 919275,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://stablecoins.llama.fi/stablecoin/120",
+      "http_status": 200,
+      "sha256": "9908da5098a42af2d14046446674464e93e6d064ba153a5d1d256283e42ceaf5",
+      "url": "https://stablecoins.llama.fi/stablecoin/120"
+    },
+    "RLUSD.json": {
+      "bytes": 183445,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://stablecoins.llama.fi/stablecoin/250",
+      "http_status": 200,
+      "sha256": "23fef48b965d0cc8a499776651e9c047059b64ad8fb88675531307223cb16f72",
+      "url": "https://stablecoins.llama.fi/stablecoin/250"
+    },
+    "RRPONTSYD.csv": {
+      "bytes": 25736,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "fd594a0e10af8a3a3f19b367685a02cccebd8795687294fdb8753f6a8cd5c305",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "SP500.csv": {
+      "bytes": 25639,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "a1c159a61cf2cbea8ca4cc08eb194229a282132fbde12abd4e989150802d64be",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "TUSD.json": {
+      "bytes": 2536601,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://stablecoins.llama.fi/stablecoin/7",
+      "http_status": 200,
+      "sha256": "54fc2820876ddf2a890799ed75c6089f599406bf5b6e04cc91df591a324b734a",
+      "url": "https://stablecoins.llama.fi/stablecoin/7"
+    },
+    "USDC.json": {
+      "bytes": 23829349,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://stablecoins.llama.fi/stablecoin/2",
+      "http_status": 200,
+      "sha256": "38a136c95792d389427a5e459756ee3b2b8e3124b3ae34cc912f5f101ac1efac",
+      "url": "https://stablecoins.llama.fi/stablecoin/2"
+    },
+    "USDT.json": {
+      "bytes": 22159658,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://stablecoins.llama.fi/stablecoin/1",
+      "http_status": 200,
+      "sha256": "3f0d4b949ec5437545524f353ec4bd41735358b5f648cf6256e604726e9901b2",
+      "url": "https://stablecoins.llama.fi/stablecoin/1"
+    },
+    "VIXCLS.csv": {
+      "bytes": 23153,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "0c4eb8943dd3c6dda152a80c7ebb4ccfa6cbc80aee89725d1391b7fe1a198199",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "auctions.json": {
+      "bytes": 53157,
+      "content_type": "application/json",
+      "effective_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date%3Agte%3A2021-01-04%2Cauction_date%3Alte%3A2026-03-31%2Csecurity_term%3Aeq%3A13-Week%2Csecurity_type%3Aeq%3ABill&fields=auction_date%2Csecurity_term%2Coffering_amt%2Ctotal_accepted%2Ccusip%2Cissue_date%2Cmaturity_date&page%5Bsize%5D=1000",
+      "http_status": 200,
+      "sha256": "7e31eea5440a6a763e61cef5e39df36ae3120ed45d280d2757f34e5510bb1ae7",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date%3Agte%3A2021-01-04%2Cauction_date%3Alte%3A2026-03-31%2Csecurity_term%3Aeq%3A13-Week%2Csecurity_type%3Aeq%3ABill&fields=auction_date%2Csecurity_term%2Coffering_amt%2Ctotal_accepted%2Ccusip%2Cissue_date%2Cmaturity_date&page%5Bsize%5D=1000"
+    },
+    "bis-june.pdf": {
+      "bytes": 671103,
+      "content_type": "application/pdf",
+      "effective_url": "https://www.bis.org/publications/working-paper-1270-stablecoins-and-safe-asset-prices.pdf",
+      "http_status": 200,
+      "sha256": "f98543e21976dace3fc50c02e872cd0a41cd0ae5af8c6b52d42f5c7ff524506a",
+      "url": "https://www.bis.org/publications/working-paper-1270-stablecoins-and-safe-asset-prices.pdf"
+    },
+    "cmc-BUSD-2021-01-04.json": {
+      "bytes": 143115,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1609718400&timeEnd=1640736000",
+      "http_status": 200,
+      "sha256": "ba76c39d0a40e7154c432ee76461737e04b57458c10ecea6ae82e104f1f363e6",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1609718400&timeEnd=1640736000"
+    },
+    "cmc-BUSD-2021-12-30.json": {
+      "bytes": 143469,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1640822400&timeEnd=1671840000",
+      "http_status": 200,
+      "sha256": "7155668e0431d1b60eb8ffb0efba174c118b0cd3b5c52e318aa269f7146de4cb",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1640822400&timeEnd=1671840000"
+    },
+    "cmc-BUSD-2022-12-25.json": {
+      "bytes": 142770,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1671926400&timeEnd=1702944000",
+      "http_status": 200,
+      "sha256": "20e8785c53d7cf85fa97d1e2c7c172a8ba47e2e17bf1719d7edba512f2f9344c",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1671926400&timeEnd=1702944000"
+    },
+    "cmc-BUSD-2023-12-20.json": {
+      "bytes": 140563,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1703030400&timeEnd=1734048000",
+      "http_status": 200,
+      "sha256": "a81ba1485fdea3886f179de5774cd0b09b5e6d11dc55e6633127369e41ff4579",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1703030400&timeEnd=1734048000"
+    },
+    "cmc-BUSD-2024-12-14.json": {
+      "bytes": 139937,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1734134400&timeEnd=1765152000",
+      "http_status": 200,
+      "sha256": "b7e7615d6ff7b2054bdc50ac5287ce3065e3ee4b022a49c8038a5376c877a6c6",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1734134400&timeEnd=1765152000"
+    },
+    "cmc-BUSD-2025-12-09.json": {
+      "bytes": 44131,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1765238400&timeEnd=1774915200",
+      "http_status": 200,
+      "sha256": "887469febb512c76d22a5cfd58d6654b6d6b08ba39f18f830a1c1afcc07ed941",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=4687&convertId=2781&timeStart=1765238400&timeEnd=1774915200"
+    },
+    "cmc-FDUSD-2023-07-01.json": {
+      "bytes": 132489,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=26081&convertId=2781&timeStart=1688169600&timeEnd=1719187200",
+      "http_status": 200,
+      "sha256": "4c80743e7f8394465ffff3709ca97e755d481611355fd7d70a88be773833f924",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=26081&convertId=2781&timeStart=1688169600&timeEnd=1719187200"
+    },
+    "cmc-FDUSD-2024-06-25.json": {
+      "bytes": 142754,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=26081&convertId=2781&timeStart=1719273600&timeEnd=1750291200",
+      "http_status": 200,
+      "sha256": "4acdb53a56a724572f944fc83d34112d07fbfaceb7671776341d126b7921542c",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=26081&convertId=2781&timeStart=1719273600&timeEnd=1750291200"
+    },
+    "cmc-FDUSD-2025-06-20.json": {
+      "bytes": 112661,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=26081&convertId=2781&timeStart=1750377600&timeEnd=1774915200",
+      "http_status": 200,
+      "sha256": "2d2bf6a15d4ffc2d29a0b2653e28cd1d5609436539a71f3fedb6a506ab4370e0",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=26081&convertId=2781&timeStart=1750377600&timeEnd=1774915200"
+    },
+    "cmc-PYUSD-2023-08-01.json": {
+      "bytes": 132921,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=27772&convertId=2781&timeStart=1690848000&timeEnd=1721865600",
+      "http_status": 200,
+      "sha256": "b2ca13cde7fbe66976580f64cd079089afa5a17b84e27e69143b222e196e717c",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=27772&convertId=2781&timeStart=1690848000&timeEnd=1721865600"
+    },
+    "cmc-PYUSD-2024-07-26.json": {
+      "bytes": 141289,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=27772&convertId=2781&timeStart=1721952000&timeEnd=1752969600",
+      "http_status": 200,
+      "sha256": "9a8424af8749d67cdb07911499bbeb1cb5053770f5718fdc5089f42615a18441",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=27772&convertId=2781&timeStart=1721952000&timeEnd=1752969600"
+    },
+    "cmc-PYUSD-2025-07-21.json": {
+      "bytes": 100364,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=27772&convertId=2781&timeStart=1753056000&timeEnd=1774915200",
+      "http_status": 200,
+      "sha256": "a55c7d90df38bc025ac96f109c6b6a306a7aa42b8564a28d8a24df2e03e4db0c",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=27772&convertId=2781&timeStart=1753056000&timeEnd=1774915200"
+    },
+    "cmc-RLUSD-2024-12-01.json": {
+      "bytes": 133361,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=34387&convertId=2781&timeStart=1733011200&timeEnd=1764028800",
+      "http_status": 200,
+      "sha256": "21d2950a6ce4b6818ac0fe6ac91466f248cb9ae11cf97d7da9e93654eaad6692",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=34387&convertId=2781&timeStart=1733011200&timeEnd=1764028800"
+    },
+    "cmc-RLUSD-2025-11-26.json": {
+      "bytes": 49923,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=34387&convertId=2781&timeStart=1764115200&timeEnd=1774915200",
+      "http_status": 200,
+      "sha256": "f8d0ff5afaba069d171ef11cc3fc3ef0fd7477859ab3a284bde3fb6a7dd9ad0d",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=34387&convertId=2781&timeStart=1764115200&timeEnd=1774915200"
+    },
+    "cmc-TUSD-2021-01-04.json": {
+      "bytes": 141969,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1609718400&timeEnd=1640736000",
+      "http_status": 200,
+      "sha256": "7a8fdda7c86ed7ac32f30093270630530247fab2653bc04dce5078877a2b62c2",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1609718400&timeEnd=1640736000"
+    },
+    "cmc-TUSD-2021-12-30.json": {
+      "bytes": 142031,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1640822400&timeEnd=1671840000",
+      "http_status": 200,
+      "sha256": "321a0b76793852f5ff014598d46331f9ff53770e161ffcccfc46dc1ea833ce91",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1640822400&timeEnd=1671840000"
+    },
+    "cmc-TUSD-2022-12-25.json": {
+      "bytes": 142282,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1671926400&timeEnd=1702944000",
+      "http_status": 200,
+      "sha256": "204f3474a27f3dddd54199b3e5ecb29523d01120a69dcbd13146b1c4fe012f7f",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1671926400&timeEnd=1702944000"
+    },
+    "cmc-TUSD-2023-12-20.json": {
+      "bytes": 141573,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1703030400&timeEnd=1734048000",
+      "http_status": 200,
+      "sha256": "7a3b0ff8ac89dc1cfe927c516784581fa5679c28efbf9a3cb64f850e854befa1",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1703030400&timeEnd=1734048000"
+    },
+    "cmc-TUSD-2024-12-14.json": {
+      "bytes": 140339,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1734134400&timeEnd=1765152000",
+      "http_status": 200,
+      "sha256": "ffbb1cffaa4e147c647123171af6313ca521eceedbea85de0ca86047fb553a25",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1734134400&timeEnd=1765152000"
+    },
+    "cmc-TUSD-2025-12-09.json": {
+      "bytes": 44153,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1765238400&timeEnd=1774915200",
+      "http_status": 200,
+      "sha256": "7faca788df05a6bcd4cadefbd97994d0fd018e4c7f3136a01b2ff7468e949f15",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=2563&convertId=2781&timeStart=1765238400&timeEnd=1774915200"
+    },
+    "cmc-USDC-2021-01-04.json": {
+      "bytes": 143300,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1609718400&timeEnd=1640736000",
+      "http_status": 200,
+      "sha256": "1a4a182a7ed8c7378555ba3f984877164fb5c2abc595cb2935ab50dd24733000",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1609718400&timeEnd=1640736000"
+    },
+    "cmc-USDC-2021-12-30.json": {
+      "bytes": 143447,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1640822400&timeEnd=1671840000",
+      "http_status": 200,
+      "sha256": "e2720e38efeb98601c5621e3c64eeedb6eb0560246eccb6a7b14c4f26320ef97",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1640822400&timeEnd=1671840000"
+    },
+    "cmc-USDC-2022-12-25.json": {
+      "bytes": 143448,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1671926400&timeEnd=1702944000",
+      "http_status": 200,
+      "sha256": "b59738f4276900286a868582946a2e191d462a5a375c028354210970feeb6ea2",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1671926400&timeEnd=1702944000"
+    },
+    "cmc-USDC-2023-12-20.json": {
+      "bytes": 143522,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1703030400&timeEnd=1734048000",
+      "http_status": 200,
+      "sha256": "24454f594e9a1d61a84d9f7e173224b1b5b5235ab7955e5f712576f0bf432be8",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1703030400&timeEnd=1734048000"
+    },
+    "cmc-USDC-2024-12-14.json": {
+      "bytes": 143670,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1734134400&timeEnd=1765152000",
+      "http_status": 200,
+      "sha256": "822b5adf37ff6f81e672ecd87bd075530265ff9a2ff08b43722d6e62d2f17ed2",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1734134400&timeEnd=1765152000"
+    },
+    "cmc-USDC-2025-12-09.json": {
+      "bytes": 45252,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1765238400&timeEnd=1774915200",
+      "http_status": 200,
+      "sha256": "c344cb40a04e6bca25db59e383535cb50e71ae834478e403cce6b0b712785e4f",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=3408&convertId=2781&timeStart=1765238400&timeEnd=1774915200"
+    },
+    "cmc-USDT-2021-01-04.json": {
+      "bytes": 143941,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1609718400&timeEnd=1640736000",
+      "http_status": 200,
+      "sha256": "c98ee7b40430cb27898e0562037b0de6db158d45be36c97e915eceeb9e95cd4e",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1609718400&timeEnd=1640736000"
+    },
+    "cmc-USDT-2021-12-30.json": {
+      "bytes": 143827,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1640822400&timeEnd=1671840000",
+      "http_status": 200,
+      "sha256": "85ff50a735607ae38882beebbf9a04ee3d13fc074355e213705bfd098276a078",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1640822400&timeEnd=1671840000"
+    },
+    "cmc-USDT-2022-12-25.json": {
+      "bytes": 143798,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1671926400&timeEnd=1702944000",
+      "http_status": 200,
+      "sha256": "5e3d7c80633aa7832edd76bc0b2096f74227c6cc02b9d9d768505c88eea0c446",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1671926400&timeEnd=1702944000"
+    },
+    "cmc-USDT-2023-12-20.json": {
+      "bytes": 144442,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1703030400&timeEnd=1734048000",
+      "http_status": 200,
+      "sha256": "2ab4a9f18d1c999607010957927e936748b4f6413042f567ed9fa93047d3824e",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1703030400&timeEnd=1734048000"
+    },
+    "cmc-USDT-2024-12-14.json": {
+      "bytes": 144723,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1734134400&timeEnd=1765152000",
+      "http_status": 200,
+      "sha256": "f2cef6dfc0f8333cb53f4282948c8850ffaa5692bf6bbde0f469505d01dc779a",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1734134400&timeEnd=1765152000"
+    },
+    "cmc-USDT-2025-12-09.json": {
+      "bytes": 45527,
+      "content_type": "application/json",
+      "effective_url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1765238400&timeEnd=1774915200",
+      "http_status": 200,
+      "sha256": "89baee18eef4f2593ade87e332d3061fd678f017eff561ee53e33593f7bb2393",
+      "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1765238400&timeEnd=1774915200"
+    },
+    "crypto-prices.json": {
+      "bytes": 328629,
+      "content_type": "application/json",
+      "effective_url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc%2Ceth&metrics=PriceUSD&frequency=1d&start_time=2021-01-04&end_time=2026-03-31&page_size=10000",
+      "http_status": 200,
+      "sha256": "a50d077bc852aafeb97af3ae7aeb01f22ac7b8f8049a416a380418e08d861b55",
+      "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc%2Ceth&metrics=PriceUSD&frequency=1d&start_time=2021-01-04&end_time=2026-03-31&page_size=10000"
+    },
+    "treasury-closing-tga.json": {
+      "bytes": 143044,
+      "content_type": "application/json",
+      "effective_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?filter=record_date%3Agte%3A2021-01-04%2Crecord_date%3Alte%3A2026-03-31%2Caccount_type%3Aeq%3ATreasury+General+Account+%28TGA%29+Closing+Balance&fields=record_date%2Caccount_type%2Copen_today_bal%2Cclose_today_bal&page%5Bsize%5D=2000",
+      "http_status": 200,
+      "sha256": "7b6f1368a533b6e8f213c287e9aacd0a3b7fe0c2fffeec1a489df73e82717665",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?filter=record_date%3Agte%3A2021-01-04%2Crecord_date%3Alte%3A2026-03-31%2Caccount_type%3Aeq%3ATreasury+General+Account+%28TGA%29+Closing+Balance&fields=record_date%2Caccount_type%2Copen_today_bal%2Cclose_today_bal&page%5Bsize%5D=2000"
+    },
+    "treasury-fed-account.json": {
+      "bytes": 24032,
+      "content_type": "application/json",
+      "effective_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?filter=record_date%3Agte%3A2021-01-04%2Crecord_date%3Alte%3A2026-03-31%2Caccount_type%3Aeq%3AFederal+Reserve+Account&fields=record_date%2Caccount_type%2Copen_today_bal%2Cclose_today_bal&page%5Bsize%5D=2000",
+      "http_status": 200,
+      "sha256": "370028923db9ca3c221540e2dda14c542374dfd5e5f070221baa2b33054a9522",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?filter=record_date%3Agte%3A2021-01-04%2Crecord_date%3Alte%3A2026-03-31%2Caccount_type%3Aeq%3AFederal+Reserve+Account&fields=record_date%2Caccount_type%2Copen_today_bal%2Cclose_today_bal&page%5Bsize%5D=2000"
+    },
+    "treasury-tga.json": {
+      "bytes": 18302,
+      "content_type": "application/json",
+      "effective_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?filter=record_date%3Agte%3A2021-01-04%2Crecord_date%3Alte%3A2026-03-31%2Caccount_type%3Aeq%3ATreasury+General+Account+%28TGA%29&fields=record_date%2Caccount_type%2Copen_today_bal%2Cclose_today_bal&page%5Bsize%5D=2000",
+      "http_status": 200,
+      "sha256": "688dd6eba9c26452b9ad46dbc2d9488bcc727ae3d001e4da6973f46d6ea19cfa",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?filter=record_date%3Agte%3A2021-01-04%2Crecord_date%3Alte%3A2026-03-31%2Caccount_type%3Aeq%3ATreasury+General+Account+%28TGA%29&fields=record_date%2Caccount_type%2Copen_today_bal%2Cclose_today_bal&page%5Bsize%5D=2000"
+    }
+  },
+  "probes": {
+    "ahmed-research.html": {
+      "bytes": 230306,
+      "content_type": "text/html; charset=utf-8",
+      "effective_url": "https://sites.google.com/view/rashad-ahmed/research",
+      "http_status": 200,
+      "sha256": "c933ee1b8ca15d12e36902a434821b35653fadafe2ba911aaddf38715b9fd7f5",
+      "url": "https://sites.google.com/view/rashad-ahmed/research"
+    },
+    "aldasoro-research.html": {
+      "bytes": 155734,
+      "content_type": "text/html; charset=utf-8",
+      "effective_url": "https://sites.google.com/view/inakialdasoro/research",
+      "http_status": 200,
+      "sha256": "66179c028dbd654b2522b337ff1e9681354d762f783bbd9925aa4b5f1984bcb9",
+      "url": "https://sites.google.com/view/inakialdasoro/research"
+    },
+    "andersen-july.pdf": {
+      "bytes": 780402,
+      "content_type": "application/pdf",
+      "effective_url": "https://anderseninstitute.org/wp-content/uploads/2025/10/wp_01-2025.pdf",
+      "http_status": 200,
+      "sha256": "d3302801401c54ece49b07b0262eb9069c0dfecf81fec031bd32269d6ccbfe2c",
+      "url": "https://anderseninstitute.org/wp-content/uploads/2025/10/wp_01-2025.pdf"
+    },
+    "andersen-landing.html": {
+      "bytes": 123114,
+      "content_type": "text/html; charset=UTF-8",
+      "effective_url": "https://anderseninstitute.org/stablecoins-and-safe-asset-prices/",
+      "http_status": 200,
+      "sha256": "ad87f21c49b52ebd404c32d74705b67fd450c91030f5f2e08ba8750c4f4f8aad",
+      "url": "https://anderseninstitute.org/stablecoins-and-safe-asset-prices/"
+    },
+    "banque-february.pdf": {
+      "bytes": 810290,
+      "content_type": "application/pdf",
+      "effective_url": "https://www.banque-france.fr/system/files/2026-02/Stablecoins-and-safe-asset-prices.pdf",
+      "http_status": 200,
+      "sha256": "500108d460dfb3761310a94f253a65c358314aeafa1ba22c8ce6b0a021e11c41",
+      "url": "https://www.banque-france.fr/system/files/2026-02/Stablecoins-and-safe-asset-prices.pdf"
+    },
+    "bilgen-7498604.html": {
+      "bytes": 5515,
+      "content_type": "text/html; charset=UTF-8",
+      "effective_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7498604",
+      "http_status": 403,
+      "sha256": "6a34c61e946c4216ecfc11f80bdcbc040d4acb36c48d339e4522348758d41e8d",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7498604"
+    },
+    "bis-landing.html": {
+      "bytes": 127242,
+      "content_type": "text/html; charset=utf-8",
+      "effective_url": "https://www.bis.org/publications/working-paper-1270-stablecoins-and-safe-asset-prices",
+      "http_status": 200,
+      "sha256": "8a2e59ef6281f0af51787e23d5718bbffbd9ffc2d40d65c9f8f7b292915f5d99",
+      "url": "https://www.bis.org/publications/working-paper-1270-stablecoins-and-safe-asset-prices"
+    },
+    "bis-may.pdf": {
+      "bytes": 493607,
+      "content_type": "application/pdf",
+      "effective_url": "https://files-scs.pstatic.net/2026/01/22/CV5BWSDKR5/work1270.pdf",
+      "http_status": 200,
+      "sha256": "6c6e045d9524376509b77d28872f0930ee8d577217b127f9ba653d76562f9ccf",
+      "url": "https://files-scs.pstatic.net/2026/01/22/CV5BWSDKR5/work1270.pdf"
+    },
+    "bis-old-url.html": {
+      "bytes": 127242,
+      "content_type": "text/html; charset=utf-8",
+      "effective_url": "https://www.bis.org/publications/working-paper-1270-stablecoins-and-safe-asset-prices",
+      "http_status": 200,
+      "sha256": "8a2e59ef6281f0af51787e23d5718bbffbd9ffc2d40d65c9f8f7b292915f5d99",
+      "url": "https://www.bis.org/publ/work1270.pdf"
+    },
+    "cleveland-august.pdf": {
+      "bytes": 426584,
+      "content_type": "application/pdf",
+      "effective_url": "https://www.clevelandfed.org/-/media/project/clevelandfedtenant/clevelandfedsite/events/financial-stability-conferences/2025/ahmed_paper.pdf",
+      "http_status": 200,
+      "sha256": "325efe2268488e3d34575c71d9442bedcb6ca4796b6303713507c9d273fe64aa",
+      "url": "https://www.clevelandfed.org/-/media/project/clevelandfedtenant/clevelandfedsite/events/financial-stability-conferences/2025/ahmed_paper.pdf"
+    },
+    "cmc-no-key.json": {
+      "bytes": 147,
+      "content_type": "application/json",
+      "effective_url": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=825&time_start=2021-01-04&time_end=2021-01-05",
+      "http_status": 401,
+      "sha256": "9f067bb4683d33486cf47b75073add70507f58a171871ccba946f3a78d1c924c",
+      "url": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=825&time_start=2021-01-04&time_end=2021-01-05"
+    },
+    "cmc-tether-range.html": {
+      "bytes": 249121,
+      "content_type": "text/html; charset=utf-8",
+      "effective_url": "https://coinmarketcap.com/currencies/tether/historical-data/?start=20210104&end=20210106",
+      "http_status": 200,
+      "sha256": "3939e9fe731160453f505182c33f5fb96098c566ce5dc54a5e1e03016d2f69a1",
+      "url": "https://coinmarketcap.com/currencies/tether/historical-data/?start=20210104&end=20210106"
+    },
+    "cmc-tether.html": {
+      "bytes": 249121,
+      "content_type": "text/html; charset=utf-8",
+      "effective_url": "https://coinmarketcap.com/currencies/tether/historical-data/",
+      "http_status": 200,
+      "sha256": "3939e9fe731160453f505182c33f5fb96098c566ce5dc54a5e1e03016d2f69a1",
+      "url": "https://coinmarketcap.com/currencies/tether/historical-data/"
+    },
+    "coin-metrics-reference-rate.json": {
+      "bytes": 11,
+      "content_type": "application/json",
+      "effective_url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc%2Ceth&metrics=ReferenceRateUSD&frequency=1d&start_time=2021-01-04&end_time=2026-03-31&page_size=10000",
+      "http_status": 200,
+      "sha256": "8fe32e407a1038ee38753b70e5374b3a46d6ae9d5f16cd5b73c53abaca8f5ed0",
+      "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc%2Ceth&metrics=ReferenceRateUSD&frequency=1d&start_time=2021-01-04&end_time=2026-03-31&page_size=10000"
+    },
+    "defillama-assets.json": {
+      "bytes": 579105,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://stablecoins.llama.fi/stablecoins",
+      "http_status": 200,
+      "sha256": "557e4543f493944141ba28b70e5ae95635b59d17a78a691c5cd756d3527f8015",
+      "url": "https://stablecoins.llama.fi/stablecoins"
+    },
+    "ecb-october.pdf": {
+      "bytes": 625017,
+      "content_type": "application/pdf",
+      "effective_url": "https://www.ecb.europa.eu/press/conferences/shared/pdf/ALDASORO%20Inak%20-%20Stablecoins%20and%20safe%20asset%20prices.pdf",
+      "http_status": 200,
+      "sha256": "ad800752439b77281180c1666501ff5d1cd6e4ad7b6df0d3c86b8016fc74ce2e",
+      "url": "https://www.ecb.europa.eu/press/conferences/shared/pdf/ALDASORO%20Inak%20-%20Stablecoins%20and%20safe%20asset%20prices.pdf"
+    },
+    "fred-weekly-tga.csv": {
+      "bytes": 4948,
+      "content_type": "application/csv",
+      "effective_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2021-01-04&coed=2026-03-31",
+      "http_status": 200,
+      "sha256": "bb4e962fdcb4cd21e15926c058658d01db2dea2465e0108c10d559167ecad0b5",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2021-01-04&coed=2026-03-31"
+    },
+    "mci-paper.html": {
+      "bytes": 132456,
+      "content_type": "text/html; charset=utf-8",
+      "effective_url": "https://www.bis.org/publications/working-paper-1250-predicting-financial-market-stress-machine-learning",
+      "http_status": 200,
+      "sha256": "6fe02b8870064f12b9451413c85ca2214eee44bfaab44924f5fd8878a21de0f5",
+      "url": "https://www.bis.org/publications/working-paper-1250-predicting-financial-market-stress-machine-learning"
+    },
+    "ssrn-5242448.html": {
+      "bytes": 5515,
+      "content_type": "text/html; charset=UTF-8",
+      "effective_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5242448",
+      "http_status": 403,
+      "sha256": "bb3c5b856b1b23e5ecdd2e5ef25cc3455c4fe2d3763e52d29ce9e4b16f49eb83",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5242448"
+    },
+    "tt-no-key.json": {
+      "bytes": 27,
+      "content_type": "application/json; charset=utf-8",
+      "effective_url": "https://api.tokenterminal.com/v2/projects/tether/metrics",
+      "http_status": 403,
+      "sha256": "78ab2dcdab84f3620f743dbca1f178d1ba25a76f5daef592d1b7f287602c4b67",
+      "url": "https://api.tokenterminal.com/v2/projects/tether/metrics"
+    },
+    "yahoo-btc.html": {
+      "bytes": 23,
+      "content_type": "text/html",
+      "effective_url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1609718400&period2=1775001600&interval=1d",
+      "http_status": 429,
+      "sha256": "0d24c98db98d3b4a87b9626a026e7d72c99754ab6bd88211a17bc372350b7d89",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=1609718400&period2=1775001600&interval=1d"
+    },
+    "yahoo-eth.html": {
+      "bytes": 23,
+      "content_type": "text/html",
+      "effective_url": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD?period1=1609718400&period2=1775001600&interval=1d",
+      "http_status": 429,
+      "sha256": "0d24c98db98d3b4a87b9626a026e7d72c99754ab6bd88211a17bc372350b7d89",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD?period1=1609718400&period2=1775001600&interval=1d"
+    }
+  }
+}

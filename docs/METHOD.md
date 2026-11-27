@@ -1,0 +1,40 @@
+# Method
+
+This document specifies the published target and the public-data diagnostic.
+
+## Published target
+
+The kill test uses Ahmed and Aldasoro’s [BIS Working Paper 1270, June 2026 revision](https://www.bis.org/publications/working-paper-1270-stablecoins-and-safe-asset-prices.pdf), Equation (4) and Figure 7 right panel. The target was fixed before estimation. Table 1 dates the sample January 4, 2021 through March 31, 2026. The June BIS copy matches the brief’s granular IV. The older 2025 and February 2026 drafts use crypto-price shocks as instruments. An October 2026 conference draft retains the granular IV and the same impact estimate. The version and access record are in [Sources](SOURCES.md).
+
+The gate uses the impact response at **h = 0** of **−0.71 basis points per +$3.5 billion** in five-trading-day inflows, which the authors describe as about two sample standard deviations. A faithful baseline estimate passes if it falls in **[−1.42, −0.355] bp**, inclusive. This factor-of-two rule is a project judgment. Horizons 10 and 13 provide secondary comparisons against about −4 bp and −5 bp. All proxy horizons 0–40 use the same fixed $3.5 billion scaling.
+
+## Flow and granular IV
+
+- The published flow is the five-trading-day change in combined CoinMarketCap market capitalization of USDT, USDC, TUSD, BUSD, FDUSD, PYUSD and RLUSD. It uses changes in market cap as a flow measure under a $1 peg approximation. The diagnostic uses USD end-of-day market caps from CoinMarketCap’s keyless public website chart endpoint, in the November 26, 2026 vintage. It takes `quote.marketCap` for each UTC `timeOpen` date, keeps weekdays and divides the five-weekday difference of the seven-asset sum by 1 billion. BUSD is the Binance USD asset. FDUSD, PYUSD and RLUSD are zero before the first available quote. Subsequent gaps remain missing. The authors’ original market cap export and snapshot times were unavailable.
+- The unit of the GIV is a token–chain pair. The paper’s panel uses DeFiLlama with 12 Token Terminal replacements listed in Appendix C.1, Table 4. These are USDC on Arbitrum, Polygon, Solana, Stellar, Linea, Tron, Sui, World Chain and Cardano, USDT on Solana, and TUSD on Ethereum and Tron. The public diagnostic takes every nonempty chain series for the seven DeFiLlama asset IDs. It uses `circulating.peggedUSD` from each token’s `chainBalances`, and does not sum those chain series to construct the aggregate flow. These are provider-reported circulating supplies. Contract events, bridge flows and block heights were outside this slice.
+- A pair enters on day t when both today's and the prior day's levels exceed $1 million. At least five such pairs are required. The code computes arithmetic growth in percentage points and clips across pooled active pair-days at the median ± 8 × 1.4826 × MAD, with MAD the median absolute deviation from the pooled median. Among active pairs, lagged circulation shares sum to one. The instrument sums each size-demeaned growth residual weighted by its lagged share minus the equal share 1/N. This implements the contrast in Equation (2).
+- The pair panel uses UTC calendar days. The diagnostic computes daily GIV on that grid, keeps weekdays and then sums five consecutive weekday observations. Weekday returns of the GIV therefore use prior calendar-day levels (Monday uses Sunday). Aggregate flow compares weekday levels five rows apart, capturing weekend supply moves in the endpoints. This sequencing and the pooled winsorization are explicit choices because the exact original data build was unavailable. The weekday grid reproduces Table 1’s 1,367 issuance observations. The public five-day IV has 1,362 observations because the reconstruction uses no pre-sample history. Table 1 reports 1,367 for the five-day IV. Blank yields remain missing on holidays, preserving positions in shifts. Lead and lag dates stay within the study window and complete cases are selected after constructing regressors.
+
+## Local projections
+
+For each h, the dependent variable is the 3-month yield at t+h minus its yield at t−1. FRED DGS3MO is the 3-month constant-maturity yield quoted on an investment basis, in percent. Multiplication by 100 expresses the change in basis points. The treatment is in billions of dollars and the instrument is in percentage points of growth summed across five weekdays.
+
+- The proxy controls for y(t−1) − y(t−5), and the t+h versus t−1 changes in EFFR, the 6-month yield and the 1-year yield.
+- The auction controls are the amount accepted in Treasury’s 13-week bill auctions, aggregated by auction date in billions of dollars, and an auction-day indicator. Appendix C.2 reports a maximum of $96.1 billion, consistent with the accepted amount series to the reported precision. The authors do not name the precise auction field.
+- Include five-weekday differences in EFFR, the six Treasury tenors and log BTC/ETH USD prices. Include levels and five-weekday differences of VIX, log S&P 500, log Brent, log Fed broad dollar index, ON-RRP take-up and the Daily Treasury Statement (DTS) TGA closing balance. DTS provides a daily proxy for the paper’s TGA control. The code stitches the closing balance across Treasury’s successive line labels, then converts millions of dollars to billions. Coin Metrics PriceUSD substitutes for Yahoo Finance. The paper does not identify exact FRED/Bloomberg tickers for all controls. [Sources](SOURCES.md) records the proxy mappings.
+- The full design builder also accepts 3-month OIS FOMC surprises (bp, zero on non-announcement days), five-weekday differences in MMF AUM and short-Treasury-ETF flows, and levels and differences of log gold, CESI and Treasury MCI. It was tested on synthetic inputs. Those exact source series and the authors’ original instrument and market cap vintages were unavailable for the published run. The public run omits the unavailable controls.
+- Estimate just-identified 2SLS with an intercept by projecting the outcome, flow and GIV off the controls, then taking the ratio of residualized instrument covariances with outcome and flow. Compute Bartlett Newey–West standard errors, with a degrees-of-freedom adjustment, and a robust first-stage Wald statistic on the same rows. The public LP uses bandwidth max(1, h+1) since the paper’s LP bandwidth and finite-sample conventions were not recovered. Panel rows dropped for missing data are omitted from the HAC sequence. The intercept-only Table 2 diagnostic uses one lag, as specified in the paper. The results JSON carries sample size, first and last regression date, bandwidth, coefficient, standard error and first-stage diagnostics at each horizon.
+
+## Evidence boundary
+
+The paper makes the published empirical claim. The captured provider responses document the data used here. The reconstruction and gate are project arithmetic. The public IV shares a formula with the published instrument but uses a DeFiLlama-only pair panel, a fresh treatment vintage and a subset of the paper’s controls. Its precision and instrument-relevance diagnostics apply to that public specification. This slice makes no new issuer, legal, reserve, or onchain transaction claims.
+
+## Impact-horizon identity
+
+Equation (4) prints the lag term `y[t−1] − y[t−5]`. The accompanying control description includes the contemporaneous five-day change in the 3-month yield, `y[t] − y[t−5]`, in the control vector. At h = 0 their difference equals the dependent variable before conversion to basis points:
+
+```text
+y[t] − y[t−1] = (y[t] − y[t−5]) − (y[t−1] − y[t−5])
+```
+
+With both controls, the impact outcome lies in their linear span and there is no residual outcome variation for the IV to explain. This identity holds for any input vintage when the two changes use the printed timings on the same 3-month series. The paper reports a nonzero impact effect. We could not determine the authors’ regression coding from the sources checked. The results report the literal impact fit as degenerate and include a same-row sensitivity that drops `y[t] − y[t−5]`. This sensitivity changes the specification and is ineligible for the gate.
