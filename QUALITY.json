@@ -19,85 +19,85 @@
       "dimension": "completeness",
       "issue": "The project owner has reopened the research scope and authorized an approximate public-design extension, but neither the brief's outflow-asymmetry test nor the tokenized-fund estimate exists. A cheaper test is also missing: the stablecoin asymmetry test can run on the data already archived. The June 2026 GIV revision dropped the formal asymmetry test that the May 2025 draft ran (Eq. 7 there: outflows +6-8 bp against inflows about -3 bp at day 10, only marginally significant).",
       "fix": "Stage A, using existing data and labelled 'approximate public design'. Write the specification into DECISIONS.md before running it: horizons 0 (modified), 10 and 13 as primary; H0 beta_plus = beta_minus; alpha = 0.05; report all of h = 0..40. Then estimate (1) a reduced-form LP of the 3-month yield change on giv5_plus = max(giv5, 0) and giv5_minus = min(giv5, 0), with the public controls, HAC, and a Wald test of equality; (2) IV with flow_plus and flow_minus instrumented by giv5_plus and giv5_minus, reporting each first-stage F and Anderson-Rubin confidence sets. The reviewer measured an outflow first-stage F of about 3.4-3.6 (inflow 90.7), so the IV outflow coefficient will probably be weakly identified. Say so plainly rather than print a point estimate. (3) the May-style beta2 x Flow x 1[Flow<0] term as a labelled comparator, noting that its indicator is endogenous. Add tests on synthetic data with a known asymmetry. Write the nulls into RESULTS.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "completeness",
       "issue": "No tokenized-fund flow series and no fund estimate. The reviewer's arithmetic shows a fund IV design would be badly underpowered, so it needs a pre-registered minimum detectable effect (MDE) and a bounds framing rather than a point-estimate framing.",
       "fix": "Stage B, labelled approximate. (1) Panel: daily end-of-UTC-day totalSupply at pinned blocks for issuer-documented fund contracts (BUIDL classes and chains, USTB, USYC, OUSG, BENJI through keyless Stellar Horizon, plus others with at least $100M AUM). Verify contract addresses from issuer documentation. Sum chains within each fund so bridge moves net out. Value flows as delta-units x NAV for accumulating funds. Subtract fund units held by stablecoin issuers and reserves (USDtb, Sky/Spark, Frax) so flows already counted in the stablecoin series aren't counted twice. Report coverage as a share of sector AUM against ECB MPB 33 (about EUR 7B) and NBER w35412 ($15.6B at 2026-05-04). (2) Sample 2024-03-01 to the latest FRED date, plus a 2026-only subsample. (3) Before estimating, record the MDE in DECISIONS.md, computed from the stablecoin residual variance. Reviewer arithmetic, with a fund 5-day flow SD of $0.21-0.40B and 540-720 rows: IV MDE about 8-19x the public stablecoin per-dollar estimate, and OLS MDE about 2.4-5.7x. (4) Primary test: an OLS LP with the public controls plus the contemporaneous 5-day stablecoin flow, using sign-split flows and HAC. Report it as a conditional association with confidence intervals expressed in bp per $1B and interpreted under the model assumptions. Run the GIV only as a secondary test, and only if at least 5 active fund-chain pairs exist on at least 90% of days and the first-stage F is at least 10; otherwise report it as unavailable. (5) State reverse causality explicitly: fund yields equal bill yields minus fees, and flows chase DeFi spreads (NBER w35412).",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "evidence",
       "issue": "Selective interval reporting points toward a null. RESULTS, HANDOFF and draft 3 stress that 'all three reported pointwise 95% intervals include zero' (h = 0 modified, 10 and 13). In the same results JSON, the pointwise intervals exclude zero at h = 6-9, 11-12, 20 and 22 (for example h = 20: -5.22 bp, SE 2.62).",
       "fix": "Add the full h = 0..40 IRF to RESULTS, as a table or chart, with pointwise intervals and a simultaneous sup-t band. Name the horizons whose pointwise interval excludes zero, and replace the 'all three include zero' sentence with a statement about the whole path.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "evidence",
       "issue": "The strongest validation of the reconstruction is missing. The pooled-MAD choice reproduces the paper's Table 5 daily-GIV moments (public 0.037 / 0.203 / -0.70 / 1.06 against published 0.04 / 0.20 / -0.71 / 1.07). A per-pair MAD destroys the instrument (first-stage F 0.1). The 5-day GIV (0.19 / 0.53 / -2.05 / 2.50 against 0.21 / 0.53 / -1.90 / 2.48) and the IRF shape also match (-3.49 against about -4 at day 10; -4.00 against a trough of about -5 at day 13; about -4 to -5.5 over days 10-25, against 3 to 4 in the paper), and none of this is reported. Two mismatches are also unreported: the auction mean (14.49 against 14.4) and the DTS TGA proxy (n 1,314 and min 22.9, against 1,365 and 44.8).",
       "fix": "Have replicate.py write daily-GIV summary statistics, plus a per-pair-MAD sensitivity, to the results JSON. Add a RESULTS table with the published and public value side by side for every Table 1/5 variable used, including the mismatches. Add a paper-against-public IRF comparison at h = 0, 10, 13 and 20-25, using the paper's text values (Section 3.4).",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "evidence",
       "issue": "Equation (4)'s Xt includes the contemporaneous 5-day change in the 3-month yield (and the 1M/6M changes) at every horizon. At h > 0 that is a post-treatment control that absorbs part of the response. Only the h = 0 degeneracy is discussed.",
       "fix": "In METHOD and in RESULTS next to the IRF, state that the inherited specification conditions every h > 0 response on y(t) - y(t-5). Add a sensitivity that drops it at all horizons (the same as the modified impact fit) and report it.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "usefulness",
       "issue": "Prior art is not named anywhere in the repo, beyond the versions of WP 1270. The closest work is NBER w35412 (Lin, Prasad, Rabetti and Zhang, July 2026). It builds daily tokenized-Treasury sector flows from DeFiLlama TVL (795 days, SD $93.2M), says the effect on T-bill markets is 'open and beyond the scope', and argues the direct channel is de minimis by arithmetic. It does not cite WP 1270. Other relevant work: Georgetown Psaros (Aggarwal, Song and Zhao, September 2026; RWA.xyz panel of 79 products); ECB Macroprudential Bulletin 33 (April 2026; TMMFs about EUR 7B, top ten over 90%); BIS Bulletin 115 (November 2025); Burgess and Ume, SSRN 7362466 (a null on routine stablecoin flows; abstract seen only through search); and the May 2025 WP 1270 asymmetry result.",
       "fix": "Add a 'Prior art and contribution' section to README and RESULTS, and rows to SOURCES with access dates, marking SSRN items as search-snippet-only unless fetched. Describe how a conditional association and an asymmetry test would address questions left open in the cited work.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "answer",
       "issue": "The README opens with process jargon ('replication gate is closed'). It gives no one-line answer to the title question. It also undersells the result: the public reconstruction reproduces the paper's instrument moments and its medium-horizon IRF shape, and fails only on an impact specification that the printed controls make degenerate.",
       "fix": "Lead with the observed public diagnostic, uncertainty and scope. Update the answer after the fund estimate is available.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "reproducibility",
       "issue": "A clean clone cannot reproduce the results. The tests pass, but 'snapshot.py verify' and 'replicate' fail with a raw FileNotFoundError traceback, and 'refetch' will always fail on CoinMarketCap SHA-256 because response bodies carry request timestamps. There is no content-level comparison of a live refetch against the archive.",
       "fix": "Improve the missing-archive error. Compare parsed observations across captures in a later reproducibility slice. The public README now gives the archive and refetch commands.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "reproducibility",
       "issue": "Exact reproduction depends on an ignored archive containing provider data and third-party PDFs.",
       "fix": "The archive stays private. Keep source links, capture dates, hashes and fetch code public.",
-      "owner": "project"
+      "owner": "rahil"
     },
     {
       "dimension": "code",
       "issue": "The full=True path of equation4 (ADDITIONAL_CHANGES/LEVELS, monetary_surprise) never runs in the pipeline and is exercised only by a synthetic test, so it is speculative code. No test covers the failure paths in market_cap_flow (wrong asset, duplicate date, negative cap), treasury_cash label and field stitching, the public_controls auction checks, verify() checksum or URL mismatch, residualize collinearity or the hac_variance degrees-of-freedom guard. There is no end-to-end test of main() on a small synthetic archive.",
       "fix": "Delete the full=True path and its constants, or wire it to real inputs. Add failure-path tests that assert the specific ValueError messages. Add a test that writes a three-asset synthetic archive with its own receipt, runs main() and checks the JSON keys, gate status and one known coefficient. Add the asymmetry code from Stage A with a test on a known asymmetric data-generating process.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "documentation",
       "issue": "STATE.md ('Next action: none under this brief') and HANDOFF.md ('No decision is required') are now stale, because Rahil has reopened the stopping condition. The reopening and the scope of the approximate-extension authorization aren't recorded in DECISIONS.md.",
       "fix": "The reopening, approximate scope and publication authorization are now recorded in DECISIONS.md, STATE.md and HANDOFF.md. Update the handoff after the extension.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "post_kit",
       "issue": "Three of the four drafts lead with a non-result ('still open', 'unestimated'), so the point at a glance is weak. None uses the strongest public findings: the IRF-shape match, the daily-GIV match, or (later) the MDE bound. No chart exists, although the IRF is the natural exhibit. Draft 4 publicly says a BIS paper's printed impact controls are degenerate, before the authors have had a chance to respond.",
       "fix": "After Stages A and B, redraft three to five posts, each leading with one finding: the reproduced IRF against the paper, the fund-flow bound, and the asymmetry result or its weak-identification null. Add one IRF card, with at most 20 words, a zero baseline, and pointwise and sup-t bands, checked against tufte-graphics and dataviz. Link every number to a RESULTS anchor. Design approval stays with Rahil.",
-      "owner": "research"
+      "owner": "agent"
     },
     {
       "dimension": "post_kit",
       "issue": "Draft 4 (the impact-control identity) critiques a named BIS working paper, and the authors' actual coding is unknown.",
       "fix": "Any outreach or social publication requires separate authorization from the project owner.",
-      "owner": "project owner"
+      "owner": "rahil"
     },
     {
       "dimension": "completeness",
       "issue": "The fund panel needs keyless historical state across chains. PublicNode Ethereum rejected archive eth_call and historical eth_getLogs ('Archive requests require a personal token'). eth.drpc.org served a keyless archive eth_call (BUIDL Ethereum supply of about $0.52B at block 20,800,000, against $0.167B on 2026-11-27). The BRIEF allows 'PublicNode, chain public endpoints'. drpc is a third-party aggregator, and its inclusion is ambiguous.",
       "fix": "Use authorized, keyless public read endpoints. Record source access and coverage limitations.",
-      "owner": "project owner"
+      "owner": "rahil"
     },
     {
       "dimension": "completeness",
@@ -109,11 +109,13 @@
   "history": [
     {
       "round": 1,
-      "overall": 5
+      "overall": 5,
+      "head": "a54e612d466db1f63b745f5a139922f43b76b492"
     }
   ],
   "reviewed_scope": "Archived stablecoin diagnostic and proposed approximate extension",
-  "owner_decisions": [
+  "reviewed_head": "a54e612d466db1f63b745f5a139922f43b76b492",
+  "rahil_decisions": [
     "Keep the raw archive private. Publish aggregate research outputs and source receipts.",
     "Proceed with the approximate noncausal extension and formal asymmetry analysis.",
     "Prepare a sanitized GitHub repository for authorized publication. Social posting and outreach require separate authorization."

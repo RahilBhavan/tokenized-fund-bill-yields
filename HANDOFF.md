@@ -15,3 +15,5 @@ The published stablecoin baseline remains unverified. The project owner authoriz
 - Verify the sanitized history before GitHub publication. Keep the original archive private. A fresh checkout supports tests and evidence inspection. Exact reproduction requires the frozen inputs. [Archive and redistribution](docs/SOURCES.md#archive-and-redistribution)
 - Pre-specify the sign-split stablecoin tests, then pin the fund panel and compute power before fitting the fund model. Report response paths, uncertainty, weak identification and null findings. The 2026 subsample must end at an observed, pinned date. [Decisions](docs/DECISIONS.md)
 - Prior review applies to the recorded stablecoin diagnostic. The empirical extension and README figure remain subject to review. [Quality review](docs/QUALITY.md)
+
+Public repository: [tokenized-fund-bill-yields](https://github.com/RahilBhavan/tokenized-fund-bill-yields).

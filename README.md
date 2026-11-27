@@ -60,6 +60,8 @@ The refetch command checks the downloaded bytes against the archived receipt. Pr
 
 ## Documentation
 
+[Public repository](https://github.com/RahilBhavan/tokenized-fund-bill-yields)
+
 - [Index](docs/README.md) guides readers through the project records.
 - [Method](docs/METHOD.md) explains the target, instrument, controls and impact identity.
 - [Results](docs/RESULTS.md) reports the baseline gate and public estimates.
