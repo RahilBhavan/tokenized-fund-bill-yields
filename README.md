@@ -1,5 +1,7 @@
 # Can Ethereum BUIDL flows move T-bill yields?
 
+**Correction pending.** A mapped reserve sent shares for redemption one day before the issuer burned them. Same-day wallet subtraction misclassified the intervening balance. The 2026 reserve-adjusted estimates, chart and draft are under correction. [Final review](docs/QUALITY.md).
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 The data cannot tell whether BUIDL flows move bill yields. At day 10, large Ethereum BUIDL inflows and outflows both lined up with higher 3-month yields in the full sample, and the pooled directional slope was inconclusive. In 2026 through November, outflows lined up with higher yields, and the pooled day-10 slope stayed negative after subtracting mapped reserves. Both 2026 pointwise intervals excluded zero, but the simultaneous bands across horizons included zero at day 10. Gross signed slopes differ in both samples. The adjusted equality result is sensitive to horizon and FOMC timing. [Results](docs/RESULTS.md#observed-ethereum-buidl-fund-flows)

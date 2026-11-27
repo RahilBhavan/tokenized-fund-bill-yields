@@ -1,5 +1,7 @@
 # Results
 
+**Correction pending.** A mapped reserve sent shares for redemption one day before the issuer burned them. Same-day wallet subtraction misclassified the intervening balance. The 2026 reserve-adjusted estimates, chart and draft are under correction. [Final review](QUALITY.md).
+
 This report separates the June 2026 BIS baseline, the approximate stablecoin tests and the observed Ethereum BUIDL estimates.
 
 ## June baseline and public reconstruction

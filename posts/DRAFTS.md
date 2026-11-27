@@ -1,5 +1,7 @@
 # X drafts
 
+**Correction pending.** A mapped reserve sent shares for redemption one day before the issuer burned them. Same-day wallet subtraction misclassified the intervening balance. The 2026 reserve-adjusted estimates, chart and draft are under correction. [Final review](../docs/QUALITY.md).
+
 Prepared for owner review. Each draft stands on its own and links to the matching evidence.
 
 ## The stablecoin benchmark
