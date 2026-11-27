@@ -1,123 +1,266 @@
 {
   "rubric_version": 1,
-  "round": 1,
+  "round": 2,
   "reviewer": "claude-opus-5-5",
-  "reviewed_at": "2026-11-27T03:39:51Z",
+  "reviewed_head": "e4aefd105c5403cb3c0c3aa636752ad9f603e109",
+  "reviewed_at": "2026-11-27T04:36:28Z",
+  "reviewed_scope": "Full project at HEAD: stablecoin benchmark and sign tests, Ethereum BUIDL fund panel and sign tests, docs, post kit, chart and code",
   "scores": {
     "answer": 6,
     "evidence": 7,
-    "reproducibility": 6,
-    "usefulness": 5,
-    "completeness": 5,
-    "documentation": 7,
-    "post_kit": 6,
+    "reproducibility": 8,
+    "usefulness": 6,
+    "completeness": 8,
+    "documentation": 8,
+    "post_kit": 8,
     "code": 7
   },
-  "overall": 5,
+  "overall": 6,
   "gaps": [
     {
-      "dimension": "completeness",
-      "issue": "The project owner has reopened the research scope and authorized an approximate public-design extension, but neither the brief's outflow-asymmetry test nor the tokenized-fund estimate exists. A cheaper test is also missing: the stablecoin asymmetry test can run on the data already archived. The June 2026 GIV revision dropped the formal asymmetry test that the May 2025 draft ran (Eq. 7 there: outflows +6-8 bp against inflows about -3 bp at day 10, only marginally significant).",
-      "fix": "Stage A, using existing data and labelled 'approximate public design'. Write the specification into DECISIONS.md before running it: horizons 0 (modified), 10 and 13 as primary; H0 beta_plus = beta_minus; alpha = 0.05; report all of h = 0..40. Then estimate (1) a reduced-form LP of the 3-month yield change on giv5_plus = max(giv5, 0) and giv5_minus = min(giv5, 0), with the public controls, HAC, and a Wald test of equality; (2) IV with flow_plus and flow_minus instrumented by giv5_plus and giv5_minus, reporting each first-stage F and Anderson-Rubin confidence sets. The reviewer measured an outflow first-stage F of about 3.4-3.6 (inflow 90.7), so the IV outflow coefficient will probably be weakly identified. Say so plainly rather than print a point estimate. (3) the May-style beta2 x Flow x 1[Flow<0] term as a labelled comparator, noting that its indicator is endogenous. Add tests on synthetic data with a known asymmetry. Write the nulls into RESULTS.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "completeness",
-      "issue": "No tokenized-fund flow series and no fund estimate. The reviewer's arithmetic shows a fund IV design would be badly underpowered, so it needs a pre-registered minimum detectable effect (MDE) and a bounds framing rather than a point-estimate framing.",
-      "fix": "Stage B, labelled approximate. (1) Panel: daily end-of-UTC-day totalSupply at pinned blocks for issuer-documented fund contracts (BUIDL classes and chains, USTB, USYC, OUSG, BENJI through keyless Stellar Horizon, plus others with at least $100M AUM). Verify contract addresses from issuer documentation. Sum chains within each fund so bridge moves net out. Value flows as delta-units x NAV for accumulating funds. Subtract fund units held by stablecoin issuers and reserves (USDtb, Sky/Spark, Frax) so flows already counted in the stablecoin series aren't counted twice. Report coverage as a share of sector AUM against ECB MPB 33 (about EUR 7B) and NBER w35412 ($15.6B at 2026-05-04). (2) Sample 2024-03-01 to the latest FRED date, plus a 2026-only subsample. (3) Before estimating, record the MDE in DECISIONS.md, computed from the stablecoin residual variance. Reviewer arithmetic, with a fund 5-day flow SD of $0.21-0.40B and 540-720 rows: IV MDE about 8-19x the public stablecoin per-dollar estimate, and OLS MDE about 2.4-5.7x. (4) Primary test: an OLS LP with the public controls plus the contemporaneous 5-day stablecoin flow, using sign-split flows and HAC. Report it as a conditional association with confidence intervals expressed in bp per $1B and interpreted under the model assumptions. Run the GIV only as a secondary test, and only if at least 5 active fund-chain pairs exist on at least 90% of days and the first-stage F is at least 10; otherwise report it as unavailable. (5) State reverse causality explicitly: fund yields equal bill yields minus fees, and flows chase DeFi spreads (NBER w35412).",
-      "owner": "agent"
-    },
-    {
-      "dimension": "evidence",
-      "issue": "Selective interval reporting points toward a null. RESULTS, HANDOFF and draft 3 stress that 'all three reported pointwise 95% intervals include zero' (h = 0 modified, 10 and 13). In the same results JSON, the pointwise intervals exclude zero at h = 6-9, 11-12, 20 and 22 (for example h = 20: -5.22 bp, SE 2.62).",
-      "fix": "Add the full h = 0..40 IRF to RESULTS, as a table or chart, with pointwise intervals and a simultaneous sup-t band. Name the horizons whose pointwise interval excludes zero, and replace the 'all three include zero' sentence with a statement about the whole path.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "evidence",
-      "issue": "The strongest validation of the reconstruction is missing. The pooled-MAD choice reproduces the paper's Table 5 daily-GIV moments (public 0.037 / 0.203 / -0.70 / 1.06 against published 0.04 / 0.20 / -0.71 / 1.07). A per-pair MAD destroys the instrument (first-stage F 0.1). The 5-day GIV (0.19 / 0.53 / -2.05 / 2.50 against 0.21 / 0.53 / -1.90 / 2.48) and the IRF shape also match (-3.49 against about -4 at day 10; -4.00 against a trough of about -5 at day 13; about -4 to -5.5 over days 10-25, against 3 to 4 in the paper), and none of this is reported. Two mismatches are also unreported: the auction mean (14.49 against 14.4) and the DTS TGA proxy (n 1,314 and min 22.9, against 1,365 and 44.8).",
-      "fix": "Have replicate.py write daily-GIV summary statistics, plus a per-pair-MAD sensitivity, to the results JSON. Add a RESULTS table with the published and public value side by side for every Table 1/5 variable used, including the mismatches. Add a paper-against-public IRF comparison at h = 0, 10, 13 and 20-25, using the paper's text values (Section 3.4).",
-      "owner": "agent"
-    },
-    {
-      "dimension": "evidence",
-      "issue": "Equation (4)'s Xt includes the contemporaneous 5-day change in the 3-month yield (and the 1M/6M changes) at every horizon. At h > 0 that is a post-treatment control that absorbs part of the response. Only the h = 0 degeneracy is discussed.",
-      "fix": "In METHOD and in RESULTS next to the IRF, state that the inherited specification conditions every h > 0 response on y(t) - y(t-5). Add a sensitivity that drops it at all horizons (the same as the modified impact fit) and report it.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "usefulness",
-      "issue": "Prior art is not named anywhere in the repo, beyond the versions of WP 1270. The closest work is NBER w35412 (Lin, Prasad, Rabetti and Zhang, July 2026). It builds daily tokenized-Treasury sector flows from DeFiLlama TVL (795 days, SD $93.2M), says the effect on T-bill markets is 'open and beyond the scope', and argues the direct channel is de minimis by arithmetic. It does not cite WP 1270. Other relevant work: Georgetown Psaros (Aggarwal, Song and Zhao, September 2026; RWA.xyz panel of 79 products); ECB Macroprudential Bulletin 33 (April 2026; TMMFs about EUR 7B, top ten over 90%); BIS Bulletin 115 (November 2025); Burgess and Ume, SSRN 7362466 (a null on routine stablecoin flows; abstract seen only through search); and the May 2025 WP 1270 asymmetry result.",
-      "fix": "Add a 'Prior art and contribution' section to README and RESULTS, and rows to SOURCES with access dates, marking SSRN items as search-snippet-only unless fetched. Describe how a conditional association and an asymmetry test would address questions left open in the cited work.",
-      "owner": "agent"
+      "dimension": "answer",
+      "owner": "agent",
+      "issue": "The README title and lede call the full-sample day-10 result an 'asymmetric association'. Signed slopes in evidence/fund-results.json are +7.18 bp/$B for inflows and -6.57 for outflows, so a $1B inflow and a $1B outflow are both followed by roughly +7 bp. The equality rejection reflects that V-shape, not larger outflow effects. The reviewer's pooled linear fit on the same rows (fit_slopes 'linear', gross, h=10) gives -1.31 bp/$B [-5.38, 2.76]: no directional association. In 2026 the linear slope is -23.19 [-42.10, -4.28] gross and -17.47 [-29.87, -5.07] after mapped-reserve subtraction (pointwise). So the 2026 directional association survives the reserve adjustment that the headline says weakens the result. Readers will take 'asymmetry' to mean the BIS story of outflows outweighing inflows.",
+      "fix": "Add the pooled linear slope path, with sup-t bands, for every fund treatment and sample to scripts/extend.py and fund-results.json. Mark it in DECISIONS.md as a post-protocol addition. Rewrite the README title, the lede and the bold RESULTS sentence around three points. (1) Full sample: no directional association, and yields rose after large moves in either direction. (2) 2026: outflows lined up with higher yields, and the linear association remains after reserve subtraction. (3) Equal-slope tests: gross rejects, adjusted is fragile (see the evidence gap). State in the lede that the data cannot say whether fund flows move yields."
     },
     {
       "dimension": "answer",
-      "issue": "The README opens with process jargon ('replication gate is closed'). It gives no one-line answer to the title question. It also undersells the result: the public reconstruction reproduces the paper's instrument moments and its medium-horizon IRF shape, and fails only on an impact specification that the printed controls make degenerate.",
-      "fix": "Lead with the observed public diagnostic, uncertainty and scope. Update the answer after the fund estimate is available.",
-      "owner": "agent"
+      "owner": "agent",
+      "issue": "The README hero image is the stablecoin IV benchmark, but the title and lede are about Ethereum BUIDL. Someone opening the page sees a chart that does not show the headline finding.",
+      "fix": "Lead with a fund exhibit, such as day-10 signed slopes (or linear slope) for gross and reserve-adjusted treatments, full sample and 2026, with intervals and a zero line. Move the stablecoin chart to the benchmark row or RESULTS."
+    },
+    {
+      "dimension": "evidence",
+      "owner": "agent",
+      "issue": "The interpretation layer omits sign economics. Under price pressure both signed slopes should be negative: inflows lower yields and outflows raise them. The full-sample inflow slope is +7.18 [1.72, 12.64], the wrong sign for that channel and consistent with reverse causality or common shocks. RESULTS presents the signed slopes without saying this next to the claim.",
+      "fix": "Under the sign-asymmetry table, add a paragraph that maps each signed slope onto the price-pressure prediction and names the wrong-sign full-sample inflow slope as evidence of confounding or reverse causality."
+    },
+    {
+      "dimension": "evidence",
+      "owner": "agent",
+      "issue": "The 2026 reserve-adjusted null that supports 'weakens after reserve adjustment' depends on the specification. Day 10 gives 17.84 [-20.28, 55.96], but day 13 gives 92.94 with simultaneous bounds [22.74, 163.15]. In a reviewer probe that drops rows with an FOMC decision inside the treatment window t-5..t (37 of 187 rows), the adjusted day-10 difference becomes 50.81 [14.92, 86.69]. The gross results hold up under the same exclusion: full 14.58 [7.12, 22.05], 2026 59.18 [35.23, 83.13]. The largest 2026 burn windows (ending September 17-23, 2026, -$289M to -$384M) straddle the September 15-16 FOMC. The largest full-sample windows (ending October 21-29, 2025, up to -$1.5B) sit just before the October 28-29, 2025 FOMC.",
+      "fix": "Add FOMC-treatment-window exclusion and FOMC-day dummy sensitivities to the sensitivity table, using Fed calendar dates with a source link. List the five largest gross and adjusted windows with dates, counterparties and outcomes. Describe the 2026 adjusted equality result as fragile across horizon and calendar specifications instead of as a clean null."
+    },
+    {
+      "dimension": "evidence",
+      "owner": "agent",
+      "issue": "No placebo, pre-trend or influence diagnostics are reported. Reviewer probes on the pinned panel found these results. Placebo with flow after the outcome window (t+11..t+16): full-sample difference 5.24 [-1.33, 11.81], 2026 13.28 [-10.96, 37.52]. Placebo with flow before it (t-15..t-10): full 2.81 [-4.04, 9.65], 2026 -19.45 [-40.77, 1.87] (p=.07). Leave-one-month-out on the gross day-10 difference: full range 10.72-19.22, minimum lower bound 3.46; 2026 range 46.03-68.44, minimum lower bound 20.55. Under fixed-b Bartlett critical values (about 2.02 full, 2.15 in 2026, against t of 3.88 and 5.07) the gross difference still rejects. These checks favour the project and should be reported.",
+      "fix": "Add lead and lag placebo rows, leave-one-month-out (or leave-one-episode-out) ranges and a fixed-b or EWC check to fund-results.json and the RESULTS sensitivity table."
+    },
+    {
+      "dimension": "evidence",
+      "owner": "agent",
+      "issue": "Unmapped concentrated holders. A keyless Blockscout holder read on 2026-11-27 lists two unmapped BUIDL-I holders, 0x68A9...5Dff1 (Gnosis Safe, about $113.6M) and 0xf8b2...2e0c (about $100.8M). Together they hold about 89% of the $239.4M BUIDL-I supply at the pinned cutoff, and neither is attributed. The issuer feed also lists USDtb and RLUSD offramp contracts (0x4580...e0a0 and 0x04FB...8e66; current BUIDL balances are zero). RLUSD is one of the seven stablecoins in the control flow. No decomposition shows how much gross flow variance comes from mapped reserves, other concentrated holders or the rest.",
+      "fix": "From transfers.json, attribute each mint and burn (tracing redemption-wallet hops) to counterparty groups: mapped reserve, issuer offramp or onramp contracts, top-10 unmapped holders, and the rest. Report each group's share of five-day flow variance in both samples. Add the offramp and redemption addresses to the receipt with their balance histories, or record that their balances stay zero."
+    },
+    {
+      "dimension": "evidence",
+      "owner": "agent",
+      "issue": "The stablecoin sign test reports only the reduced-form difference, not its direction. At day 10 the positive-GIV slope is -2.13 [-3.80, -0.46] and the negative-GIV slope is +0.82 [-1.01, 2.66]: there is an inflow-side response and no detectable outflow response, if anything opposite in sign. That runs against the May 2025 draft's larger-outflow finding, which RESULTS cites without the contrast.",
+      "fix": "Add the two signed reduced-form slopes at h=0, 10 and 13 to the stablecoin sign table, with one sentence contrasting them with the May 2025 Eq. (7) pattern."
     },
     {
       "dimension": "reproducibility",
-      "issue": "A clean clone cannot reproduce the results. The tests pass, but 'snapshot.py verify' and 'replicate' fail with a raw FileNotFoundError traceback, and 'refetch' will always fail on CoinMarketCap SHA-256 because response bodies carry request timestamps. There is no content-level comparison of a live refetch against the archive.",
-      "fix": "Improve the missing-archive error. Compare parsed observations across captures in a later reproducibility slice. The public README now gives the archive and refetch commands.",
-      "owner": "agent"
+      "owner": "agent",
+      "issue": "The chart cannot be regenerated from the documented environment. scripts/figure.py imports matplotlib and fontTools, which requirements.txt omits. The README gives no figure command, and the font files and their source are neither bundled nor named. In a separate venv with matplotlib 3.11.2, fonttools 4.69.1 and the Proofline fonts, the reviewer got the same data and layout but not the same bytes: e78ba801... against the published 6642efb8..., with about 2.5% of pixels differing by more than 0.02.",
+      "fix": "Add requirements-figure.txt with pinned matplotlib and fontTools, a README figure command, the font source, version and SHA-256 values, and a data-level check (figure.py --check comparing the plotted arrays with the JSON) so that verification does not depend on PNG bytes."
     },
     {
-      "dimension": "reproducibility",
-      "issue": "Exact reproduction depends on an ignored archive containing provider data and third-party PDFs.",
-      "fix": "The archive stays private. Keep source links, capture dates, hashes and fetch code public.",
-      "owner": "rahil"
+      "dimension": "usefulness",
+      "owner": "agent",
+      "issue": "The most decision-relevant fund-side finding goes unstated. In the full sample, BUIDL Ethereum flows show no directional relation to 3-month yields, while large moves of either sign precede higher yields. Most 2026 variation comes from stablecoin-reserve allocators: the day-10 flow SD falls from $85M to $36M after mapped subtraction. An RWA team would use exactly that, for example to judge double counting in sector flow series such as NBER w35412's TVL measure, which includes reserve positions. The current framing ('asymmetry weakens') is harder to act on.",
+      "fix": "After the answer and holder-decomposition fixes, add a short 'What this means for tokenization teams' paragraph to RESULTS and the README. Quantify the share of flows that comes from stablecoin reserves and what that implies for flow-based sector measures and double counting."
     },
     {
-      "dimension": "code",
-      "issue": "The full=True path of equation4 (ADDITIONAL_CHANGES/LEVELS, monetary_surprise) never runs in the pipeline and is exercised only by a synthetic test, so it is speculative code. No test covers the failure paths in market_cap_flow (wrong asset, duplicate date, negative cap), treasury_cash label and field stitching, the public_controls auction checks, verify() checksum or URL mismatch, residualize collinearity or the hac_variance degrees-of-freedom guard. There is no end-to-end test of main() on a small synthetic archive.",
-      "fix": "Delete the full=True path and its constants, or wire it to real inputs. Add failure-path tests that assert the specific ValueError messages. Add a test that writes a three-asset synthetic archive with its own receipt, runs main() and checks the JSON keys, gate status and one known coefficient. Add the asymmetry code from Stage A with a test on a known asymmetric data-generating process.",
-      "owner": "agent"
+      "dimension": "usefulness",
+      "owner": "rahil",
+      "issue": "Coverage is two Ethereum share classes: 8.1% of the NBER May 4, 2026 sector universe and 45% of NBER's BUIDL figure. The probe receipt shows that keyless multi-chain history is unavailable today. Arbitrum and Polygon returned 403, Avalanche and BNB returned 404, Solana and Aptos serve current state only, and RWA.xyz returned 401.",
+      "fix": "Decide whether to authorize a keyed historical source, such as an RWA.xyz key or a keyed archive or indexer for Solana, Arbitrum and Avalanche, to extend the ledger beyond Ethereum. Otherwise keep the narrowed panel as the final keyless scope."
+    },
+    {
+      "dimension": "completeness",
+      "owner": "agent",
+      "issue": "DECISIONS.md commits to 'USTB and USYC Ethereum reads provide separate NAV-weighted comparisons where continuous'. RESULTS reports neither comparison, and DECISIONS never closes the item. SOURCES says only that current oracles returned no data at 2024 checkpoints, while the legacy USYC oracle did return data at both.",
+      "fix": "Run the USYC Ethereum comparison using the legacy oracle for NAV, or add a dated DECISIONS entry that drops both comparisons, citing the oracle checks and the missing cross-chain unit history."
+    },
+    {
+      "dimension": "completeness",
+      "owner": "time",
+      "issue": "A full calendar-2026 subsample needs December 2026 yields, macro data and onchain observations.",
+      "fix": "After FRED DGS3MO and TreasuryDirect publish through December 31, 2026 (early January 2027), move END in scripts/fund_snapshot.py to 2026-12-31. Then run 'python -m scripts.fund_snapshot discover', 'python -m scripts.fund_snapshot macro' and 'python -m scripts.extend fund', and update the receipts and RESULTS."
     },
     {
       "dimension": "documentation",
-      "issue": "STATE.md ('Next action: none under this brief') and HANDOFF.md ('No decision is required') are now stale, because Rahil has reopened the stopping condition. The reopening and the scope of the approximate-extension authorization aren't recorded in DECISIONS.md.",
-      "fix": "The reopening, approximate scope and publication authorization are now recorded in DECISIONS.md, STATE.md and HANDOFF.md. Update the handoff after the extension.",
-      "owner": "agent"
+      "owner": "agent",
+      "issue": "Several docs have small stale or broken parts. In docs/METHOD.md line 46 the math markup is malformed ('Use (x^+ = \\max(x,0))', '(x\\) and (x\\,1[x<0]\\)'). HANDOFF.md says 'The implementation is in the working tree', although it is committed at e4aefd1, and calls the second independent review pending. STATE.md's next action is this review. docs/README.md describes QUALITY.md as covering 'the earlier diagnostic'. HANDOFF.md also says the clean-checkout 'fund JSON were byte-identical'. In the reviewer's clean rerun the fund JSON matched only after the documented exclusion of macro_input_sha256, because 39 CoinMarketCap response hashes differed while the normalized macro panel hash a6606e5a... matched. RESULTS states this correctly; HANDOFF does not.",
+      "fix": "Replace the markup with plain Unicode (x⁺ = max(x, 0), x⁻ = min(x, 0); the comparator uses x and x·1[x<0]). Update HANDOFF, STATE and docs/README to cite the round-2 review and its open gaps. Change the HANDOFF byte-identity sentence to match RESULTS: fund estimates match after excluding response-byte hashes."
     },
     {
       "dimension": "post_kit",
-      "issue": "Three of the four drafts lead with a non-result ('still open', 'unestimated'), so the point at a glance is weak. None uses the strongest public findings: the IRF-shape match, the daily-GIV match, or (later) the MDE bound. No chart exists, although the IRF is the natural exhibit. Draft 4 publicly says a BIS paper's printed impact controls are degenerate, before the authors have had a chance to respond.",
-      "fix": "After Stages A and B, redraft three to five posts, each leading with one finding: the reproduced IRF against the paper, the fund-flow bound, and the asymmetry result or its weak-identification null. Add one IRF card, with at most 20 words, a zero baseline, and pointwise and sup-t bands, checked against tufte-graphics and dataviz. Link every number to a RESULTS anchor. Design approval stays with Rahil.",
-      "owner": "agent"
+      "owner": "agent",
+      "issue": "The fund finding has no exhibit. The only card is the stablecoin IV path, while the headline result and draft 2 concern BUIDL. Draft 2 gives the gross +5.97 bp point estimate without its interval ([+3.87, +8.07]) but gives one for the adjusted estimate, and does not say the interval is pointwise.",
+      "fix": "Add one fund card of at most 20 words, with a zero baseline and gross and adjusted intervals, run through figure.py-style automated checks. Give both intervals in draft 2 and label them pointwise. Redraft any 'asymmetry' wording after the answer fix."
     },
     {
       "dimension": "post_kit",
-      "issue": "Draft 4 (the impact-control identity) critiques a named BIS working paper, and the authors' actual coding is unknown.",
-      "fix": "Any outreach or social publication requires separate authorization from the project owner.",
-      "owner": "rahil"
+      "owner": "rahil",
+      "issue": "Visual approval of the chart, and of any new fund card, and authorization to publish posts belong to the project owner.",
+      "fix": "Review evidence/stablecoin-yield-response.png (SHA-256 6642efb8...) and posts/DRAFTS.md. Approve or reject, and separately authorize or decline posting."
     },
     {
-      "dimension": "completeness",
-      "issue": "The fund panel needs keyless historical state across chains. PublicNode Ethereum rejected archive eth_call and historical eth_getLogs ('Archive requests require a personal token'). eth.drpc.org served a keyless archive eth_call (BUIDL Ethereum supply of about $0.52B at block 20,800,000, against $0.167B on 2026-11-27). The BRIEF allows 'PublicNode, chain public endpoints'. drpc is a third-party aggregator, and its inclusion is ambiguous.",
-      "fix": "Use authorized, keyless public read endpoints. Record source access and coverage limitations.",
-      "owner": "rahil"
-    },
-    {
-      "dimension": "completeness",
-      "issue": "The brief asks for a 2026 sample. A full calendar-2026 subsample can't exist until FRED and Treasury publish data for late December 2026.",
-      "fix": "Use the latest available pinned end date. A later full-year rerun requires the corresponding 2026 yield and Treasury inputs.",
-      "owner": "time"
+      "dimension": "code",
+      "owner": "agent",
+      "issue": "The fund pipeline's failure paths are untested. Missing cases: in transfer_history, a repeated cursor, duplicate log indexes, non-6-decimal transfers and the page budget; read_funds digest mismatch; macro_panel receipt mismatch; capture_chain mismatches between RPC supply or balances and the event ledger; and the inconsistent-balance error in contract_ledger. No synthetic end-to-end fund_analysis test exists. simultaneous() is untested: no check that the critical value is about 1.96 for one horizon or for perfectly correlated horizons, or near the Šidák value for independent ones. ar_profile_equal is tested only through one p<0.05 assertion. Ledger logic is duplicated in fund_snapshot.ledger and extend.contract_ledger. figure.py is untested.",
+      "fix": "Add mocked-network tests that assert each ValueError message. Add a synthetic transfers-plus-macro archive with known split slopes run through fund_analysis. Add sup-t critical-value tests and a brute-force grid check of the AR equality profile. Consolidate the two ledger functions or add an equivalence test. Test figure.py's ordering check without rendering."
     }
   ],
+  "rahil_decisions": [
+    "Keep the raw provider archive private; publish aggregate outputs and receipts (standing decision, round 1).",
+    "Approve or reject the stablecoin chart and any new fund card; design approval is the owner's.",
+    "Authorize or decline X posting and any outreach; none is authorized now.",
+    "Decide whether to authorize a keyed historical multi-chain source to extend BUIDL coverage beyond Ethereum, or accept the keyless Ethereum scope as final."
+  ],
+  "pending_exempt": [
+    "Coverage is two Ethereum share classes: 8.1% of the NBER May 4, 2026 sector universe and 45% of NBER's BUIDL figure. The",
+    "A full calendar-2026 subsample needs December 2026 yields, macro data and onchain observations.",
+    "Visual approval of the chart, and of any new fund card, and authorization to publish posts belong to the project owner."
+  ],
+  "verification": {
+    "environment": "Clean clone of HEAD in an isolated directory, Python 3.13.15, pinned requirements, no provider archive",
+    "tests": "16 tests OK",
+    "stablecoin_refetch": "exit 0; 14 EXACT_BYTES, 39 SAME_OBSERVATIONS, 1 SAME_OBSERVATIONS_VIA_TREASURYDIRECT, 3 PINNED_FEDERAL_EXTRACT; Fiscal Data auctions and DTS requests failed and the fallbacks ran",
+    "stablecoin_results": "byte-identical to evidence/stablecoin-results.json",
+    "stablecoin_extension": "matches after the documented exclusion of mode, source_comparison and auction_source",
+    "fund_chain": "19,408 transfers; history fingerprint 95c9048a... matches the receipt; 4 min 19 s",
+    "fund_results": "matches after the documented exclusion of macro_input_sha256 (39 CoinMarketCap response hashes differ; normalized macro panel hash a6606e5a... matches)",
+    "figure": "Same data and layout regenerated with undeclared matplotlib 3.11.2 and fonttools 4.69.1 and Proofline fonts; not byte-identical (e78ba801... against 6642efb8...)",
+    "reviewer_probes": "Linear slopes, leave-one-month-out, fixed-b, lead and lag placebos, FOMC exclusions; run on the pinned panel with project functions; see docs/QUALITY.md"
+  },
   "history": [
     {
       "round": 1,
       "overall": 5,
-      "head": "a54e612d466db1f63b745f5a139922f43b76b492"
+      "head": "a54e612d466db1f63b745f5a139922f43b76b492",
+      "scores": {
+        "answer": 6,
+        "evidence": 7,
+        "reproducibility": 6,
+        "usefulness": 5,
+        "completeness": 5,
+        "documentation": 7,
+        "post_kit": 6,
+        "code": 7
+      },
+      "reviewed_at": "2026-11-27T03:39:51Z",
+      "reviewed_scope": "Archived stablecoin diagnostic and proposed approximate extension",
+      "gaps": [
+        {
+          "dimension": "completeness",
+          "issue": "The project owner has reopened the research scope and authorized an approximate public-design extension, but neither the brief's outflow-asymmetry test nor the tokenized-fund estimate exists. A cheaper test is also missing: the stablecoin asymmetry test can run on the data already archived. The June 2026 GIV revision dropped the formal asymmetry test that the May 2025 draft ran (Eq. 7 there: outflows +6-8 bp against inflows about -3 bp at day 10, only marginally significant).",
+          "fix": "Stage A, using existing data and labelled 'approximate public design'. Write the specification into DECISIONS.md before running it: horizons 0 (modified), 10 and 13 as primary; H0 beta_plus = beta_minus; alpha = 0.05; report all of h = 0..40. Then estimate (1) a reduced-form LP of the 3-month yield change on giv5_plus = max(giv5, 0) and giv5_minus = min(giv5, 0), with the public controls, HAC, and a Wald test of equality; (2) IV with flow_plus and flow_minus instrumented by giv5_plus and giv5_minus, reporting each first-stage F and Anderson-Rubin confidence sets. The reviewer measured an outflow first-stage F of about 3.4-3.6 (inflow 90.7), so the IV outflow coefficient will probably be weakly identified. Say so plainly rather than print a point estimate. (3) the May-style beta2 x Flow x 1[Flow<0] term as a labelled comparator, noting that its indicator is endogenous. Add tests on synthetic data with a known asymmetry. Write the nulls into RESULTS.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "completeness",
+          "issue": "No tokenized-fund flow series and no fund estimate. The reviewer's arithmetic shows a fund IV design would be badly underpowered, so it needs a pre-registered minimum detectable effect (MDE) and a bounds framing rather than a point-estimate framing.",
+          "fix": "Stage B, labelled approximate. (1) Panel: daily end-of-UTC-day totalSupply at pinned blocks for issuer-documented fund contracts (BUIDL classes and chains, USTB, USYC, OUSG, BENJI through keyless Stellar Horizon, plus others with at least $100M AUM). Verify contract addresses from issuer documentation. Sum chains within each fund so bridge moves net out. Value flows as delta-units x NAV for accumulating funds. Subtract fund units held by stablecoin issuers and reserves (USDtb, Sky/Spark, Frax) so flows already counted in the stablecoin series aren't counted twice. Report coverage as a share of sector AUM against ECB MPB 33 (about EUR 7B) and NBER w35412 ($15.6B at 2026-05-04). (2) Sample 2024-03-01 to the latest FRED date, plus a 2026-only subsample. (3) Before estimating, record the MDE in DECISIONS.md, computed from the stablecoin residual variance. Reviewer arithmetic, with a fund 5-day flow SD of $0.21-0.40B and 540-720 rows: IV MDE about 8-19x the public stablecoin per-dollar estimate, and OLS MDE about 2.4-5.7x. (4) Primary test: an OLS LP with the public controls plus the contemporaneous 5-day stablecoin flow, using sign-split flows and HAC. Report it as a conditional association with confidence intervals expressed in bp per $1B and interpreted under the model assumptions. Run the GIV only as a secondary test, and only if at least 5 active fund-chain pairs exist on at least 90% of days and the first-stage F is at least 10; otherwise report it as unavailable. (5) State reverse causality explicitly: fund yields equal bill yields minus fees, and flows chase DeFi spreads (NBER w35412).",
+          "owner": "agent"
+        },
+        {
+          "dimension": "evidence",
+          "issue": "Selective interval reporting points toward a null. RESULTS, HANDOFF and draft 3 stress that 'all three reported pointwise 95% intervals include zero' (h = 0 modified, 10 and 13). In the same results JSON, the pointwise intervals exclude zero at h = 6-9, 11-12, 20 and 22 (for example h = 20: -5.22 bp, SE 2.62).",
+          "fix": "Add the full h = 0..40 IRF to RESULTS, as a table or chart, with pointwise intervals and a simultaneous sup-t band. Name the horizons whose pointwise interval excludes zero, and replace the 'all three include zero' sentence with a statement about the whole path.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "evidence",
+          "issue": "The strongest validation of the reconstruction is missing. The pooled-MAD choice reproduces the paper's Table 5 daily-GIV moments (public 0.037 / 0.203 / -0.70 / 1.06 against published 0.04 / 0.20 / -0.71 / 1.07). A per-pair MAD destroys the instrument (first-stage F 0.1). The 5-day GIV (0.19 / 0.53 / -2.05 / 2.50 against 0.21 / 0.53 / -1.90 / 2.48) and the IRF shape also match (-3.49 against about -4 at day 10; -4.00 against a trough of about -5 at day 13; about -4 to -5.5 over days 10-25, against 3 to 4 in the paper), and none of this is reported. Two mismatches are also unreported: the auction mean (14.49 against 14.4) and the DTS TGA proxy (n 1,314 and min 22.9, against 1,365 and 44.8).",
+          "fix": "Have replicate.py write daily-GIV summary statistics, plus a per-pair-MAD sensitivity, to the results JSON. Add a RESULTS table with the published and public value side by side for every Table 1/5 variable used, including the mismatches. Add a paper-against-public IRF comparison at h = 0, 10, 13 and 20-25, using the paper's text values (Section 3.4).",
+          "owner": "agent"
+        },
+        {
+          "dimension": "evidence",
+          "issue": "Equation (4)'s Xt includes the contemporaneous 5-day change in the 3-month yield (and the 1M/6M changes) at every horizon. At h > 0 that is a post-treatment control that absorbs part of the response. Only the h = 0 degeneracy is discussed.",
+          "fix": "In METHOD and in RESULTS next to the IRF, state that the inherited specification conditions every h > 0 response on y(t) - y(t-5). Add a sensitivity that drops it at all horizons (the same as the modified impact fit) and report it.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "usefulness",
+          "issue": "Prior art is not named anywhere in the repo, beyond the versions of WP 1270. The closest work is NBER w35412 (Lin, Prasad, Rabetti and Zhang, July 2026). It builds daily tokenized-Treasury sector flows from DeFiLlama TVL (795 days, SD $93.2M), says the effect on T-bill markets is 'open and beyond the scope', and argues the direct channel is de minimis by arithmetic. It does not cite WP 1270. Other relevant work: Georgetown Psaros (Aggarwal, Song and Zhao, September 2026; RWA.xyz panel of 79 products); ECB Macroprudential Bulletin 33 (April 2026; TMMFs about EUR 7B, top ten over 90%); BIS Bulletin 115 (November 2025); Burgess and Ume, SSRN 7362466 (a null on routine stablecoin flows; abstract seen only through search); and the May 2025 WP 1270 asymmetry result.",
+          "fix": "Add a 'Prior art and contribution' section to README and RESULTS, and rows to SOURCES with access dates, marking SSRN items as search-snippet-only unless fetched. Describe how a conditional association and an asymmetry test would address questions left open in the cited work.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "answer",
+          "issue": "The README opens with process jargon ('replication gate is closed'). It gives no one-line answer to the title question. It also undersells the result: the public reconstruction reproduces the paper's instrument moments and its medium-horizon IRF shape, and fails only on an impact specification that the printed controls make degenerate.",
+          "fix": "Lead with the observed public diagnostic, uncertainty and scope. Update the answer after the fund estimate is available.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "reproducibility",
+          "issue": "A clean clone cannot reproduce the results. The tests pass, but 'snapshot.py verify' and 'replicate' fail with a raw FileNotFoundError traceback, and 'refetch' will always fail on CoinMarketCap SHA-256 because response bodies carry request timestamps. There is no content-level comparison of a live refetch against the archive.",
+          "fix": "Improve the missing-archive error. Compare parsed observations across captures in a later reproducibility slice. The public README now gives the archive and refetch commands.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "reproducibility",
+          "issue": "Exact reproduction depends on an ignored archive containing provider data and third-party PDFs.",
+          "fix": "The archive stays private. Keep source links, capture dates, hashes and fetch code public.",
+          "owner": "rahil"
+        },
+        {
+          "dimension": "code",
+          "issue": "The full=True path of equation4 (ADDITIONAL_CHANGES/LEVELS, monetary_surprise) never runs in the pipeline and is exercised only by a synthetic test, so it is speculative code. No test covers the failure paths in market_cap_flow (wrong asset, duplicate date, negative cap), treasury_cash label and field stitching, the public_controls auction checks, verify() checksum or URL mismatch, residualize collinearity or the hac_variance degrees-of-freedom guard. There is no end-to-end test of main() on a small synthetic archive.",
+          "fix": "Delete the full=True path and its constants, or wire it to real inputs. Add failure-path tests that assert the specific ValueError messages. Add a test that writes a three-asset synthetic archive with its own receipt, runs main() and checks the JSON keys, gate status and one known coefficient. Add the asymmetry code from Stage A with a test on a known asymmetric data-generating process.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "documentation",
+          "issue": "STATE.md ('Next action: none under this brief') and HANDOFF.md ('No decision is required') are now stale, because Rahil has reopened the stopping condition. The reopening and the scope of the approximate-extension authorization aren't recorded in DECISIONS.md.",
+          "fix": "The reopening, approximate scope and publication authorization are now recorded in DECISIONS.md, STATE.md and HANDOFF.md. Update the handoff after the extension.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "post_kit",
+          "issue": "Three of the four drafts lead with a non-result ('still open', 'unestimated'), so the point at a glance is weak. None uses the strongest public findings: the IRF-shape match, the daily-GIV match, or (later) the MDE bound. No chart exists, although the IRF is the natural exhibit. Draft 4 publicly says a BIS paper's printed impact controls are degenerate, before the authors have had a chance to respond.",
+          "fix": "After Stages A and B, redraft three to five posts, each leading with one finding: the reproduced IRF against the paper, the fund-flow bound, and the asymmetry result or its weak-identification null. Add one IRF card, with at most 20 words, a zero baseline, and pointwise and sup-t bands, checked against tufte-graphics and dataviz. Link every number to a RESULTS anchor. Design approval stays with Rahil.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "post_kit",
+          "issue": "Draft 4 (the impact-control identity) critiques a named BIS working paper, and the authors' actual coding is unknown.",
+          "fix": "Any outreach or social publication requires separate authorization from the project owner.",
+          "owner": "rahil"
+        },
+        {
+          "dimension": "completeness",
+          "issue": "The fund panel needs keyless historical state across chains. PublicNode Ethereum rejected archive eth_call and historical eth_getLogs ('Archive requests require a personal token'). eth.drpc.org served a keyless archive eth_call (BUIDL Ethereum supply of about $0.52B at block 20,800,000, against $0.167B on 2026-11-27). The BRIEF allows 'PublicNode, chain public endpoints'. drpc is a third-party aggregator, and its inclusion is ambiguous.",
+          "fix": "Use authorized, keyless public read endpoints. Record source access and coverage limitations.",
+          "owner": "rahil"
+        },
+        {
+          "dimension": "completeness",
+          "issue": "The brief asks for a 2026 sample. A full calendar-2026 subsample can't exist until FRED and Treasury publish data for late December 2026.",
+          "fix": "Use the latest available pinned end date. A later full-year rerun requires the corresponding 2026 yield and Treasury inputs.",
+          "owner": "time"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "overall": 6,
+      "head": "e4aefd105c5403cb3c0c3aa636752ad9f603e109",
+      "scores": {
+        "answer": 6,
+        "evidence": 7,
+        "reproducibility": 8,
+        "usefulness": 6,
+        "completeness": 8,
+        "documentation": 8,
+        "post_kit": 8,
+        "code": 7
+      },
+      "reviewed_at": "2026-11-27T04:36:28Z"
     }
-  ],
-  "reviewed_scope": "Archived stablecoin diagnostic and proposed approximate extension",
-  "reviewed_head": "a54e612d466db1f63b745f5a139922f43b76b492",
-  "rahil_decisions": [
-    "Keep the raw archive private. Publish aggregate research outputs and source receipts.",
-    "Proceed with the approximate noncausal extension and formal asymmetry analysis.",
-    "Prepare a sanitized GitHub repository for authorized publication. Social posting and outreach require separate authorization."
   ]
 }
