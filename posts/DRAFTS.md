@@ -1,6 +1,6 @@
 # X drafts
 
-**Correction pending.** A mapped reserve sent shares for redemption one day before the issuer burned them. Same-day wallet subtraction misclassified the intervening balance. The 2026 reserve-adjusted estimates, chart and draft are under correction. [Final review](../docs/QUALITY.md).
+**November 27, 2026 correction.** The revised BUIDL draft and card include reserve shares held in redemption custody until burn. [Correction details](../docs/RESULTS.md#november-27-2026-settlement-correction)
 
 Prepared for owner review. Each draft stands on its own and links to the matching evidence.
 
@@ -18,15 +18,15 @@ The 3-month yield estimate per $3.5B of stablecoin flow is about −3.5 bp at da
 
 ## What reserve adjustment changes
 
-In 2026 through Nov. 24, the day-10 yield estimate per $100M Ethereum BUIDL net burn was +5.97 bp [3.87, 8.07] gross and +2.84 bp [−0.09, 5.77] after subtracting mapped reserves. Both intervals are pointwise 95%.
+Through Nov. 24, 2026, a $100M Ethereum BUIDL outflow was associated with 5.97 bp higher 3-month yields after 10 weekdays [3.87, 8.07]. After removing mapped stablecoin reserves, the estimate was 4.88 bp [1.85, 7.90]. Both intervals are pointwise 95%.
 
 [2026 estimates](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#sign-asymmetry-test)
 
-Attach [Yields after BUIDL flows](../evidence/fund-yield-response.png).
+Attach [2026 BUIDL outflows preceded higher bill yields](../evidence/fund-yield-response.png).
 
 **Alt text**
 
-Day-10 3-month yield estimates per $1B of Ethereum BUIDL flow, with pointwise 95% intervals. In the full sample, gross inflows and outflows correspond to +7.18 and +6.57 bp. In the 2026 sample through November, gross outflows correspond to +59.67 bp [38.66, 80.68] and reserve-adjusted outflows to +28.42 bp [−0.88, 57.73]. These are conditional associations expressed per $1B.
+Day-10 conditional 3-month yield estimates per $100M of Ethereum BUIDL flow. In the full sample, gross inflows and outflows correspond to +0.72 and +0.66 bp. In 2026 through November 24, gross outflows correspond to +5.97 bp [3.87, 8.07] and reserve-adjusted outflows to +4.88 bp [1.85, 7.90]. Whiskers show pointwise 95% intervals.
 
 ## What the stablecoin instrument identifies
 
@@ -42,9 +42,9 @@ The two observed Ethereum BUIDL contracts held $1.27B on May 4, 2026. That's abo
 
 ## Chart review
 
-Both 1200 × 675 cards use Proofline 1.0.0. The fund card has 19 words and the stablecoin card has 20, excluding numeric axis ticks. Each exact export was checked at full size, 400 px in color and 342 px in grayscale. The script verifies chart coordinates against JSON, interval order, zero line, layout, font hashes and 13.20:1 text contrast. The render check uses the mark shapes and line styles as well as tone. Exact visual approval belongs to the owner.
+Both 1200 × 675 cards use Proofline 1.0.0. Each card has 20 words, excluding numeric axis ticks. Each exact export was checked at full size, 400 px in color and 342 px in grayscale. The script verifies chart coordinates against JSON, interval order, zero line, layout, font hashes and 13.20:1 text contrast. The render check uses the mark shapes and line styles as well as tone. Exact visual approval belongs to the owner.
 
 | Card | SHA-256 |
 | --- | --- |
-| [Fund](../evidence/fund-yield-response.png) | `cf1addeed76a1ac1ae908faf8f525a5c316e679cf672ad2e583856ee37791c65` |
+| [Fund](../evidence/fund-yield-response.png) | `c1074338576d7b3d8a5be2c8873d3e568017a63d8a69d46f6e18e778454e479f` |
 | [Stablecoin](../evidence/stablecoin-yield-response.png) | `0cd3bfb5c2de017c110265e56feebb3ead3d990a0aed1f8b7c0165921e0bd3a4` |

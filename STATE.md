@@ -1,5 +1,9 @@
 # State
 
-The round 2 implementation repair and local reproduction checks are complete. [Results](docs/RESULTS.md) distinguish the signed fund tests from the exploratory pooled fits, event and influence diagnostics and wallet decomposition. The published BIS baseline gate remains closed. The two Ethereum BUIDL classes end November 24, 2026. The stablecoin sample ends March 2026.
+Next action: Rahil may review the cards or choose whether to broaden coverage. The three-round quality loop is closed.
 
-The [round 2 quality assessment](docs/QUALITY.md) records the pre-repair review. [Handoff](HANDOFF.md) records the repair checks and the owner decisions on scope and exact figure approval. The calendar-2026 rerun awaits year-end sources. The [online results](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md) follow the published branch.
+The November 27, 2026 final repair closes the seven agent-owned round 3 gaps. [Results](docs/RESULTS.md) and the [daily ledger](evidence/buidl-ethereum-daily.csv) reflect the settlement correction. The author-baseline verification gate remains closed. BUIDL ends November 24, 2026 and the stablecoin sample ends March 2026.
+
+The independent score trend is **5 → 6 → 7**, with final assessed HEAD `2cb826d`. GPT-6.2 Sol built the project, Claude Opus 5.5 independently scored it, and Astra independently verified the repair. The repair is unscored under the three-round limit. [Round 3 review](docs/QUALITY.md) · [Verification and decisions](HANDOFF.md)
+
+Rahil owns exact card approval, any posting or outreach authorization and whether to extend the keyless Ethereum scope with a historical multichain source. The full calendar-2026 rerun awaits year-end data. The [public repository](https://github.com/RahilBhavan/tokenized-fund-bill-yields) is MIT for code. Third-party inputs and OFL fonts retain their own terms. [Sources and reuse](docs/SOURCES.md#archive-and-redistribution)

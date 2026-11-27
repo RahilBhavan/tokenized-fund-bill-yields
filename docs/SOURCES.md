@@ -46,9 +46,19 @@ Accessed November 26, 2026 UTC. The [source receipt](../evidence/stablecoin-sour
 | Federal Reserve data via FRED | Series citations and graph query receipts only. The FRED collection includes third-party series with separate rights. [FRED terms](https://fred.stlouisfed.org/legal/terms/) |
 | Treasury Fiscal Data and Coin Metrics | Provider queries and checksums only. This project uses the same archive policy for all provider responses. |
 | Access probes and publisher pages | URL, HTTP status, content type, capture date and hash. No response body is included. |
-| Project outputs and dependencies | The evidence JSON and figure contain project-computed aggregate results and source metadata. The requirements file pins package versions. Dependency packages and third-party fonts are not bundled. |
+| Project outputs and dependencies | The evidence JSON and figure contain project-computed aggregate results and source metadata. The requirements file pins package versions. Dependency packages are fetched separately. The font binaries are bundled under their OFL 1.1 licenses. |
 
 The [stablecoin receipt](../evidence/stablecoin-sources.json) records 57 analysis files and 22 probes. The [canonical fingerprints](../evidence/stablecoin-content.json) distinguish changes in observations from changes in provider envelopes. The public fallback ships one [federal closing-balance extract](../evidence/treasury-closing-balance.csv) under the Bureau of the Fiscal Service's explicit right to copy, adapt and redistribute its API data. It contains 1,314 date and closing balance pairs in nominal USD millions and no private-provider observations. Its SHA-256 is `1045ef992c4072b4d4deeb0d580cbe167c26890bd449807c43bbcda231150d0b`. Original responses remain local. [Agency data license](https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization) · [DTS dataset](https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/)
+
+## Daily BUIDL ledger
+
+[evidence/buidl-ethereum-daily.csv](../evidence/buidl-ethereum-daily.csv) gives 999 daily UTC closes from 2024-03-01 to 2026-11-24 for the two Ethereum BUIDL share classes. The CSV SHA-256 is `9dc643e21f1ecfb93b5c094973b037113c3e144904d548d28ab513cdd6aba940`. The normalized input is the 19,408 indexed Ethereum Transfer events pinned in [fund-sources.json](../evidence/fund-sources.json), collected through the Blockscout token-transfer API and reconciled against dRPC archive state at the pinned blocks. Contract and wallet addresses, source URLs, observed block hashes, cutoff and input digest are in that receipt. The CSV is calculated from chain events and contains project-computed daily aggregates only. See [reproduction](RESULTS.md#reproduction) and [the lot method](METHOD.md#redemption-custody-and-settlement).
+
+- `date` is the UTC calendar date. Weekend rows carry closing state and include any weekend transfers.
+- `gross_supply_usd` combines both contracts at the $1-per-unit convention. Each `*_balance_usd` column is a directly observed closing balance, including the published bridge account. `mapped_wallets_usd` totals Anchorage, Spark, Grove, Frax and Grove Basin.
+- `redemption_wallet_usd` is all closing custody in the issuer's redemption wallet. `mapped_redemption_fifo_usd` is its mapped-origin subset. `adjusted_supply_usd` equals gross supply less direct mapped balances and those mapped-origin lots. Columns use nominal USD at the $1 convention and six decimal places. The CSV excludes yields and other macro controls.
+
+When reusing the ledger, cite the two Ethereum contracts, UTC cutoff, data hash and nominal valuation. The [MIT license](../LICENSE) covers project code. Commercial observations, provider response bodies and PDFs remain in ignored local storage. Retrieval and reuse of third-party inputs are subject to their own terms. [Blockscout API documentation](https://docs.blockscout.com/devs/apis) · [dRPC Ethereum access](https://drpc.org/docs/api-reference)
 
 ## Prior art
 
@@ -85,3 +95,19 @@ Captured November 27, 2026 UTC. The [transfer receipt](../evidence/fund-sources.
 The more complete fund panel remains open. Additional EVM transfer sources cover some deployments, but no single keyless endpoint supplied consistent historical shares across EVM, Solana, Aptos, Stellar and other chains. Cross-chain issuance and bridge escrow need common asset IDs and reconciled event/state histories. Issuer reserve reports and publicly attributed accounts do not reconstruct historical omnibus custody. Coverage percentages in Results compare observed gross nominal value with published totals of differing scope.
 
 Keyless DeFiLlama history returned zero TVL rows for BUIDL, USYC, Ondo and USTB. RWA.xyz returned HTTP 401. A first-page transfer probe worked on Optimism, while the checked Arbitrum and Polygon endpoints returned 403 and the Avalanche and BNB routes returned 404. Aptos returned current resources. Solana returned current mint supply and recent signatures. These reads establish narrower reconstruction routes, with chain-specific history retrieval and bridge reconciliation still required. [Probe receipt](../evidence/fund-coverage-probes.json)
+
+### September 2026 redemption
+
+On November 27, 2026 UTC, keyless dRPC `eth_getTransactionReceipt` and `eth_getBlockByNumber` reads confirmed all five BUIDL-I logs below, including contract, participants, exact units, block hash, UTC date and log index. Archive `balanceOf` for the redemption wallet returned $0 at block 25,990,740, $200M at 25,992,409 and $0 at 25,999,169. These are token custody observations. They do not date the issuer's cash settlement or Treasury trades. [Correction and interpretation](RESULTS.md#november-27-2026-settlement-correction)
+
+| UTC date | Block | Log index | BUIDL-I movement | $M |
+| --- | ---: | ---: | --- | ---: |
+| 2026-09-16 | 25,990,741 | 422 | [Grove to redemption](https://eth.blockscout.com/tx/0x84ea9c269c33a02db9f82ac7ab0ac26fd2e72d3c1349806207638cdfdb2ec7fb) | 50 |
+| 2026-09-16 | 25,991,990 | 376 | [Redemption to zero address](https://eth.blockscout.com/tx/0x2446f0e531ac0fc2a545628a791c37a55ac359ef1e5f1c1f0eb82de7a59e8f48) | 50 |
+| 2026-09-16 | 25,992,409 | 1374 | [Grove to redemption](https://eth.blockscout.com/tx/0x2e543f3986beee66032b8dbd5089a0347cfc97999152a504be8d756a9bcf895e) | 200 |
+| 2026-09-17 | 25,997,981 | 375 | [Grove to redemption](https://eth.blockscout.com/tx/0x20b53783f9a9efd821326aaae4e5dd54e43b1d3c5e9ed31fa4af8e377013b9ff) | 50 |
+| 2026-09-17 | 25,999,169 | 237 | [Redemption to zero address](https://eth.blockscout.com/tx/0x95b19bfab19d7a205eebabb235361dd848df991906ba0ce15d8e26d96ee2f5a1) | 250 |
+
+### Other observed redemption paths
+
+The pinned transfer archive shows three mapped-wallet sends through addresses outside the named redemption and ramp contracts. Each intermediary began and closed the day with zero balance for the relevant class. The event sequence shows two full same-day BUIDL-I burns after Anchorage transfers of [$1M on November 12, 2025](https://eth.blockscout.com/tx/0xaf252e060560f245bf6dbcc93acff8b2e86fd24f95c74059f491a4381a25ca04) and [$23.197777M on November 25, 2025](https://eth.blockscout.com/tx/0xa72166c0f6d18a9932390478f0c05bb2c66a07449105664595b5e16181ff663e). A [$1 BUIDL transfer from Grove Basin on July 6, 2026](https://eth.blockscout.com/tx/0x7eaea3e2d4634fdbf5bada087590e9df88c304eb9f8c603418104574c8d2dd7b) reached the redemption wallet in the same transaction and was included in a [$350,001 same-day burn](https://eth.blockscout.com/tx/0xd8706394fa1f75212aad845483b55f2c5ca4bf63541bd57e47a76e6aa8c34137). The decomposition uses the direct sender to the burn or redemption wallet. An upstream origin reassignment in these three cases changes descriptive attribution only. [Size of the sensitivity](RESULTS.md#november-27-2026-settlement-correction)

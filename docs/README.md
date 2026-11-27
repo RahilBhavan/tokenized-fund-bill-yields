@@ -4,4 +4,4 @@
 - [Results](RESULTS.md) gives the gate outcome, stablecoin sign tests, Ethereum BUIDL estimates and reproduction evidence.
 - [Sources](SOURCES.md) lists URLs, capture checksums, access limits and archive treatment.
 - [Decisions](DECISIONS.md) records the passing rule, review and approved extension.
-- [Quality review](QUALITY.md) preserves the round 2 independent assessment and the earlier diagnostic review. [Handoff](../HANDOFF.md) records the repair and outstanding owner decisions.
+- [Quality review](QUALITY.md) preserves the final round 3 independent assessment and both earlier reviews. [Handoff](../HANDOFF.md) records the repair and outstanding owner decisions.

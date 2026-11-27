@@ -44,6 +44,8 @@ def day10_checks(rows, flow, calendar):
     months = rows.index.to_period("M")
     leave_out = {str(month): fit(rows.loc[months != month]) for month in months.unique()}
     differences = [row["split"]["coefficients"]["difference"] for row in leave_out.values()]
+    pooled = {month: row["linear"]["coefficients"]["flow"] for month, row in leave_out.items()}
+    max_upper_month = max(pooled, key=lambda month: pooled[month]["pointwise95"][1])
     return {
         "fomc_source": FOMC_SOURCE, "fomc_dates": FOMC_DAYS.strftime("%Y-%m-%d").tolist(),
         "fomc_treatment_exclusion": fit(rows.loc[~inside]),
@@ -55,74 +57,149 @@ def day10_checks(rows, flow, calendar):
         "leave_one_month_out": {
             "estimates": [min(row["estimate"] for row in differences), max(row["estimate"] for row in differences)],
             "minimum_lower95": min(row["pointwise95"][0] for row in differences),
+            "pooled": {
+                "estimates": [min(row["estimate"] for row in pooled.values()),
+                              max(row["estimate"] for row in pooled.values())],
+                "maximum_upper95": pooled[max_upper_month]["pointwise95"][1],
+                "month_of_maximum_upper95": max_upper_month,
+            },
             "by_month": leave_out,
         },
     }
 
 
-def attributed_moves(events):
-    """Track mint/burn counterparties, assigning redemption wallet lots in FIFO order."""
+def redemption_lots(events):
+    """Yield each transfer with the FIFO lots it debits from redemption custody."""
     pending = deque()
-    for event in events:
+    previous = (-1, -1)
+    previous_day = ""
+    for event in sorted(events, key=lambda row: (row["block"], row["index"])):
+        key = event["block"], event["index"]
+        if key <= previous or event["day"] < previous_day:
+            raise ValueError("Duplicate log position or inconsistent UTC transfer dates")
+        previous, previous_day = key, event["day"]
         sender, receiver, value = event["from"], event["to"], event["value"]
-        day = event["day"]
-        if sender == ZERO:
-            yield day, receiver, value
-        if receiver == REDEMPTION and value:
-            pending.append((sender if sender != ZERO else REDEMPTION, value))
-        if sender == REDEMPTION and value:
-            left = value
-            while left and pending:
-                owner, lot = pending.popleft()
-                amount = min(left, lot)
-                if receiver == ZERO:
-                    yield day, owner, -amount
-                if lot > amount:
-                    pending.appendleft((owner, lot - amount))
-                left -= amount
-            if left and receiver == ZERO:
-                yield day, REDEMPTION, -left
-        elif receiver == ZERO:
-            yield day, sender, -value
+        if value < 0:
+            raise ValueError("Negative transfer value")
+        debits = []
+        if value and sender != receiver:
+            if receiver == REDEMPTION:
+                pending.append((event, value))
+            if sender == REDEMPTION:
+                left = value
+                while left and pending:
+                    origin, lot = pending.popleft()
+                    amount = min(left, lot)
+                    debits.append((origin, amount))
+                    if lot > amount:
+                        pending.appendleft((origin, lot - amount))
+                    left -= amount
+                if left:
+                    raise ValueError("Redemption debit exceeds the observed lot inventory")
+        yield event, debits
 
 
 class Counterparties:
-    """Aggregate exact token moves into account, window and variance receipts."""
+    """Reconcile redemption custody, burn attribution and adjusted flow per contract."""
 
-    def __init__(self, contracts, calendar):
+    def __init__(self, contracts, calendar, days):
         self.calendar = calendar
         self.balances = {}
         self.event_peaks = {}
         self.transfer_counts = {}
+        self.redemption = {}
+        self.pending = {}
+        self.redemption_bounds = {}
         mint_burn, adjustment = defaultdict(Counter), defaultdict(Counter)
         combined = Counter()
         for name, events in contracts.items():
             total = Counter()
             history = defaultdict(Counter)
             peaks, counts = Counter(), Counter()
-            for row in events:
+            queue = Counter()
+            pending_at_close = {}
+            bounds_at_close = {}
+            minimum = maximum = 0
+            audit = Counter(dict.fromkeys((
+                "incoming_lots", "burns", "burned_raw", "mapped_burned_raw",
+                "mixed_sender_burns", "mixed_mapped_unmapped_burns",
+                "overnight_mapped_burned_raw", "max_mapped_lag_calendar_days",
+                "nonburn_debits", "nonburn_debited_raw",
+            ), 0))
+            for row, debits in redemption_lots(events):
                 day = row["day"]
-                for address in {row["from"], row["to"]} - {ZERO}:
+                sender, receiver, value = row["from"], row["to"], row["value"]
+                for address in {sender, receiver} - {ZERO}:
                     counts[address] += 1
-                for address, value in event_moves(row):
-                    total[address] += value
-                    history[address][day] += value
+                for address, change in event_moves(row):
+                    total[address] += change
+                    history[address][day] += change
                     peaks[address] = max(peaks[address], total[address])
                     if address in MAPPED:
-                        adjustment[day][address] -= value
+                        adjustment[day][address] -= change
+                if sender == ZERO:
+                    mint_burn[day][receiver] += value
+                if receiver == ZERO and sender != REDEMPTION:
+                    mint_burn[day][sender] -= value
+                if receiver == REDEMPTION and sender != REDEMPTION and value:
+                    owner = REDEMPTION if sender == ZERO else sender
+                    queue[owner] += value
+                    audit["incoming_lots"] += 1
+                    if owner in MAPPED:
+                        adjustment[day][owner] -= value
+                        minimum += value
+                        maximum += value
+                if debits:
+                    # Any ordering can consume at most value of mapped inventory.
+                    # The remaining mapped amount cannot exceed the remaining total.
+                    minimum = max(0, minimum - value)
+                    maximum = min(maximum, total[REDEMPTION])
+                    if receiver == ZERO:
+                        owners = {origin["from"] for origin, _ in debits}
+                        audit["burns"] += 1
+                        audit["burned_raw"] += value
+                        audit["mixed_sender_burns"] += len(owners) > 1
+                        audit["mixed_mapped_unmapped_burns"] += bool(owners & MAPPED and owners - MAPPED)
+                    else:
+                        audit["nonburn_debits"] += 1
+                        audit["nonburn_debited_raw"] += value
+                    for origin, amount in debits:
+                        owner = REDEMPTION if origin["from"] == ZERO else origin["from"]
+                        queue[owner] -= amount
+                        if receiver == ZERO:
+                            mint_burn[day][owner] -= amount
+                        if owner in MAPPED:
+                            adjustment[day][owner] += amount
+                            if receiver == ZERO:
+                                lag = (pd.Timestamp(day) - pd.Timestamp(origin["day"])).days
+                                audit["mapped_burned_raw"] += amount
+                                audit["overnight_mapped_burned_raw"] += amount if lag else 0
+                                audit["max_mapped_lag_calendar_days"] = max(
+                                    lag, audit["max_mapped_lag_calendar_days"])
+                if REDEMPTION in (sender, receiver):
+                    mapped = sum(queue[owner] for owner in MAPPED)
+                    if queue.total() != total[REDEMPTION] or not minimum <= mapped <= maximum:
+                        raise ValueError("Redemption lots do not reconcile to the transfer ledger")
+                    pending_at_close[day] = [queue.total(), mapped]
+                    bounds_at_close[day] = [minimum, maximum]
             combined.update(total)
             self.balances[name] = history
             self.event_peaks[name], self.transfer_counts[name] = peaks, counts
-            for day, owner, value in attributed_moves(events):
-                mint_burn[day][owner] += value
+            for records, columns, destination in (
+                (pending_at_close, ["total", "mapped"], self.pending),
+                (bounds_at_close, ["minimum", "maximum"], self.redemption_bounds),
+            ):
+                frame = pd.DataFrame.from_dict(records, orient="index", columns=columns, dtype="int64")
+                frame.index = pd.to_datetime(frame.index)
+                destination[name] = frame.reindex(days, method="ffill", fill_value=0)
+            self.redemption[name] = dict(audit)
+
         excluded = MAPPED | ROUTING | {WALLETS["bridge"].lower(), "supply"}
         self.top = {owner: value for owner, value in combined.most_common()
                     if owner not in excluded and value > 0}
         self.top = dict(list(self.top.items())[:10])
-        self.flow = {}
+        self.stocks = {}
         self.window = {}
-        first_day = min(pd.Timestamp(day) for day in mint_burn)
-        days = pd.date_range(min(first_day, calendar[0]), calendar[-1])
         for adjusted in (False, True):
             by_day = {day: values.copy() for day, values in mint_burn.items()}
             if adjusted:
@@ -132,7 +209,7 @@ class Counterparties:
             for day, values in by_day.items():
                 for owner, value in values.items():
                     grouped.at[day, self.group(owner)] += value
-            self.flow[adjusted] = grouped.cumsum().reindex(calendar).diff(5) / 1e15
+            self.stocks[adjusted] = grouped.cumsum()
             self.window[adjusted] = by_day
 
     def group(self, owner):
@@ -143,7 +220,7 @@ class Counterparties:
         return GROUPS[2] if owner in self.top else GROUPS[3]
 
     def variance(self, rows, *, adjusted):
-        components = self.flow[adjusted].loc[rows.index]
+        components = (self.stocks[adjusted].reindex(self.calendar).diff(5) / 1e15).loc[rows.index]
         total = rows["flow"]
         np.testing.assert_allclose(components.sum(axis=1), total, atol=2e-15, rtol=0)
         variance = total.var()

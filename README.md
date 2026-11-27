@@ -1,25 +1,33 @@
 # Can Ethereum BUIDL flows move T-bill yields?
 
-**Correction pending.** A mapped reserve sent shares for redemption one day before the issuer burned them. Same-day wallet subtraction misclassified the intervening balance. The 2026 reserve-adjusted estimates, chart and draft are under correction. [Final review](docs/QUALITY.md).
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-The data cannot tell whether BUIDL flows move bill yields. At day 10, large Ethereum BUIDL inflows and outflows both lined up with higher 3-month yields in the full sample, and the pooled directional slope was inconclusive. In 2026 through November, outflows lined up with higher yields, and the pooled day-10 slope stayed negative after subtracting mapped reserves. Both 2026 pointwise intervals excluded zero, but the simultaneous bands across horizons included zero at day 10. Gross signed slopes differ in both samples. The adjusted equality result is sensitive to horizon and FOMC timing. [Results](docs/RESULTS.md#observed-ethereum-buidl-fund-flows)
+The data cannot tell whether BUIDL flows move bill yields. After accounting for market conditions in the full sample, both inflows and outflows preceded higher 3-month yields after 10 weekdays, with no clear overall direction. In 2026 through November 24, a $100M outflow was associated with a 5.97 bp rise in yields after 10 weekdays, or 4.88 bp after removing mapped stablecoin reserves. [Results](docs/RESULTS.md#sign-asymmetry-test)
 
-![Day-10 signed-flow estimates on a common scale. In the full sample, both gross flow directions are associated with higher yields. In 2026, outflows have the larger positive estimate. Pointwise 95% intervals widen after subtracting mapped reserves in 2026.](evidence/fund-yield-response.png)
+![Day-10 conditional 3-month yield estimates per $100M of Ethereum BUIDL flow. In 2026, gross and reserve-adjusted outflows correspond to rises of 5.97 and 4.88 bp, respectively. Whiskers show pointwise 95% intervals.](evidence/fund-yield-response.png)
+
+**November 27, 2026 correction.** Shares sent by mapped reserve wallets remain in that group while awaiting burn, including $200M from Grove on September 16. [Correction details](docs/RESULTS.md#november-27-2026-settlement-correction)
 
 ## Results
 
 | Test | Finding |
 | --- | --- |
 | **Ethereum BUIDL, March 2024–November 2026** | Day-10 gross signed-flow estimates imply **+7.18 bp per $1B inflow** and **+6.57 bp per $1B outflow**. The day-10 pooled slope is **−1.31 bp/$B [−5.38, 2.76]** (pointwise 95%). [Fund results](docs/RESULTS.md#observed-ethereum-buidl-fund-flows) |
-| **2026 through November** | Day-10 pooled slopes are **−23.19 bp/$B [−42.10, −4.28]** gross and **−17.47 [−29.87, −5.07]** after mapped-reserve subtraction (pointwise 95%). The adjusted slope-equality test varies with window and horizon. [2026 estimates and sensitivities](docs/RESULTS.md#sign-asymmetry-test) |
+| **2026 through November** | Per $100M outflow, day-10 estimates are **+5.97 bp [3.87, 8.07]** gross and **+4.88 bp [1.85, 7.90]** after removing mapped reserves (pointwise 95%). The adjusted day-10 pooled slope interval includes zero. [2026 estimates and sensitivities](docs/RESULTS.md#sign-asymmetry-test) |
 | **Public stablecoin IV, 2021–March 2026** | The reconstructed instrument closely matches the paper's daily moments. Day 10 is **−3.49 bp per +$3.5B**, compared with roughly **−4 bp** in the paper. The simultaneous band includes zero throughout. The published impact coding and full inputs remain unverified. [Stablecoin benchmark](docs/RESULTS.md#june-baseline-and-public-reconstruction) · [Benchmark chart](docs/RESULTS.md#stablecoin-paths-and-asymmetry) |
 | **Stablecoin sign test** | The day-10 outflow first-stage **F=2.64** and the weak-IV region is unbounded along the outflow slope. The signed structural equality test gives **p=.513**. [Stablecoin sign test](docs/RESULTS.md#approximate-stablecoin-sign-test) |
 
 ### What this means for tokenization teams
 
-In the 2026 day-10 sample, subtracting changes in mapped reserve holdings cuts five-weekday flow SD from $85M to $36M. Mapped counterparties contribute 86% of gross flow variance on those rows. For a sector flow measure that combines tokenized fund issuance and stablecoin flows, follow the reserve leg before adding the two. A reserve-funded subscription can appear in both series. [Concentration and reserve accounting](docs/RESULTS.md#concentration-and-reserve-accounting)
+In the 2026 day-10 sample, removing mapped reserve exposure cuts the five-weekday flow SD from $85.2M to $29.3M, an 88% drop in variance. Mapped wallets held 39.4% of observed Ethereum BUIDL on the ECB benchmark date and 78.9% on the NBER date. Adding these reserve positions to BUIDL supply counts the same shares twice. [Concentration and reserve accounting](docs/RESULTS.md#concentration-and-reserve-accounting) · [Daily ledger CSV](evidence/buidl-ethereum-daily.csv)
+
+| UTC close | Gross $M | Anchorage | Spark | Grove | Frax | Grove Basin | Mapped $M | Share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025-12-31 | 496.10 | 0.98 | 0.00 | 178.97 | 15.46 | 0.00 | 195.41 | 39.4% |
+| 2026-05-04 | 1,268.68 | 0.00 | 0.00 | 984.76 | 15.63 | 0.00 | 1,000.38 | 78.9% |
+| 2026-11-24 | 406.38 | 0.00 | 0.00 | 0.00 | 15.91 | 0.00 | 15.91 | 3.9% |
+
+Balances are in nominal $M. FIFO reserve lots awaiting burn were zero at all three closes. [Provenance and reuse](docs/SOURCES.md#daily-buidl-ledger)
 
 ### Prior art and contribution
 
@@ -44,7 +52,8 @@ python3.13 -m venv .venv
 
 .venv/bin/python -m scripts.fund_snapshot chain
 .venv/bin/python -m scripts.fund_snapshot macro
-.venv/bin/python -m scripts.extend fund --output data/funds/rerun.json
+.venv/bin/python -m scripts.extend fund --output data/funds/rerun.json \
+  --daily-output data/funds/buidl-ethereum-daily.csv
 
 .venv/bin/python -m scripts.figure --kind fund --input data/funds/rerun.json --output data/funds/fund-yield-response.png --check
 .venv/bin/python -m scripts.figure --kind stablecoin --input data/stablecoin/extension-rerun.json --output data/stablecoin/stablecoin-yield-response.png --check
@@ -57,7 +66,7 @@ The Ethereum download can take several minutes and resumes from locally cached t
 ## Repository layout
 
 - `docs/` contains the method, results, source, decision and review records.
-- `evidence/` contains source receipts, aggregate estimates, the federal closing-balance extract and the figure.
+- `evidence/` contains source receipts, aggregate estimates, the daily Ethereum ledger, the federal closing-balance extract and the figures.
 - `posts/` contains source-linked text drafts.
 - `scripts/` and `tests/` contain the reproduction commands and synthetic tests.
 - `data/` is the ignored local directory for provider responses and reruns.
@@ -69,7 +78,7 @@ The Ethereum download can take several minutes and resumes from locally cached t
 - [Results](docs/RESULTS.md) gives the baseline comparison, fund paths and sign tests.
 - [Sources](docs/SOURCES.md) lists the providers, contract provenance and reuse terms.
 - [Decisions](docs/DECISIONS.md) records the pre-estimation protocol and power calculation.
-- [Quality review](docs/QUALITY.md) preserves the round 2 independent review and earlier assessment.
+- [Quality review](docs/QUALITY.md) preserves the final round 3 independent review and both earlier assessments.
 
 ## Sources
 

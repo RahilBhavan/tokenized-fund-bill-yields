@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from scripts import extend, fund_snapshot as funds, replicate
-from scripts.fund_diagnostics import attributed_moves
+from scripts.fund_diagnostics import Counterparties, redemption_lots
 from scripts.snapshot import FRED, digest
 
 INVESTOR = "0x" + "1" * 40
@@ -19,8 +19,9 @@ def dump(path, obj):
     path.write_text(json.dumps(obj))
 
 
-def event(day="2024-03-04", sender=funds.ZERO, receiver=INVESTOR, value=100):
-    return {"day": day, "from": sender, "to": receiver, "value": value}
+def event(day="2024-03-04", sender=funds.ZERO, receiver=INVESTOR, value=100, *, index=0):
+    return {"day": day, "block": int(day.replace("-", "")), "index": index,
+            "from": sender, "to": receiver, "value": value}
 
 
 class TransferFailures(unittest.TestCase):
@@ -91,18 +92,62 @@ class TransferFailures(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Transfer lies outside the pinned sample"):
             extend.contract_ledger([event(day="2024-01-01")])
         rows = [event(), event("2024-03-05", INVESTOR, owner, 60), event("2024-03-07", owner, funds.ZERO, 10)]
-        panel = extend.contract_ledger(rows)
+        panel = extend.contract_ledger(rows, raw_units=True)
         for day in ("2024-03-03", "2024-03-04", "2024-03-06", "2024-03-07"):
-            self.assertEqual((panel.loc[day] * 1e6).round().astype(int).to_dict(), funds.ledger(rows, day))
+            self.assertEqual(panel.loc[day].to_dict(), funds.ledger(rows, day, funds.WALLETS | {"redemption": funds.REDEMPTION}))
 
-    def test_redemption_fifo_partial_and_combined_burn(self):
-        other = "0x" + "2" * 40
-        day = "2024-03-05"
-        rows = [event(sender=INVESTOR, receiver=funds.REDEMPTION, value=60),
-                event(sender=other, receiver=funds.REDEMPTION, value=90),
-                event(day, funds.REDEMPTION, funds.ZERO, 100),
-                event(day, funds.REDEMPTION, funds.ZERO, 50)]
-        self.assertEqual(list(attributed_moves(rows)), [(day, INVESTOR, -60), (day, other, -40), (day, other, -50)])
+    def test_redemption_fifo_from_mixed_senders_in_chain_order(self):
+        mapped = funds.WALLETS["grove"].lower()
+        day, later = "2024-03-05", "2024-03-06"
+        rows = [
+            event(sender=funds.ZERO, receiver=mapped, value=60),
+            event(sender=funds.ZERO, receiver=INVESTOR, value=90, index=1),
+            event(day, mapped, funds.REDEMPTION, 60, index=4),
+            event(day, INVESTOR, funds.REDEMPTION, 90, index=8),
+            event(day, funds.REDEMPTION, funds.ZERO, 100, index=11),
+            event(later, funds.REDEMPTION, funds.ZERO, 50),
+        ]
+        debits = [(row["day"], [(origin["from"], value) for origin, value in lots])
+                  for row, lots in redemption_lots(reversed(rows)) if lots]
+        self.assertEqual(debits, [(day, [(mapped, 60), (INVESTOR, 40)]), (later, [(INVESTOR, 50)])])
+        counterparties = Counterparties({"buidl": rows}, extend.FUND_GRID, extend.DAILY)
+        self.assertEqual(counterparties.pending["buidl"].loc[day].tolist(), [50, 0])
+        self.assertEqual(counterparties.redemption_bounds["buidl"].loc[day].tolist(), [0, 50])
+        self.assertEqual(counterparties.redemption["buidl"]["mixed_mapped_unmapped_burns"], 1)
+        self.assertEqual(counterparties.stocks[True].loc[day].sum(), 50)
+        self.assertEqual(counterparties.window[True][day][mapped], 0)
+
+    def test_redemption_delayed_burn_keeps_mapped_inventory_out_of_adjusted_supply(self):
+        mapped = funds.WALLETS["spark"].lower()
+        rows = [
+            event(receiver=mapped, value=60),
+            event("2024-03-05", mapped, funds.REDEMPTION, 60),
+            event("2024-03-06", funds.REDEMPTION, funds.ZERO, 60),
+        ]
+        counterparties = Counterparties({"buidl": rows}, extend.FUND_GRID, extend.DAILY)
+        days = slice("2024-03-04", "2024-03-06")
+        self.assertEqual(counterparties.stocks[False].loc[days].sum(axis=1).tolist(), [60, 60, 0])
+        self.assertEqual(counterparties.stocks[True].loc[days].sum(axis=1).tolist(), [0, 0, 0])
+        self.assertEqual(counterparties.pending["buidl"].loc[days, "mapped"].tolist(), [0, 60, 0])
+
+    def test_redemption_nonburn_debits_and_incomplete_history(self):
+        mapped = funds.WALLETS["spark"].lower()
+        rows = [
+            event(receiver=mapped),
+            event("2024-03-05", mapped, funds.REDEMPTION, 100),
+            event("2024-03-06", funds.REDEMPTION, funds.REDEMPTION, 100),
+            event("2024-03-07", funds.REDEMPTION, mapped, 25),
+            event("2024-03-08", funds.REDEMPTION, funds.ZERO, 75),
+        ]
+        counterparties = Counterparties({"buidl": rows}, extend.FUND_GRID, extend.DAILY)
+        self.assertEqual(counterparties.pending["buidl"].loc["2024-03-07"].tolist(), [75, 75])
+        self.assertEqual(counterparties.redemption["buidl"]["nonburn_debited_raw"], 25)
+        self.assertEqual(counterparties.redemption["buidl"]["mapped_burned_raw"], 75)
+        self.assertTrue((counterparties.stocks[True].sum(axis=1) == 0).all())
+        with self.assertRaisesRegex(ValueError, "exceeds the observed lot inventory"):
+            list(redemption_lots(rows[2:]))
+        with self.assertRaisesRegex(ValueError, "Duplicate log position"):
+            list(redemption_lots(rows[:1] * 2))
 
 
 class FundIntegration(unittest.TestCase):
@@ -120,8 +165,15 @@ class FundIntegration(unittest.TestCase):
             events = [event(str(day.date()), funds.ZERO if change >= 0 else INVESTOR,
                             INVESTOR if change >= 0 else funds.ZERO, int(abs(change)))
                       for day, change in zip(extend.FUND_GRID, changes, strict=True)]
+            mapped = funds.WALLETS["grove"].lower()
+            amount = 200 * 10**12
+            routed = [
+                event("2026-09-14", funds.ZERO, mapped, amount),
+                event("2026-09-16", mapped, funds.REDEMPTION, amount),
+                event("2026-09-17", funds.REDEMPTION, funds.ZERO, amount),
+            ]
             transfers = raw / "transfers.json"
-            dump(transfers, {"buidl": events, "buidl_i": []})
+            dump(transfers, {"buidl": events, "buidl_i": routed})
             pin = raw / "pin.json"
             dump(pin, {"history_sha256": digest(transfers), "tokens": funds.TOKENS})
             flow = pd.Series(changes.cumsum(), index=extend.FUND_GRID).diff(5).reindex(weekdays).fillna(0) / 1e15
@@ -146,13 +198,20 @@ class FundIntegration(unittest.TestCase):
             with patch.multiple(extend, FUND_RECEIPT=pin, macro_urls=lambda: urls), patch.multiple(
                 replicate, CMC_IDS={"A": 1}, COINS={"A": 1},
             ):
-                result = extend.fund_analysis(raw)
-            self.assertEqual(result["coverage"]["transfer_counts"], {"buidl": len(events), "buidl_i": 0})
+                output = raw / "daily.csv"
+                result = extend.fund_analysis(raw, output)
+                daily = pd.read_csv(output, index_col="date")
+            self.assertEqual(result["coverage"]["daily_data_sha256"], digest(output))
+            self.assertEqual(result["coverage"]["transfer_counts"], {"buidl": len(events), "buidl_i": len(routed)})
+            self.assertEqual(daily.at["2026-09-16", "mapped_redemption_fifo_usd"], 200e6)
+            self.assertEqual(daily.at["2026-09-17", "mapped_redemption_fifo_usd"], 0)
+            np.testing.assert_array_equal(
+                daily["adjusted_supply_usd"].reindex(extend.FUND_GRID.strftime("%Y-%m-%d")), changes.cumsum() / 1e6)
             for sample in result["samples"].values():
                 self.assertEqual(len(sample["exploratory_linear_paths"]["primary"]), 41)
-                impact = sample["scenarios"]["primary"][0]["coefficients"]
+                impact = sample["scenarios"]["net_mapped_reserve"][0]["coefficients"]
                 self.assertAlmostEqual(impact["positive"]["estimate"], -3, delta=0.03)
                 self.assertAlmostEqual(impact["negative"]["estimate"], 6, delta=0.03)
                 self.assertAlmostEqual(impact["difference"]["estimate"], -9, delta=0.06)
-                groups = sample["exploratory_day10"]["primary"]["concentration"]["covariance_share"]
+                groups = sample["exploratory_day10"]["net_mapped_reserve"]["concentration"]["covariance_share"]
                 self.assertAlmostEqual(groups["top_10_unmapped"], 1.0)

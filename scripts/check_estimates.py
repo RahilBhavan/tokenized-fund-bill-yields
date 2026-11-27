@@ -52,18 +52,13 @@ def diagnostic_rows(rows, flow, calendar):
 
 
 def fund_comparisons(raw, source):
-    flows, _, _ = extend.read_funds(raw)
+    flows, _, _, _ = extend.read_funds(raw)
     macro, _, _ = extend.macro_panel(raw / "macro")
     calendar = extend.FUND_GRID
-    treatment_by_scenario = {
-        "original_class_only": "original_class",
-        "net_mapped_reserve": "net_mapped_reserve",
-        "net_mapped_reserve_and_bridge": "net_mapped_reserve_and_bridge",
-    }
     for sample, start in (("full", extend.START), ("2026", extend.START_2026)):
         result = source["samples"][sample]
         for label, path in result["scenarios"].items():
-            flow = flows[treatment_by_scenario.get(label, "gross")]
+            flow = flows[extend.FUND_TREATMENTS.get(label, "gross")]
             treatments = ("flow",) if label == "omit_stablecoin_control" else ("flow", "stablecoin_flow")
             panel = macro.assign(flow=flow)
             cutoff = flow.loc[start:].abs().quantile(.99) if label == "trim_largest_one_percent" else np.inf

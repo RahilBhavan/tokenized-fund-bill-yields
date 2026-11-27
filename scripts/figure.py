@@ -107,20 +107,21 @@ def fund_arrays(source, sample, treatment, side):
     if side == "negative":
         estimate, bounds = -estimate, -bounds[::-1]
     ordered(estimate, bounds)
-    return estimate, bounds
+    return estimate / 10, bounds / 10
 
 
 def fund(source, font, heading, check):
     fig, axes = plt.subplots(1, 2, figsize=(12, 6.75), dpi=100, facecolor=PAPER, sharex=True)
-    fig.subplots_adjust(left=0.19, right=0.93, top=0.65, bottom=0.20, wspace=0.18)
-    title = fig.text(0.056, 0.87, "Yields after BUIDL flows", color=INK, fontsize=43, fontproperties=heading)
-    subtitle = fig.text(0.056, 0.78, "Ethereum · Day 10 · bp/$B · 95% pointwise",
+    fig.subplots_adjust(left=0.22, right=0.93, top=0.56, bottom=0.20, wspace=0.18)
+    title = fig.text(0.056, 0.92, "2026 BUIDL outflows\npreceded higher bill yields", va="top",
+                     color=INK, fontsize=42, fontproperties=heading)
+    subtitle = fig.text(0.056, 0.67, "Ethereum · Day 10 · bp/$100M · 95% pointwise",
                         color=INK, fontsize=24, fontproperties=font)
     copy = [title.get_text(), subtitle.get_text()]
-    x_min, x_max = -30, 85
+    x_min, x_max = -3, 8.5
     sides = (("positive", 0.16, "o", "Inflow"), ("negative", -0.16, "D", "Outflow"))
     treatments = (("primary", 1), ("net_mapped_reserve", 0))
-    for ax, sample, label in zip(axes, ("full", "2026"), ("Full sample", "2026 YTD"), strict=True):
+    for ax, sample, label in zip(axes, ("full", "2026"), ("Full", "2026"), strict=True):
         ax.set_facecolor(PAPER)
         ax.set_title(label, color=INK, fontproperties=font, loc="left", pad=15).set_fontsize(27)
         copy.append(label)
@@ -134,7 +135,7 @@ def fund(source, font, heading, check):
                 estimate, bounds = fund_arrays(source, sample, treatment, side)
                 at = row + offset
                 whisker = ax.hlines(at, *bounds, color=INK, lw=2.3)
-                dot = ax.scatter(estimate, at, marker=marker, s=96, color=INK,
+                dot = ax.scatter(estimate, at, marker=marker, s=52, color=INK,
                                  facecolor=INK if side == "negative" else PAPER, linewidth=1.8, zorder=3)
                 if check:
                     if bounds[0] < x_min or bounds[1] > x_max:
@@ -142,7 +143,7 @@ def fund(source, font, heading, check):
                     np.testing.assert_array_equal(whisker.get_segments()[0], [[bounds[0], at], [bounds[1], at]])
                     np.testing.assert_array_equal(dot.get_offsets(), [[estimate, at]])
         ax.set_ylim(-0.42, 1.42)
-        ax.set_xticks([-25, 0, 25, 50, 75])
+        ax.set_xticks([-2.5, 0, 2.5, 5, 7.5])
         ax.set_xlim(x_min, x_max)
         ax.tick_params(length=0, colors=INK, pad=9)
     axes[0].set_yticks([1, 0], ["Gross", "Less reserves"])

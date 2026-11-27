@@ -62,5 +62,5 @@ class FigureArrays(unittest.TestCase):
             "coefficients": {"negative": point},
         }}}}}}
         estimate, bounds = fund_arrays(source, "2026", "primary", "negative")
-        self.assertEqual(estimate, 23)
-        np.testing.assert_array_equal(bounds, [12, 34])
+        self.assertEqual(estimate, 2.3)
+        np.testing.assert_array_equal(bounds, [1.2, 3.4])

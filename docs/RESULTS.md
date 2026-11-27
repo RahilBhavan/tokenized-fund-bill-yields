@@ -1,6 +1,6 @@
 # Results
 
-**Correction pending.** A mapped reserve sent shares for redemption one day before the issuer burned them. Same-day wallet subtraction misclassified the intervening balance. The 2026 reserve-adjusted estimates, chart and draft are under correction. [Final review](QUALITY.md).
+**November 27, 2026 correction.** Shares sent by mapped reserve wallets remain in that group while awaiting burn, including $200M from Grove on September 16. [Correction details](#november-27-2026-settlement-correction)
 
 This report separates the June 2026 BIS baseline, the approximate stablecoin tests and the observed Ethereum BUIDL estimates.
 
@@ -74,7 +74,7 @@ At the three primary horizons, the reduced-form difference excludes zero pointwi
 
 ## Observed Ethereum BUIDL fund flows
 
-**At day 10, large Ethereum BUIDL moves in either direction lined up with higher 3-month bill yields in the full sample, and the pooled directional slope was inconclusive. In 2026, outflows lined up with higher yields and the negative pooled day-10 association persisted after subtracting mapped reserves.** Gross signed-slope equality rejects in both samples. Adjusted equality is sensitive to horizon and FOMC timing. These regressions cannot tell whether fund flows move yields. [Fund estimates](../evidence/fund-results.json)
+The data cannot tell whether BUIDL flows move bill yields. After accounting for market conditions in the full sample, both inflows and outflows preceded higher 3-month yields after 10 weekdays, with no clear overall direction. In 2026 through November 24, a $100M outflow was associated with a 5.97 bp rise in yields after 10 weekdays, or 4.88 bp after removing mapped stablecoin reserves. [Fund estimates](../evidence/fund-results.json)
 
 ### Coverage
 
@@ -98,11 +98,11 @@ The gross two-class treatment is five-weekday net supply change. Positive and ne
 
 If fund purchases compress bill yields and fund sales raise them, both signed slopes should be negative. The full-sample day-10 inflow slope of +7.18 [1.72, 12.64] has the opposite sign. Together with the negative outflow slope, it forms a V and is consistent with confounding or reverse causality. The gross equality rejection captures that shape. Comparing absolute effects would ask a different question about which side is larger.
 
-The gross difference band excludes zero at h=6–12 and 22–23 for the full sample, and h=4–19 and 23 in 2026. At day 10, a $100M 2026 gross net burn is associated with **+5.97 bp** (pointwise 95% interval **[+3.87, +8.07]**). The reserve-adjusted counterpart is **+2.84 bp** (interval **[−0.09, +5.77]**). The latest usable treatment date at impact is November 20 and at day 10 it is November 10. Outcome and control availability determine complete-case dates. A complete December 2026 sample awaits source releases.
+The gross difference band excludes zero at h=6–12 and 22–23 for the full sample, and h=4–19 and 23 in 2026. At day 10, a $100M 2026 gross net burn is associated with **+5.97 bp** (pointwise 95% interval **[+3.87, +8.07]**). The reserve-adjusted counterpart is **+4.88 bp** (interval **[+1.85, +7.90]**). The adjusted negative slope also excludes zero in the day-10 simultaneous band (−48.76 bp/$B, band [−95.61, −1.90]). The adjusted equality difference is 42.19 [9.88, 74.51] bp/$B at day 10 (p=.0105) with simultaneous bounds [−7.39, 91.78]. The latest usable treatment date at impact is November 20 and at day 10 it is November 10. Outcome and control availability determine complete-case dates. A complete December 2026 sample awaits source releases.
 
 ### Coverage and control sensitivities
 
-Each row reports the day-10 signed-slope difference in bp/$B [pointwise 95% interval]. The original sensitivity paths report both pointwise and simultaneous intervals in the JSON.
+Each row reports the day-10 signed-slope difference in bp/$B [pointwise 95% interval]. The sensitivity paths report both pointwise and simultaneous intervals in the JSON.
 
 | Specification | Full sample | 2026 |
 | --- | ---: | ---: |
@@ -111,25 +111,27 @@ Each row reports the day-10 signed-slope difference in bp/$B [pointwise 95% inte
 | Omit forward yields | 16.48 [6.75, 26.21] | 85.12 [39.77, 130.48] |
 | Trim largest 1% of windows | 19.52 [10.32, 28.72] | 59.23 [37.14, 81.32] |
 | Original class only | 10.58 [−15.36, 36.53] | 220.27 [52.77, 387.77] |
-| Subtract mapped reserves | 4.96 [−1.83, 11.74] | 17.84 [−20.28, 55.96] |
-| Also subtract mapped bridge escrow | 4.96 [−1.83, 11.74] | 17.84 [−20.28, 55.96] |
+| Subtract mapped reserves and their pending redemption lots | 5.12 [−1.66, 11.89] | 42.19 [9.88, 74.51] |
+| Also subtract mapped bridge escrow | 5.12 [−1.66, 11.89] | 42.19 [9.88, 74.51] |
+| Legacy same-day wallet subtraction | 4.96 [−1.83, 11.74] | 17.84 [−20.28, 55.96] |
+| Book all redemption-wallet inflows on transfer date | 5.04 [−1.75, 11.83] | 43.33 [10.37, 76.29] |
 
-At day 13, the mapped-reserve difference is 9.95 bp/$B with simultaneous bounds [−3.75, 23.64] in the full sample and 92.94 with bounds [22.74, 163.15] in 2026. Both the horizon and which shares are counted matter. The 2026 day-10 flow SD falls from $85M gross to $36M after subtracting mapped reserves. Across all candidate windows, gross 2026 flows range from −$384M to +$157M. Per-$1B slopes are a reporting scale, with substantial extrapolation for that dollar amount. The narrow Ethereum design cannot rule out unmapped holdings, class and chain moves, yield-driven subscriptions or shared market shocks. Same-day settlement and monthly dividend issuance can change measured units without an equivalent purchase or sale of 3-month bills.
+At day 13, the corrected reserve-adjusted difference is 10.06 [0.56, 19.56] bp/$B in the full sample and 101.47 [59.28, 143.66] in 2026. The respective simultaneous intervals are [−3.76, 23.88] and [36.74, 166.21]. The 2026 adjusted outflow association excludes zero in both the day-10 and day-13 simultaneous bands. Booking all inflows to the redemption wallet on transfer date gives a similar 2026 day-10 outflow slope (−49.90 [−80.75, −19.06] bp/$B) and pooled slope (−20.66 [−42.20, 0.87]). Across the full 2026 grid, gross five-weekday flows range from −$384.5M to +$156.7M. The per-$1B slope is a scaling convention. The card uses $100M. Unmapped holdings, class and chain moves, yield-driven subscriptions and shared market shocks remain possible. Monthly dividend issuance can change token supply without an equivalent purchase or sale of bills.
 
 The pre-estimation linear planning MDE was 2.5–5.5 bp/$B full-sample and 4.5–8.6 in 2026 under the sector volatility assumptions. Plugging the actual day-10 gross SD and n into that calculation raises the MDE to **6.57** and **22.84 bp/$B**, respectively. For the day-10 gross regression, the realized HAC MDE for the positive slope, negative slope and equality difference is **7.80 / 4.50 / 9.93** in the full sample and **16.87 / 30.03 / 32.38 bp/$B** in 2026. The measured differences and model intervals therefore speak to large conditional movements. The observed ledger has one fund-chain pair, so no fund GIV was fitted. [Pre-specified MDE](DECISIONS.md#approximate-extension-protocol-fixed-before-new-estimates) · [Complete estimates and sensitivities](../evidence/fund-results.json)
 
 ### Pooled directional slopes
 
-This exploratory single-slope fit uses the same day-10 rows as the signed fit. Units are bp/$B. The four day-10 simultaneous intervals span zero. The two 2026 pointwise intervals exclude zero.
+This exploratory single-slope fit uses the same day-10 rows as the signed fit. Units are bp/$B. The four day-10 simultaneous intervals span zero. Only the 2026 gross pointwise interval excludes zero.
 
 | Sample | Treatment | Slope [pointwise 95%] | Simultaneous 95% |
 | --- | --- | ---: | ---: |
 | Full | Gross | −1.31 [−5.38, 2.76] | [−7.42, 4.81] |
-| Full | Less mapped reserves | 2.28 [−0.48, 5.04] | [−1.81, 6.37] |
+| Full | Less mapped reserves | 2.40 [−0.39, 5.19] | [−1.72, 6.52] |
 | 2026 | Gross | −23.19 [−42.10, −4.28] | [−51.74, 5.35] |
-| 2026 | Less mapped reserves | −17.47 [−29.87, −5.07] | [−36.97, 2.03] |
+| 2026 | Less mapped reserves | −20.17 [−41.28, 0.94] | [−53.03, 12.69] |
 
-The full-sample directional result is horizon-specific. The exploratory pooled bands exclude zero on the positive side at days 27–33 for gross flow and 31–39 for adjusted flow. The 2026 gross band excludes zero on the negative side at days 27–29 and 33–36. The 2026 adjusted band spans zero at every horizon. These bands cover each path individually. [Pooled and split paths](../evidence/fund-results.json)
+The full-sample directional result is horizon-specific. The exploratory pooled bands exclude zero on the positive side at days 27–33 for gross flow and at days 6–7 and 31–39 for adjusted flow. The 2026 gross band excludes zero on the negative side at days 27–29 and 33–36. The 2026 adjusted band spans zero at every horizon. These bands cover each path individually. [Pooled and split paths](../evidence/fund-results.json)
 
 ### Exploratory calendar, timing and influence checks
 
@@ -137,15 +139,19 @@ Entries are day-10 signed-slope differences in bp/$B with pointwise 95% interval
 
 | Check | Full gross | Full adjusted | 2026 gross | 2026 adjusted |
 | --- | ---: | ---: | ---: | ---: |
-| No FOMC decision in treatment window | 14.58 [7.12, 22.05] | 5.27 [−1.90, 12.43] | 59.18 [35.23, 83.13] | 50.81 [14.92, 86.69] |
-| Decision-day dummy at t | 13.73 [6.78, 20.68] | 4.93 [−1.86, 11.72] | 57.44 [35.20, 79.67] | 20.11 [−15.83, 56.05] |
-| Lead placebo, t+11 to t+16 | 5.25 [−1.44, 11.93] | 2.55 [−3.10, 8.20] | 13.28 [−10.96, 37.52] | 30.44 [−5.03, 65.92] |
-| Lag placebo, t−15 to t−10 | 2.81 [−4.04, 9.65] | 7.09 [0.27, 13.91] | −19.45 [−40.77, 1.87] | −0.90 [−26.42, 24.62] |
-| Leave one month out, estimate range | [10.72, 19.22] | [−0.75, 23.05] | [46.03, 68.44] | [1.43, 67.14] |
-| Smallest leave-out lower 95% bound | 3.46 | −6.87 | 20.55 | −30.00 |
-| Fixed-b 95% interval | [6.58, 20.92] | [−2.05, 11.96] | [33.71, 83.46] | [−24.02, 59.70] |
+| No FOMC decision in treatment window | 14.58 [7.12, 22.05] | 5.19 [−1.98, 12.36] | 59.18 [35.23, 83.13] | 48.73 [12.54, 84.92] |
+| Decision-day dummy at t | 13.73 [6.78, 20.68] | 5.10 [−1.67, 11.87] | 57.44 [35.20, 79.67] | 41.65 [8.85, 74.46] |
+| Lead placebo, t+11 to t+16 | 5.25 [−1.44, 11.93] | 2.28 [−3.33, 7.89] | 13.28 [−10.96, 37.52] | 4.47 [−44.01, 52.94] |
+| Lag placebo, t−15 to t−10 | 2.81 [−4.04, 9.65] | 7.08 [0.19, 13.97] | −19.45 [−40.77, 1.87] | 7.54 [−53.05, 68.13] |
+| Leave one month out, signed difference range | [10.72, 19.22] | [−0.40, 24.20] | [46.03, 68.44] | [29.84, 112.71] |
+| Smallest leave-out lower 95% bound, signed difference | 3.46 | −6.32 | 20.55 | −73.65 |
+| Leave one month out, pooled slope range | [−3.47, 2.83] | [0.68, 5.76] | [−35.97, −14.11] | [−37.33, −6.59] |
+| Largest leave-out upper 95% bound, pooled slope | 8.93 (2025-10) | 11.92 (2025-10) | 0.77 (2026-08) | 22.76 (2026-09) |
+| Fixed-b 95% interval, signed difference | [6.58, 20.92] | [−1.87, 12.11] | [33.71, 83.46] | [6.71, 77.68] |
 
-The gross difference stays positive in all month deletions and rejects with fixed-b critical values of 2.02 (full sample) and 2.15 (2026), against t-statistics of 3.88 and 5.07. The adjusted 2026 difference is inconclusive in the baseline day-10 fit and with the decision-day dummy. It excludes zero pointwise after dropping treatment windows around meetings and simultaneously at day 13. The adjusted 2026 pooled slope survives the day dummy pointwise (−16.20 [−28.53, −3.87]), but the interval widens across zero after the exclusion (−11.72 [−38.85, 15.40]). The full-sample adjusted lag placebo excludes zero pointwise, and the 2026 gross lag placebo leans negative (p=.074). These exploratory timing results leave room for confounding. The full-sample gross lead estimate of 5.25 [−1.44, 11.93] is close to the independent review's 5.24 [−1.33, 11.81]. The table uses exact weekday shifts with complete-case filtering after the shift. [Round 2 review](QUALITY.md) · [All sensitivity coefficients](../evidence/fund-results.json)
+The gross difference stays positive in all month deletions and rejects with fixed-b critical values of 2.02 (full sample) and 2.15 (2026), against t-statistics of 3.88 and 5.07. The corrected 2026 adjusted equality test rejects pointwise with the FOMC exclusion, the decision-day dummy and the fixed-b interval. The minimum lower bound over month deletions is negative. The full-sample adjusted lag placebo still excludes zero pointwise. These timing checks leave room for confounding.
+
+In 2026, the gross pooled pointwise interval excludes zero when FOMC treatment windows are dropped (−22.07 [−43.49, −0.65]), with the decision-day dummy (−23.59 [−42.06, −5.13]) and under fixed-b ([−43.95, −2.43]). The corrected adjusted pooled intervals include zero in all three checks. Dropping September 2026 moves the adjusted pooled slope to −6.59 [−35.94, 22.76] bp/$B. [Round 3 review](QUALITY.md#round-3-november-27-2026-utc) · [All sensitivity coefficients](../evidence/fund-results.json)
 
 ### Largest day-10 flow windows
 
@@ -168,26 +174,44 @@ The five largest absolute flows per treatment and sample are ranked among the da
 | 2026 gross | 2026-09-15 → 2026-09-22 | −347.7 | +4 | Grove −324.8, 0xf2f4…510f −11.1, 0x2e18…c4a8 −10.0 |
 | 2026 gross | 2026-09-14 → 2026-09-21 | −347.7 | +8 | Grove −324.8, 0xf2f4…510f −11.1, 0x2e18…c4a8 −10.0 |
 | 2026 gross | 2026-09-16 → 2026-09-23 | −288.6 | +6 | Grove −274.9, 0xf2f4…510f −11.1, 0x2e18…c4a8 −10.0 |
-| 2026 less mapped reserves | 2026-09-16 → 2026-09-23 | −213.8 | +6 | Grove −200.0, 0xf2f4…510f −11.1, 0x2e18…c4a8 −10.0 |
-| 2026 less mapped reserves | 2026-09-09 → 2026-09-16 | +200.2 | +9 | Grove +200.0 |
-| 2026 less mapped reserves | 2026-07-14 → 2026-07-21 | +139.4 | +3 | 0xf8b2…2e0c +135.2, 0xf19a…49e8 +4.0 |
-| 2026 less mapped reserves | 2026-07-13 → 2026-07-20 | +139.4 | +6 | 0xf8b2…2e0c +135.2, 0xf19a…49e8 +4.0 |
-| 2026 less mapped reserves | 2026-07-10 → 2026-07-17 | +134.4 | −1 | 0xf8b2…2e0c +135.2, 0x68a9…dff1 −4.9, 0xf19a…49e8 +4.0 |
+| 2026 less mapped reserves | 2026-07-14 → 2026-07-21 | +139.4 | +3 | 0xf8b2…2e0c +135.2, 0xf19a…49e8 +4.0, 0x68a9…dff1 +0.1 |
+| 2026 less mapped reserves | 2026-07-13 → 2026-07-20 | +139.4 | +6 | 0xf8b2…2e0c +135.2, 0xf19a…49e8 +4.0, 0x68a9…dff1 +0.1 |
+| 2026 less mapped reserves | 2026-07-10 → 2026-07-17 | +134.4 | -1 | 0xf8b2…2e0c +135.2, 0x68a9…dff1 −4.9, 0xf19a…49e8 +4.0 |
+| 2026 less mapped reserves | 2026-07-09 → 2026-07-16 | +130.4 | -1 | 0xf8b2…2e0c +135.2, 0x68a9…dff1 −4.9 |
+| 2026 less mapped reserves | 2026-07-08 → 2026-07-15 | +130.3 | -1 | 0xf8b2…2e0c +135.2, 0x68a9…dff1 −4.9 |
 
 ### Concentration and reserve accounting
 
-Shares below are covariance contributions to five-weekday flow variance on the day-10 rows. The adjusted mapped component includes debits and credits from subtracting each mapped wallet’s signed balance change. Transfers into those wallets can create a large adjusted flow even without a matching contemporaneous burn. The JSON also gives standalone variances, which omit cross-group covariance. [Definitions](METHOD.md#exploratory-fund-diagnostics) · [Group results and balance histories](../evidence/fund-results.json)
+Shares below are covariance contributions to five-weekday flow variance on the day-10 rows. The adjusted mapped component includes debits and credits from subtracting each mapped wallet’s direct and pending-lot balance changes. Transfers into those wallets can create a large adjusted flow even without a matching contemporaneous burn. The JSON also gives standalone variances, which omit cross-group covariance. [Definitions](METHOD.md#exploratory-fund-diagnostics) · [Group results and balance histories](../evidence/fund-results.json)
 
 | Sample and flow | Flow SD, $M | Mapped reserve | Issuer routing | Top 10 unmapped | Rest |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Full gross | 169.3 | 63.0% | 0.0% | 1.7% | 35.2% |
-| Full less mapped reserves | 165.2 | 63.2% | 0.0% | 1.9% | 34.9% |
+| Full less mapped reserves | 164.7 | 63.0% | 0.0% | 1.9% | 35.1% |
 | 2026 gross | 85.2 | 85.8% | 0.0% | 11.1% | 3.1% |
-| 2026 less mapped reserves | 36.5 | 34.6% | 0.0% | 60.4% | 5.0% |
+| 2026 less mapped reserves | 29.3 | 0.0% | 0.0% | 94.8% | 5.2% |
 
 At the cutoff, the top two unmapped addresses, `0x68a9…dff1` and `0xf8b2…2e0c`, hold $113.55M and $100.80M, or 89.5% of the $239.42M BUIDL-I supply. The ledger and archive `balanceOf` agree. Those addresses’ beneficial owners are unidentified. Securitize’s five Ethereum on/offramp addresses closed every day at zero in both ledgers. The RLUSD offramp processed 24 transfer logs and reached an intraday peak of $3M in BUIDL. The three USDC contracts show intraday activity in BUIDL-I, including a $22.99M peak at the larger onramp. The USDtb offramp shows no BUIDL transfers. RLUSD is included in the seven-asset stablecoin control. The redemption wallet finished at zero in both classes, with daily closing peaks of $25.41M in BUIDL and $200M in BUIDL-I. FIFO assigns its burns to upstream addresses. Intra-day custody and beneficial ownership can differ from this token-lot attribution. [Issuer routing and RPC checks](../evidence/fund-followup-checks.json)
 
-**What this means for tokenization teams.** Mapped addresses contribute 85.8% of gross day-10 flow variance in 2026 under this attribution. Subtracting their balance changes reduces SD from $85.2M to $36.5M, about an 82% reduction in variance. The same bill-market exposure can show up in stablecoin growth and fund issuance when a stablecoin issuer uses new reserves to buy fund shares. Trace overlaps before combining the series. The NBER w35412 universe includes reserve positions and provides a scale comparison. The decomposition applies only to the two Ethereum ledgers and cannot quantify sector-wide double counting. [NBER WP 35412](https://www.nber.org/papers/w35412)
+**What this means for tokenization teams.** Subtracting mapped reserve exposure reduces the 2026 day-10 five-weekday flow SD from $85.2M to $29.3M, an 88% drop in variance. The remaining five largest adjusted windows are overlapping July inflows dominated by one unmapped address. The full-sample adjusted decomposition still assigns a 63.0% covariance contribution to mapped addresses, including the October 2025 transfer into Anchorage. Subtracting the holdings can classify a direct transfer from an unmapped address into a mapped wallet as a reduction in non-reserve exposure even when no shares burn.
+
+Mapped wallets held $195.41M of $496.10M (39.4%) on the ECB benchmark date and $1,000.38M of $1,268.68M (78.9%) on the NBER date. Adding these reserve positions to BUIDL supply counts the same shares twice. A reserve-funded subscription can also enter both the fund and stablecoin flow series. The ledger measures overlap for the observed contracts and mapped wallets. [NBER WP 35412](https://www.nber.org/papers/w35412) · [Daily series and reuse](SOURCES.md#daily-buidl-ledger)
+
+| UTC close | Gross $M | Anchorage | Spark | Grove | Frax | Grove Basin | Mapped $M | Share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025-12-31 | 496.10 | 0.98 | 0.00 | 178.97 | 15.46 | 0.00 | 195.41 | 39.4% |
+| 2026-05-04 | 1,268.68 | 0.00 | 0.00 | 984.76 | 15.63 | 0.00 | 1,000.38 | 78.9% |
+| 2026-11-24 | 406.38 | 0.00 | 0.00 | 0.00 | 15.91 | 0.00 | 15.91 | 3.9% |
+
+Balances are in nominal $M. No mapped redemption lots were pending at these three closes.
+
+### November 27, 2026 settlement correction
+
+The September 16 Grove transfer left $200M of BUIDL-I in the issuer redemption wallet overnight. Grove sent another $50M the next day, and the issuer burned the resulting $250M balance. A separate $50M Grove transfer and burn had already settled on September 16. Public receipt and archive balance reads agree with the transfer ledger. The legacy same-day wallet subtraction created a spurious +$200M in the adjusted window ending September 16 and −$200M in the window ending September 23. The corrected series excludes the Grove inventory until the burn and removes both entries. The gross paths are unchanged. The legacy day-10 adjusted difference was 17.84 [−20.28, 55.96] bp/$B, and its pooled slope was −17.47 [−29.87, −5.07] bp/$B. The corrected intervals support a day-10 outflow association and a difference between the two signed slopes pointwise; the adjusted pooled interval now spans zero. [Method](METHOD.md#redemption-custody-and-settlement) · [Verified onchain logs](SOURCES.md#september-2026-redemption) · [Independent review](QUALITY.md#round-3-november-27-2026-utc)
+
+Of 291 incoming lots, the two redemption-wallet ledgers attribute 231 burns covering $5.169B, of which $3.431B originated at mapped addresses. There were 28 burns spanning multiple senders, including 3 spanning mapped and unmapped senders. Both classes ended at zero and had zero nonburn debits. The $425.0M of mapped lots burned after their transfer date took at most four calendar days, and mapped inventory was positive at 11 closes. The peak mapped closing inventory was $200M. Allocating each debit to mapped shares first or last bounds how much mapped supply could remain under other lot orderings. Across all 999 closes the two bounds coincide, so the aggregate mapped daily series is invariant to this ordering assumption in the observed sample. Intraday address-level attribution can still depend on ordering. No mapped wallet sent shares directly to a burn address or to the five listed on/offramps. Three outbound transfers outside the mapped wallets and main redemption route, totaling $24.20M, went through other addresses and burned on the same UTC day. Reassigning those burns to their mapped origins leaves all daily stocks and regressions intact and moves the mapped covariance share by at most 0.011 percentage points across the four day-10 cells. [Other redemption paths](SOURCES.md#other-observed-redemption-paths)
+
+The timing sensitivity treats non-mapped shares as redeemed on transfer into the issuer wallet. Neither proxy observes the offchain cash settlement or when a bill would be sold. [Audit counts and checksums](../evidence/fund-results.json)
 
 ### NAV comparison feasibility
 
@@ -201,11 +225,9 @@ The May 2025 BIS draft tested asymmetry with a crypto-price IV and reported roug
 
 ## Reproduction
 
-Use the public steps in the [README](../README.md#run-it). The round 2 repair rerun used an isolated checkout with no original provider archive, Python 3.13, and pinned dependencies. All 30 tests passed. The stablecoin diagnostic matched byte for byte. The stablecoin extension matched after excluding fetch-method metadata. Fund estimates and the normalized macro panel matched after excluding fund response-byte hashes. The prespecified fund paths match the pre-repair estimates exactly.
+Use the [README commands](../README.md#run-it) with Python 3.13.15 and the pinned dependencies. The November 27 repair rerun started with empty input directories. The stablecoin refetch matched 18 files by bytes and 39 by canonical observations. The Ethereum refetch recovered all 19,408 transfers and matched normalized SHA-256 `95c9048a0f60d99fd05b3c29c0f9e057b043ad2380d0a3eb0cfe10478bf1da40`. The normalized macro panel matched `a6606e5a53e4340d728dd54b0bc77c68f858d2442d23efbde01c352d65c6d187`. Provider revisions or access changes may affect future refetches. [Source receipts and terms](SOURCES.md#archive-and-redistribution)
 
-The new stablecoin refetch had 18 exact-byte matches and 39 canonical-observation matches across 57 responses. The Ethereum refetch matched all 19,408 normalized transfers, SHA-256 `95c9048a0f60d99fd05b3c29c0f9e057b043ad2380d0a3eb0cfe10478bf1da40`. The normalized macro panel matched `a6606e5a53e4340d728dd54b0bc77c68f858d2442d23efbde01c352d65c6d187`. Provider revisions may change a future refetch. The receipts expose such changes. [Source receipts and reuse terms](SOURCES.md#archive-and-redistribution)
-
-Run `python -m scripts.check_estimates` after the README refetch. The separate implementation jointly fit the full design via least squares and reconstructed Bartlett HAC by direct lag-product sums on the weekday calendar. It matched all 1,356 fund fits (split and pooled paths, FOMC, placebos and leave-month-out) to maximum absolute discrepancies of 8.70 × 10⁻¹⁰ bp/$B in coefficients and 4.09 × 10⁻⁸ bp/$B in standard errors. The 41 stablecoin signed reduced-form fits matched to 3.09 × 10⁻¹¹ in coefficients and 9.30 × 10⁻¹² in standard errors. The tests separately cover the sup-t correlation cases and brute-force AR equality profile. Both cards also matched their committed PNGs byte for byte on the same renderer in this rerun. The figure checks use plotted data and geometry for portability. [Regression and inference tests](../tests)
+All 32 tests passed, including delayed mapped redemption, mixed-sender partial settlement and a fund-analysis run that recovers known signed slopes with a delayed $200M mapped burn. Run `python -m scripts.check_estimates` after the refetch. Its full-design least-squares and direct-lag Bartlett HAC cross-check matched 1,684 fund fits to 8.70 × 10⁻¹⁰ bp/$B in coefficients and 4.91 × 10⁻⁸ bp/$B in standard errors. The 41 stablecoin signed reduced-form fits matched to 3.09 × 10⁻¹¹ in coefficients and 9.83 × 10⁻¹² in standard errors. The stablecoin diagnostic, daily ledger and both charts matched byte for byte. The gross fund paths and non-reserve sensitivities match the assessed revision within 2 × 10⁻¹¹ across numeric fields. The legacy same-day sensitivity reproduces the former adjusted paths within the same tolerance. [Regression and inference tests](../tests)
 
 Run these comparisons after the README commands. The stablecoin extension metadata fields identify its fetch mode. The fund comparison also ignores response-byte hashes, which may change without affecting observations. The normalized macro panel hash and all estimates remain in the comparisons.
 
@@ -217,13 +239,51 @@ diff -u \
 diff -u \
   <(jq -S 'del(.macro_input_sha256)' evidence/fund-results.json) \
   <(jq -S 'del(.macro_input_sha256)' data/funds/rerun.json)
+cmp evidence/buidl-ethereum-daily.csv data/funds/buidl-ethereum-daily.csv
+cmp evidence/fund-yield-response.png data/funds/fund-yield-response.png
+cmp evidence/stablecoin-yield-response.png data/stablecoin/stablecoin-yield-response.png
+sha256sum evidence/buidl-ethereum-daily.csv evidence/{fund,stablecoin}-yield-response.png
+git diff --exit-code -- QUALITY.json docs/QUALITY.md
+git diff --check
 ```
 
 With the original stablecoin archive locally available, `python -m scripts.snapshot verify` checks all 57 responses by SHA-256 and `python -m scripts.replicate` regenerates the archived diagnostic. The raw archive stays private.
 
-The routing and NAV checkpoint receipt can also be refreshed with keyless requests. This check writes a new local receipt for the pinned blocks and records the access date and issuer feed hash.
+The routing and NAV checkpoint receipt can also be refreshed with keyless requests. The November 27 refresh agreed with the archived routing addresses and all pinned RPC values, including ten BUIDL supply and 44 end-balance checks. The command writes a new local receipt and records the access date and issuer feed hash.
 
 ```bash
 curl -fsSL 'https://public-feed.securitize.io/asset-info?symbol=BUIDL' -o data/funds/issuer-feed.json
 python -m scripts.fund_probe --issuer-copy data/funds/issuer-feed.json --output data/funds/followup-checks.json
+```
+
+The settlement correction can be checked against the public RPC using the normalized transfer archive from `scripts.fund_snapshot chain`. This verifies five transaction logs and three archive balances.
+
+```bash
+python - <<'PY'
+from datetime import datetime, timezone
+import json
+from scripts.fund_snapshot import RAW, REDEMPTION, TOKENS, integer_call, rpc
+
+transfer = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+events = json.loads((RAW / "transfers.json").read_text())["buidl_i"]
+rows = [row for row in events if row["day"] in ("2026-09-16", "2026-09-17")
+        and REDEMPTION in (row["from"], row["to"])]
+assert len(rows) == 5
+for row in rows:
+    receipt = rpc("eth_getTransactionReceipt", [row["tx"]])
+    assert receipt["status"] == "0x1"
+    log, = [log for log in receipt["logs"] if int(log["logIndex"], 16) == row["index"]]
+    assert log["address"].lower() == TOKENS["buidl_i"].lower()
+    assert int(log["blockNumber"], 16) == row["block"]
+    assert log["topics"] == [transfer, "0x" + row["from"][2:].zfill(64),
+                             "0x" + row["to"][2:].zfill(64)]
+    assert int(log["data"], 16) == row["value"]
+    block = rpc("eth_getBlockByNumber", [hex(row["block"]), False])
+    assert log["blockHash"] == block["hash"]
+    assert datetime.fromtimestamp(int(block["timestamp"], 16), timezone.utc).date().isoformat() == row["day"]
+for block, amount in ((25_990_740, 0), (25_992_409, 200_000_000), (25_999_169, 0)):
+    selector = "0x70a08231" + REDEMPTION[2:].zfill(64)
+    assert integer_call(TOKENS["buidl_i"], selector, block) == amount * 10**6
+print("Verified five settlement logs and three redemption-wallet balances")
+PY
 ```
