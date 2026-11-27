@@ -1,25 +1,20 @@
 # Handoff
 
-The implementation is in the working tree. [Results](docs/RESULTS.md) collects the numerical findings and links to all paths. [Decisions](docs/DECISIONS.md) records the specification and MDE chosen before estimating. [Round 1 review](docs/QUALITY.md) covers the earlier diagnostic and remains a separate record.
+This implementation slice addresses the agent-owned round 2 findings. The [independent assessment](docs/QUALITY.md) and [gap record](QUALITY.json) describe the pre-repair state. The new [Results](docs/RESULTS.md) and [Decisions](docs/DECISIONS.md) identify the exploratory additions alongside the prespecified estimates.
 
-## What was implemented
+## Verified
 
-- A prespecified public stablecoin extension with OLS, signed GIV reduced form, descriptive May-style interaction, signed IV relevance checks and joint Anderson–Rubin inference. The negative first-stage F is 2.64 at day 10 and the joint AR region is unbounded in that direction.
-- A two-contract Ethereum BUIDL ledger through November 24, 2026, with day-10 gross asymmetry in both samples and weaker day-10 differences after mapped reserve subtraction. The 2026 reserve-adjusted day-13 difference still excludes zero in the simultaneous test.
-- Full response paths, weekday-calendar Bartlett HAC, simulated sup-t bands and controls, class, reserve, bridge and trimming sensitivities. The original stablecoin HAC output remains available for comparison.
-- A refetch pipeline that checks parsed observations and uses an explicitly redistributable federal closing-balance extract. The commercial inputs, papers and raw chain responses remain in local ignored captures. [Method](docs/METHOD.md) · [Source terms](docs/SOURCES.md#archive-and-redistribution)
+- The full-sample gross day-10 split is V-shaped and the pooled slope is inconclusive. The pooled 2026 association remains negative pointwise after subtracting mapped reserve holdings. The path-wide day-10 pooled intervals span zero. The adjusted 2026 equality test varies with horizon and FOMC timing.
+- The independent full-design OLS and direct-lag HAC calculation matched 1,356 fund fits and 41 stablecoin reduced-form fits. The [fund results](evidence/fund-results.json) retain all paths, FOMC and timing fits, month deletions, fixed-b intervals, five-window tables, variance decompositions and wallet histories.
+- Keyless RPC reads reconfirmed five block hashes, ten BUIDL contract supply readings, and 44 cutoff wallet balances. The same [archive receipt](evidence/fund-followup-checks.json) checks six Ethereum unit and oracle checkpoints for USTB and USYC. The USTB early NAV gap and unreconciled cross-chain histories close the comparison work for this panel. [Decision](docs/DECISIONS.md#round-2-follow-up-diagnostics)
+- The [README commands](README.md#run-it) ran with Python 3.13 in an isolated checkout, starting without provider archives. The live stablecoin diagnostic matched by bytes. The stablecoin extension matched after excluding fetch metadata. Fund results matched after excluding response-byte hashes, with identical normalized macro hash and estimates. Prespecified fund paths match the pre-repair output. The chain pull matched 19,408 transfers. The original archive also verified all 57 stablecoin source inputs. [Exact output comparisons](docs/RESULTS.md#reproduction)
+- All 30 tests passed. Both figure commands validated plotted arrays, interval order, zero lines, copy length, contrast and text bounds. The [drafts](posts/DRAFTS.md#chart-review) include both exact export hashes and review sizes. The MIT license covers project code. The bundled fonts use OFL 1.1 and the federal extract follows Treasury’s terms. [Use and redistribution](docs/SOURCES.md#archive-and-redistribution)
 
-## Verification for the coordinating agent
+## Pending owner decisions and source dates
 
-The implementation check used the public file tree in an isolated checkout with no original provider archives. The documented fetch commands matched 19,408 Ethereum transfers and independently fetched the macro panel. All 16 tests passed. The clean-checkout stablecoin diagnostic and fund JSON were byte-identical. Stablecoin extension estimates, intervals and tests matched exactly after excluding fetch metadata. Review the exact commands and comparator fields in [Reproduction](docs/RESULTS.md#reproduction). A new independent assessment of this extension is pending.
+- Review the exact [fund and stablecoin cards](posts/DRAFTS.md#chart-review). Visual approval and post publication are separate owner decisions.
+- The keyless analysis covers two Ethereum classes. Extending it requires a decision on an authorized historical multichain provider and a new coverage assessment. [Provider probes](evidence/fund-coverage-probes.json)
+- After DGS3MO, TreasuryDirect and the other macro sources publish through December 31, 2026, update `END` in `scripts/fund_snapshot.py` and pin any new FOMC decision dates. Use a fresh ignored directory and run `python -m scripts.fund_snapshot discover`, `python -m scripts.fund_snapshot macro`, and `python -m scripts.extend fund` with the corresponding directory and receipt. Refresh the follow-up receipt, fund card and reported results against the new cutoff.
+- The author-baseline gate needs original instrument inputs and a verified impact implementation. The approximations and feasibility checks do not change that gate.
 
-The project uses the [MIT License](LICENSE) for code. The federal extract follows [Treasury's redistribution terms](https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization). The repository's proposed short description is “Ethereum BUIDL flows and Treasury yields, with reserve sensitivities and a stablecoin IV benchmark.” Suggested topics are `treasury-bills`, `tokenized-funds`, `stablecoins`, `econometrics` and `reproducible-research`.
-
-## Remaining boundaries
-
-- The author-baseline gate remains closed. The mixed-source vintage, proprietary controls and impact implementation remain unavailable.
-- The Ethereum inference represents two BUIDL share classes. Additional chain, issuer NAV and omnibus custody histories would be required for sector-wide or fully reserve-adjusted inference. The measured data fail the fund IV active-pair screen.
-- A calendar-2026 rerun needs the remaining yield, macro and onchain observations. Update the pinned cutoff and source receipts after year-end releases, then rerun the published fund commands.
-- The coordinating agent reran all 16 tests, verified the 57 archived inputs and matched all three estimation outputs using the documented comparisons. The second independent quality review is pending. Exact visual approval stays pending with the project owner. [Drafts and chart](posts/DRAFTS.md)
-
-[Public repository](https://github.com/RahilBhavan/tokenized-fund-bill-yields)
+[Online project](https://github.com/RahilBhavan/tokenized-fund-bill-yields)

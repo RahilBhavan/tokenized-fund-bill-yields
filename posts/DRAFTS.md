@@ -16,9 +16,15 @@ The 3-month yield estimate per $3.5B of stablecoin flow is about −3.5 bp at da
 
 ## What reserve adjustment changes
 
-In 2026, a $100M gross net burn of Ethereum BUIDL was associated with a +5.97 bp move in the 3-month yield by day 10. Subtracting mapped reserves gives +2.84 bp, with a 95% interval of −0.09 to +5.77 bp.
+In 2026 through Nov. 24, the day-10 yield estimate per $100M Ethereum BUIDL net burn was +5.97 bp [3.87, 8.07] gross and +2.84 bp [−0.09, 5.77] after subtracting mapped reserves. Both intervals are pointwise 95%.
 
-[2026 estimate](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#sign-asymmetry-test)
+[2026 estimates](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#sign-asymmetry-test)
+
+Attach [Yields after BUIDL flows](../evidence/fund-yield-response.png).
+
+**Alt text**
+
+Day-10 3-month yield estimates per $1B of Ethereum BUIDL flow, with pointwise 95% intervals. In the full sample, gross inflows and outflows correspond to +7.18 and +6.57 bp. In the 2026 sample through November, gross outflows correspond to +59.67 bp [38.66, 80.68] and reserve-adjusted outflows to +28.42 bp [−0.88, 57.73]. These are conditional associations expressed per $1B.
 
 ## What the stablecoin instrument identifies
 
@@ -34,6 +40,9 @@ The two observed Ethereum BUIDL contracts held $1.27B on May 4, 2026. That's abo
 
 ## Chart review
 
-The attached 1200 × 675 PNG uses Proofline 1.0.0 and contains 18 words outside the numeric ticks. The export was checked at full size, at 400 px and at 342 px, including a grayscale check. The solid ink and paper contrast is 13.20:1. The path, the two ordered bands, the zero line, the impact diamond and the post use the same data and units. The plot script verifies horizon coverage, band order and the position of the estimated line inside both bands. Exact visual approval is pending.
+Both 1200 × 675 cards use Proofline 1.0.0. The fund card has 19 words and the stablecoin card has 20, excluding numeric axis ticks. Each exact export was checked at full size, 400 px in color and 342 px in grayscale. The script verifies chart coordinates against JSON, interval order, zero line, layout, font hashes and 13.20:1 text contrast. The render check uses the mark shapes and line styles as well as tone. Exact visual approval belongs to the owner.
 
-SHA-256 `6642efb8438821bbaf8aab90c37c53bfc473661bb9c1ad88e2c9c14328e7251b`.
+| Card | SHA-256 |
+| --- | --- |
+| [Fund](../evidence/fund-yield-response.png) | `cf1addeed76a1ac1ae908faf8f525a5c316e679cf672ad2e583856ee37791c65` |
+| [Stablecoin](../evidence/stablecoin-yield-response.png) | `0cd3bfb5c2de017c110265e56feebb3ead3d990a0aed1f8b7c0165921e0bd3a4` |

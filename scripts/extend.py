@@ -6,7 +6,8 @@ from pathlib import Path
 
 from scripts.replicate import (WEEKDAYS, describe, equation4, market_cap_flow, public_controls,
                                stablecoin_inputs)
-from scripts.fund_snapshot import END, RAW as FUND_RAW, RECEIPT as FUND_RECEIPT, START, WALLETS, ZERO, macro_urls
+from scripts.fund_snapshot import END, RAW as FUND_RAW, RECEIPT as FUND_RECEIPT, START, WALLETS, event_moves, macro_urls
+from scripts.fund_diagnostics import Counterparties, day10_checks
 from scripts.projections import HORIZONS, MDE, POWER_FACTOR, PRIMARY, projection_path, signed_iv
 from scripts.snapshot import LOCAL_RECEIPT, RAW, digest, verify
 
@@ -53,18 +54,15 @@ def stablecoin_analysis(raw, live):
 
 def contract_ledger(events):
     """Aggregate integer-valued supply and balance changes, then convert six-decimal units."""
-    owners = {address.lower(): label for label, address in WALLETS.items()}
+    owners = {address.lower(): label for label, address in WALLETS.items()} | {"supply": "supply"}
     changes = pd.DataFrame(0, index=DAILY, columns=["supply", *WALLETS], dtype="int64")
     for event in events:
         day = pd.Timestamp(event["day"])
         if not DAILY[0] <= day <= DAILY[-1]:
             raise ValueError("Transfer lies outside the pinned sample")
-        sender, receiver, value = event["from"], event["to"], event["value"]
-        changes.at[day, "supply"] += value * (int(sender == ZERO) - int(receiver == ZERO))
-        if sender in owners:
-            changes.at[day, owners[sender]] -= value
-        if receiver in owners:
-            changes.at[day, owners[receiver]] += value
+        for address, value in event_moves(event):
+            if address in owners:
+                changes.at[day, owners[address]] += value
     lgr = changes.cumsum()
     if (lgr < 0).any().any() or (lgr.drop(columns="supply").sum(axis=1) > lgr["supply"]).any():
         raise ValueError("Inconsistent supply or identified balances")
@@ -101,7 +99,7 @@ def read_funds(raw):
         },
         "peak_tracked_wallet_balance_usd": observed.drop(columns="supply").max().to_dict(),
     }
-    return series.reindex(FUND_GRID).diff(5) / 1e9, coverage
+    return series.reindex(FUND_GRID).diff(5) / 1e9, coverage, events
 
 
 def macro_panel(raw):
@@ -124,11 +122,12 @@ def macro_panel(raw):
 
 
 def fund_analysis(raw):
-    flows, coverage = read_funds(raw)
+    flows, coverage, events = read_funds(raw)
+    counterparties = Counterparties(events, FUND_GRID)
     public, fingerprint, receipt = macro_panel(raw / "macro")
     results = {}
     for sample, start in (("full", START), ("2026", START_2026)):
-        scenarios = {}
+        scenarios, linear, diagnostics = {}, {}, {}
         for label, treatment, stable, forward, trim in [
             ("primary", "gross", True, True, False),
             ("omit_stablecoin_control", "gross", False, True, False),
@@ -144,12 +143,20 @@ def fund_analysis(raw):
             rows = [row.loc[start:].loc[lambda df: df["flow"].abs() <= cutoff] for row in
                     public_rows(panel, omit_current_3m=True, omit_forward=not forward, treatments=columns)]
             scenarios[label] = projection_path(rows, FUND_GRID, "split", "flow")
+            linear[label] = projection_path(rows, FUND_GRID, "linear", "flow")
+            if label in ("primary", "net_mapped_reserve"):
+                diagnostics[label] = day10_checks(rows[10], flows[treatment], FUND_GRID)
+                diagnostics[label]["largest_windows"] = counterparties.windows(
+                    rows[10], adjusted=label == "net_mapped_reserve")
+                diagnostics[label]["concentration"] = counterparties.variance(
+                    rows[10], adjusted=label == "net_mapped_reserve")
         ten = scenarios["primary"][10]
         results[sample] = {
             "flow_summary_usd_bn": describe(flows.loc[start:, "gross"]),
             "day10_planning_mde_with_actual_n_sd": POWER_FACTOR * MDE["planning_noise_bp"] /
             (ten["flow_sd"] * np.sqrt(ten["n"])),
-            "scenarios": scenarios,
+            "scenarios": scenarios, "exploratory_linear_paths": linear,
+            "exploratory_day10": diagnostics,
         }
     return {
         "sample": {"start": START, "end": END},
@@ -158,7 +165,7 @@ def fund_analysis(raw):
         "primary_horizons": PRIMARY, "macro_panel_sha256": fingerprint,
         "macro_input_sha256": {name: row["sha256"] for name, row in receipt.items()},
         "macro_input_urls": {name: row["url"] for name, row in receipt.items()},
-        "samples": results,
+        "samples": results, "counterparties": counterparties.receipt(),
     }
 
 

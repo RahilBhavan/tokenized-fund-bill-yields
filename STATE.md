@@ -1,5 +1,5 @@
 # State
 
-The approximate extension is implemented. The published June 2026 BIS baseline remains unverified. The two-class Ethereum BUIDL panel and its 2026 subsample end November 24, 2026. Stablecoin sign tests use the January 2021–March 2026 benchmark sample. [Results](docs/RESULTS.md)
+The round 2 implementation repair and local reproduction checks are complete. [Results](docs/RESULTS.md) distinguish the signed fund tests from the exploratory pooled fits, event and influence diagnostics and wallet decomposition. The published BIS baseline gate remains closed. The two Ethereum BUIDL classes end November 24, 2026. The stablecoin sample ends March 2026.
 
-Next action is the second independent quality review. The coordinating agent reran all 16 tests and the three estimation commands from pinned inputs. The complete 2026 panel awaits year-end source releases. Visual approval, social publication and outreach belong to the project owner. [Handoff](HANDOFF.md) · [Current public results page](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md)
+The [round 2 quality assessment](docs/QUALITY.md) records the pre-repair review. [Handoff](HANDOFF.md) records the repair checks and the owner decisions on scope and exact figure approval. The calendar-2026 rerun awaits year-end sources. The [online results](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md) follow the published branch.

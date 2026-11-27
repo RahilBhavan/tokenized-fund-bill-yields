@@ -1,7 +1,7 @@
 """Fetch Ethereum transfers and macro inputs into the local, ignored archive."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -31,6 +31,15 @@ WALLETS = {
     "grove_basin": "0xCBa428fB052B365557DAf52b744DFfF20d5FbEdD",
     "bridge": "0xcbB5B950A76B82Ec7982bABa99F5D4a92bA2288E",
 }
+REDEMPTION = "0x8780dd016171b91e4df47075da0a947959c34200"
+RAMPS = {
+    "usdtb_offramp": "0x4580d3c5fff079bde60af9e98b62d4fb031ee0a0",
+    "rlusd_offramp": "0x04fb23ef3cb3eb559d0ba096fbfda90241ff8e66",
+    "usdc_onramp_1": "0x5f9479cb9d9ae2f37ca5dca94951c46a223252cd",
+    "usdc_onramp_2": "0x533ed3be7ce9d4b1304bb0525e021f9d881249e7",
+    "usdc_offramp": "0x6a4d6578f92d864d6d6d5977faba4911bc2067ca",
+}
+TRACKED = WALLETS | RAMPS | {"redemption": REDEMPTION}
 ZERO = "0x" + "0" * 40
 ANCHORS = ("2024-03-01", "2024-09-01", "2025-12-31", "2026-05-04", END)
 MAX_PAGES = 400
@@ -122,19 +131,23 @@ def transfer_history(address, directory, cutoff_block):
     return events
 
 
-def ledger(events, day):
-    supply = 0
-    balances = {owner.lower(): 0 for owner in WALLETS.values()}
+def event_moves(row):
+    """Integer changes to supply and to nonzero addresses for one Transfer."""
+    sender, receiver, value = row["from"], row["to"], row["value"]
+    yield "supply" if sender == ZERO else sender, value if sender == ZERO else -value
+    yield "supply" if receiver == ZERO else receiver, -value if receiver == ZERO else value
+
+
+def ledger(events, day, wallets=WALLETS):
+    owners = {address.lower(): label for label, address in wallets.items()} | {"supply": "supply"}
+    balances = dict.fromkeys(owners.values(), 0)
     for row in events:
         if row["day"] > day:
             break
-        sender, receiver, value = row["from"], row["to"], row["value"]
-        supply += value * (int(sender == ZERO) - int(receiver == ZERO))
-        if sender in balances:
-            balances[sender] -= value
-        if receiver in balances:
-            balances[receiver] += value
-    return {"supply": supply, **{label: balances[owner.lower()] for label, owner in WALLETS.items()}}
+        for address, change in event_moves(row):
+            if address in owners:
+                balances[owners[address]] += change
+    return balances
 
 
 def capture_chain(directory, discover):
@@ -169,13 +182,14 @@ def capture_chain(directory, discover):
             closing_balances[token] = {}
             if integer_call(address, "0x313ce567", blocks[END]["number"]) != 6:
                 raise ValueError(f"{token}: unexpected token decimals")
-            for label, owner in WALLETS.items():
+            for label, owner in TRACKED.items():
                 value = integer_call(address, "0x70a08231" + owner[2:].lower().zfill(64), blocks[END]["number"])
                 closing_balances[token][label] = value
-                if value != ledger(series[token], END)[label]:
+                if value != ledger(series[token], END, TRACKED)[label]:
                     raise ValueError(f"{token}: event balance for {label} does not match RPC")
-        receipt = {"access_date_utc": "2026-11-27", "rpc": RPC, "explorer": EXPLORER,
+        receipt = {"access_date_utc": str(datetime.now(timezone.utc).date()), "rpc": RPC, "explorer": EXPLORER,
                    "block_locator": BLOCKS, "issuer": ISSUER, "tokens": TOKENS, "wallets": WALLETS,
+                   "routing_wallets": RAMPS | {"redemption": REDEMPTION},
                    "history_sha256": fingerprint, "transfer_counts": {k: len(v) for k, v in series.items()},
                    "blocks": blocks, "verified_raw_supply": pinned, "verified_end_raw_balances": closing_balances}
         RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
