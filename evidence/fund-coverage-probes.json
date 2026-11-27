@@ -1,0 +1,322 @@
+{
+  "access_date_utc": "2026-11-27",
+  "probes": {
+    "defillama-buidl.json": {
+      "url": "https://api.llama.fi/protocol/blackrock-buidl",
+      "effective_url": "https://api.llama.fi/protocol/blackrock-buidl",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1022,
+      "sha256": "33085d2922a10236cf832fd16e33244c14fd5307145867973a7868af7960e7bd",
+      "tvl_rows": 0
+    },
+    "defillama-usyc.json": {
+      "url": "https://api.llama.fi/protocol/circle-usyc",
+      "effective_url": "https://api.llama.fi/protocol/circle-usyc",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1084,
+      "sha256": "d07953a1a28d7232048200b6f8fcb58e78e500a5f73a8ebcc8c104787728d3cf",
+      "tvl_rows": 0
+    },
+    "defillama-ondo.json": {
+      "url": "https://api.llama.fi/protocol/ondo-yield-assets",
+      "effective_url": "https://api.llama.fi/protocol/ondo-yield-assets",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 974,
+      "sha256": "610ee15a72d2d5515ece87d4cd8dd2c6b1b2c270a203c41f6407862e4cf53e81",
+      "tvl_rows": 0
+    },
+    "defillama-ustb.json": {
+      "url": "https://api.llama.fi/protocol/superstate-ustb",
+      "effective_url": "https://api.llama.fi/protocol/superstate-ustb",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1254,
+      "sha256": "b815974debf94b42482afb1f87dfed2ee1a1fd4662c42a83b752e5f7c9d6068a",
+      "tvl_rows": 0
+    },
+    "rwa-tokens.json": {
+      "url": "https://api.rwa.xyz/v4/tokens",
+      "effective_url": "https://api.rwa.xyz/v4/tokens",
+      "http_status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 101,
+      "sha256": "4a08de7be0e3cfc0ca94b89685500a5f912ddf36ce6012a224b1488e29ef9de0"
+    },
+    "stellar-benji.json": {
+      "url": "https://horizon.stellar.org/assets?asset_code=BENJI&asset_issuer=GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+      "effective_url": "https://horizon.stellar.org/assets?asset_code=BENJI&asset_issuer=GBHNGLLIE3KWGKCHIKMHJ5HVZHYIK7WTBE4QF5PLAKL4CJGSEU7HZIW5",
+      "http_status": 200,
+      "content_type": "application/hal+json; charset=utf-8",
+      "bytes": 2085,
+      "sha256": "6d8646669bb53d1252f0602f3495e73561c845c4b464e847844910462f94872f",
+      "authorized_units_at_probe": "1325203536.8495765"
+    },
+    "stellar-oldest-ledger.json": {
+      "url": "https://horizon.stellar.org/ledgers?limit=1&order=asc",
+      "effective_url": "https://horizon.stellar.org/ledgers?limit=1&order=asc",
+      "http_status": 200,
+      "content_type": "application/hal+json; charset=utf-8",
+      "bytes": 2605,
+      "sha256": "1bf9d2e006f46f0bc4403b501738e91677e7807f5a16bbfe7378b4b2359625ff",
+      "oldest_returned_ledger": "2025-10-15T01:20:23Z"
+    },
+    "arbitrum-buidl.json": {
+      "url": "https://arbitrum.blockscout.com/api/v2/tokens/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872/transfers",
+      "effective_url": "https://arbitrum.blockscout.com/api/v2/tokens/0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872/transfers",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5643,
+      "sha256": "e90483c74d6fd63651a2beb61fecd8065bfeb50eb60556737a5875d87d37e65b"
+    },
+    "optimism-buidl.json": {
+      "url": "https://optimism.blockscout.com/api/v2/tokens/0xa1CDAb15bBA75a80dF4089CaFbA013e376957cF5/transfers",
+      "effective_url": "https://explorer.optimism.io/api/v2/tokens/0xa1CDAb15bBA75a80dF4089CaFbA013e376957cF5/transfers",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 113666,
+      "sha256": "40d359abde705542f5aeffb4a8b9c64a477c365f4334cd920f6931315da17e0e",
+      "first_page_transfers": 50
+    },
+    "polygon-buidl.json": {
+      "url": "https://polygon.blockscout.com/api/v2/tokens/0x2893Ef551B6dD69F661Ac00F11D93E5Dc5Dc0e99/transfers",
+      "effective_url": "https://polygon.blockscout.com/api/v2/tokens/0x2893Ef551B6dD69F661Ac00F11D93E5Dc5Dc0e99/transfers",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5642,
+      "sha256": "98dccf35f9f227d4c54434faf80349328181cd5f928c4f71fb8a977d75d09f21"
+    },
+    "avalanche-buidl.json": {
+      "url": "https://avalanche.blockscout.com/api/v2/tokens/0x53FC82f14F009009b440a706e31c9021E1196A2F/transfers",
+      "effective_url": "https://avalanche.blockscout.com/api/v2/tokens/0x53FC82f14F009009b440a706e31c9021E1196A2F/transfers",
+      "http_status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 21,
+      "sha256": "673c79de9e33392bc95881a3d58488cf44e0509352a299e09bf119e2b09d170a"
+    },
+    "bnb-buidl.json": {
+      "url": "https://bsc.blockscout.com/api/v2/tokens/0x2D5BdC96D9C8AabBDB38c9A27398513e7E5ef84F/transfers",
+      "effective_url": "https://bsc.blockscout.com/api/v2/tokens/0x2D5BdC96D9C8AabBDB38c9A27398513e7E5ef84F/transfers",
+      "http_status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 21,
+      "sha256": "673c79de9e33392bc95881a3d58488cf44e0509352a299e09bf119e2b09d170a"
+    },
+    "aptos-buidl.json": {
+      "url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x4de5876d8a8e2be7af6af9f3ca94d9e4fafb24b5f4a5848078d8eb08f08e808a/resources",
+      "effective_url": "https://api.mainnet.aptoslabs.com/v1/accounts/0x4de5876d8a8e2be7af6af9f3ca94d9e4fafb24b5f4a5848078d8eb08f08e808a/resources",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 70308,
+      "sha256": "b4abd041e5b8d425ef7e30eccbc820f7ac0e546334c968392e7880257d81718a",
+      "resources_returned": 4
+    },
+    "ustb-ethereum.json": {
+      "url": "https://eth.blockscout.com/api/v2/tokens/0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+      "effective_url": "https://eth.blockscout.com/api/v2/tokens/0x43415eB6ff9DB7E26A15b704e7A3eDCe97d31C4e",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 538,
+      "sha256": "333f7599d2156f24665e5783f163a774a6d2494382fc3b93bd977badec18e295",
+      "contract_decimals": "6"
+    },
+    "usyc-ethereum.json": {
+      "url": "https://eth.blockscout.com/api/v2/tokens/0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+      "effective_url": "https://eth.blockscout.com/api/v2/tokens/0x136471a34f6ef19fE571EFFC1CA711fdb8E49f2b",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 504,
+      "sha256": "e0059d590dbe3b6be15ee971343d6e49202ce08014f15434dbfc837ae6ed59f7",
+      "contract_decimals": "6"
+    },
+    "ousg-ethereum.json": {
+      "url": "https://eth.blockscout.com/api/v2/tokens/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+      "effective_url": "https://eth.blockscout.com/api/v2/tokens/0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 531,
+      "sha256": "7d823f2c0ac9a1446b7039d3dbc0ce9c9b6e0eb231c90c42ad1c0f4604db5be2",
+      "contract_decimals": "18"
+    },
+    "wtgxx-ethereum.json": {
+      "url": "https://eth.blockscout.com/api/v2/tokens/0x1fecf3d9d4fee7f2c02917a66028a48c6706c179",
+      "effective_url": "https://eth.blockscout.com/api/v2/tokens/0x1fecf3d9d4fee7f2c02917a66028a48c6706c179",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 526,
+      "sha256": "420c94a25306d1e54bcbee17d40070708e0f3501e266b8dd5225aaf781346564",
+      "contract_decimals": "18"
+    },
+    "solana-getTokenSupply": {
+      "url": "https://api.mainnet-beta.solana.com",
+      "jsonrpc_method": "getTokenSupply",
+      "params": [
+        "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr"
+      ],
+      "normalized_response_sha256": "0815679bafcae8ad049031594465dda68cb715759e32a6749db507f20c890599",
+      "slot": 474413587,
+      "observed_units": 380840998.07,
+      "decimals": 6
+    },
+    "solana-getSignaturesForAddress": {
+      "url": "https://api.mainnet-beta.solana.com",
+      "jsonrpc_method": "getSignaturesForAddress",
+      "params": [
+        "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr",
+        {
+          "limit": 5
+        }
+      ],
+      "normalized_response_sha256": "af8e868a1ade200beb8375b8ba728c89b22187faa5e770151939a94bcc7024c3",
+      "results_returned": 5
+    },
+    "optimism-token.json": {
+      "url": "https://optimism.blockscout.com/api/v2/tokens/0xa1CDAb15bBA75a80dF4089CaFbA013e376957cF5",
+      "effective_url": "https://explorer.optimism.io/api/v2/tokens/0xa1CDAb15bBA75a80dF4089CaFbA013e376957cF5",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 553,
+      "sha256": "af36eabea221d03ec229044f20839e2c7209f5c61674940384d22aee364cede5",
+      "observed_units": 26613342.74
+    },
+    "securitize-buidl.json": {
+      "url": "https://public-feed.securitize.io/asset-info?symbol=BUIDL",
+      "sha256": "bf7d35172d10e745bfeab75dfa761a10b7ba27882c40caf9085c0f18ff33fa77",
+      "bytes": 7977
+    },
+    "usdtb-page.js": {
+      "url": "https://usdtb.money/_next/static/chunks/app/(common)/transparency/page-bee47e16a1abacdd.js",
+      "sha256": "2430ec1bb60808f2f0a8fd44624c461a6361a303972731463c099ed40fb9534a",
+      "bytes": 28171
+    },
+    "nber-w35412.pdf": {
+      "url": "https://www.nber.org/system/files/working_papers/w35412/w35412.pdf",
+      "sha256": "98cd519d3165177b129b53f274f013b5308e57ef61446d41ae5ec7887c115f35",
+      "bytes": 1685922
+    },
+    "bisbull115.pdf": {
+      "url": "https://www.bis.org/publ/bisbull115.pdf",
+      "sha256": "b9dc6714b22c370ab61376a38e7bbcf3f202804ff8c54076a07699cb67d36a7e",
+      "bytes": 129353
+    },
+    "ondo-addresses.md": {
+      "url": "https://docs.ondo.finance/addresses.md",
+      "sha256": "ebe5453832610c12939c93e5b642173ca2de732585997a9d2474f649e234a1bc",
+      "bytes": 34039
+    },
+    "ustb-continuous-19343771": {
+      "url": "https://eth.drpc.org",
+      "jsonrpc_method": "eth_call",
+      "block": 19343771,
+      "params": [
+        {
+          "to": "0xe4fa682f94610ccd170680cc3b045d77d9e528a8",
+          "data": "0xfeaf968c"
+        },
+        "0x127299b"
+      ],
+      "empty": true,
+      "result_sha256": "a54942c8e365f3784f38b8d437f9d708290db60738b00cdcfb934c32d1be97f3"
+    },
+    "ustb-continuous-20800000": {
+      "url": "https://eth.drpc.org",
+      "jsonrpc_method": "eth_call",
+      "block": 20800000,
+      "params": [
+        {
+          "to": "0xe4fa682f94610ccd170680cc3b045d77d9e528a8",
+          "data": "0xfeaf968c"
+        },
+        "0x13d6200"
+      ],
+      "empty": true,
+      "result_sha256": "a54942c8e365f3784f38b8d437f9d708290db60738b00cdcfb934c32d1be97f3"
+    },
+    "ustb-chainlink-19343771": {
+      "url": "https://eth.drpc.org",
+      "jsonrpc_method": "eth_call",
+      "block": 19343771,
+      "params": [
+        {
+          "to": "0x289B5036cd942e619E1Ee48670F98d214E745AAC",
+          "data": "0xfeaf968c"
+        },
+        "0x127299b"
+      ],
+      "empty": true,
+      "result_sha256": "a54942c8e365f3784f38b8d437f9d708290db60738b00cdcfb934c32d1be97f3"
+    },
+    "ustb-chainlink-20800000": {
+      "url": "https://eth.drpc.org",
+      "jsonrpc_method": "eth_call",
+      "block": 20800000,
+      "params": [
+        {
+          "to": "0x289B5036cd942e619E1Ee48670F98d214E745AAC",
+          "data": "0xfeaf968c"
+        },
+        "0x13d6200"
+      ],
+      "empty": false,
+      "result_sha256": "227bbfd9bc051a2c97f611829dd97a9cde0eb31a84d303a7971d275ada945cac"
+    },
+    "usyc-current-19343771": {
+      "url": "https://eth.drpc.org",
+      "jsonrpc_method": "eth_call",
+      "block": 19343771,
+      "params": [
+        {
+          "to": "0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+          "data": "0xfeaf968c"
+        },
+        "0x127299b"
+      ],
+      "empty": true,
+      "result_sha256": "a54942c8e365f3784f38b8d437f9d708290db60738b00cdcfb934c32d1be97f3"
+    },
+    "usyc-current-20800000": {
+      "url": "https://eth.drpc.org",
+      "jsonrpc_method": "eth_call",
+      "block": 20800000,
+      "params": [
+        {
+          "to": "0x74f2199AEb743f68f05943e5715A33EaF2b61f53",
+          "data": "0xfeaf968c"
+        },
+        "0x13d6200"
+      ],
+      "empty": false,
+      "result_sha256": "1457675a9015a4a034bd1f031dc32e2ee2cb2e25479dd7a59c481bc799072666"
+    },
+    "usyc-legacy-19343771": {
+      "url": "https://eth.drpc.org",
+      "jsonrpc_method": "eth_call",
+      "block": 19343771,
+      "params": [
+        {
+          "to": "0x4c48bcb2160F8e0aDbf9D4F3B034f1e36d1f8b3e",
+          "data": "0xfeaf968c"
+        },
+        "0x127299b"
+      ],
+      "empty": false,
+      "result_sha256": "35baa7fa268944cb0e7d64fd600c6fd6f517269c6f3f21868673362f6490d313"
+    },
+    "usyc-legacy-20800000": {
+      "url": "https://eth.drpc.org",
+      "jsonrpc_method": "eth_call",
+      "block": 20800000,
+      "params": [
+        {
+          "to": "0x4c48bcb2160F8e0aDbf9D4F3B034f1e36d1f8b3e",
+          "data": "0xfeaf968c"
+        },
+        "0x13d6200"
+      ],
+      "empty": false,
+      "result_sha256": "9845967659cfc945ae07908a0b653b8bee352047c12ac62cab5a5fabafdcc9e3"
+    }
+  }
+}

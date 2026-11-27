@@ -10,7 +10,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import numpy as np
 import pandas as pd
 
-from scripts.snapshot import CMC_IDS, CMC_START, COINS, END, FRED, RAW, START, TGA_LABELS, digest, verify
+from scripts.snapshot import CMC_IDS, CMC_START, COINS, END, FRED, RAW, START, TGA_EXTRACT, TGA_LABELS, digest, verify
 
 WEEKDAYS = pd.bdate_range(START, END, name="date")
 CALENDAR = pd.date_range(START, END, name="date")
@@ -29,8 +29,6 @@ BASELINE_MISSING = [
 RATE_CONTROLS = ["DGS1MO", "DGS3MO", "DGS6MO", "DGS1", "DGS2", "DGS10", "EFFR"]
 PUBLIC_CHANGES = RATE_CONTROLS + ["log_btc", "log_eth"]
 PUBLIC_LEVELS = ["VIXCLS", "log_sp500", "log_brent", "log_broad_dollar", "RRPONTSYD", "tga"]
-ADDITIONAL_CHANGES = ["mmf_aum", "etf_flows"]
-ADDITIONAL_LEVELS = ["log_gold", "cesi", "mci"]
 
 
 def dollar_series(tokens, label):
@@ -40,7 +38,7 @@ def dollar_series(tokens, label):
     return pd.Series(values, index=days, name=label, dtype=float).reindex(CALENDAR)
 
 
-def granular_iv(panel):
+def granular_iv(panel, clipping="pooled"):
     """Eq. (2) on daily pairs; return the daily series and construction diagnostics."""
     lag = panel.shift(1)
     active = (panel > 1e6) & (lag > 1e6)
@@ -54,7 +52,14 @@ def granular_iv(panel):
     if mad <= 0:
         raise ValueError("Nonpositive pooled growth MAD")
     width = 8 * 1.4826 * mad
-    clipped = growth.clip(median - width, median + width)
+    if clipping == "pair":
+        center = growth.median()
+        span = 8 * 1.4826 * growth.sub(center).abs().median()
+        clipped = growth.clip(center - span, center + span, axis=1)
+    elif clipping == "none":
+        clipped = growth
+    else:
+        clipped = growth.clip(median - width, median + width)
     sizes = lag.where(active)
     shares = sizes.div(sizes.sum(axis=1), axis=0)
     residuals = clipped.sub((shares * clipped).sum(axis=1), axis=0)
@@ -67,12 +72,14 @@ def granular_iv(panel):
         "median_active_pairs_on_valid_day": float(counts[giv.notna()].median()),
         "pooled_median_growth_pp": median,
         "pooled_mad_pp": mad,
-        "winsorized_active_pair_days": int(np.count_nonzero(np.abs(values - median) > width)),
+        "active_pair_days": int(values.size),
+        "zero_growth_active_pair_days": int(np.count_nonzero(values == 0)),
+        "winsorized_active_pair_days": int(((clipped != growth) & active).sum().sum()),
     }
     return giv, details
 
 
-def market_cap_flow(raw):
+def market_cap_flow(raw, calendar=CALENDAR, weekdays=WEEKDAYS):
     caps, coverage = {}, {}
     for coin, asset_id in CMC_IDS.items():
         values = {}
@@ -86,7 +93,7 @@ def market_cap_flow(raw):
                 if day in values:
                     raise ValueError(f"{coin}: duplicate market cap date {day}")
                 values[day] = value
-        cap = pd.Series(values, dtype=float).sort_index().reindex(CALENDAR)
+        cap = pd.Series(values, dtype=float).sort_index().reindex(calendar)
         first, last = cap.first_valid_index(), cap.last_valid_index()
         if first is None or (cap.dropna() < 0).any():
             raise ValueError(f"{coin}: aggregate market cap missing or negative")
@@ -96,7 +103,7 @@ def market_cap_flow(raw):
         if coin in CMC_START:
             cap.loc[cap.index < first] = 0
         caps[coin] = cap
-    total = pd.DataFrame(caps).reindex(WEEKDAYS).sum(axis=1, min_count=len(CMC_IDS))
+    total = pd.DataFrame(caps).reindex(weekdays).sum(axis=1, min_count=len(CMC_IDS))
     return total.diff(5) / 1e9, coverage
 
 
@@ -106,15 +113,26 @@ def stablecoin_inputs(raw):
         asset = json.loads((raw / f"{coin}.json").read_text())
         if asset["symbol"] != coin or int(asset["id"]) != id_ or asset["pegType"] != "peggedUSD":
             raise ValueError(f"Wrong DeFiLlama asset for {coin}")
-        for chain, info in asset["chainBalances"].items():
+        for chain, info in sorted(asset["chainBalances"].items()):
             if info["tokens"]:
                 pairs[coin, chain] = dollar_series(info["tokens"], f"{coin}/{chain}")
-    flow, coverage = market_cap_flow(raw)
-    giv, details = granular_iv(pd.DataFrame(pairs))
-    return pd.DataFrame({"flow": flow, "giv5": giv.reindex(WEEKDAYS).rolling(5).sum()}), details, coverage
+    flow, coverage = market_cap_flow(raw, CALENDAR, WEEKDAYS)
+    result = pd.DataFrame({"flow": flow}, index=WEEKDAYS)
+    diagnostics = {}
+    for clipping in ("pooled", "pair", "none"):
+        giv, details = granular_iv(pd.DataFrame(pairs), clipping)
+        name = "giv5" if clipping == "pooled" else f"giv5_{clipping}"
+        result[name] = giv.reindex(WEEKDAYS).rolling(5).sum()
+        diagnostics[clipping] = details | {"calendar_daily_summary": describe(giv),
+                                           "weekday_daily_summary": describe(giv.reindex(WEEKDAYS))}
+    return result, diagnostics, coverage
 
 
-def treasury_cash(raw):
+def treasury_cash(raw, weekdays=WEEKDAYS):
+    extract = raw / TGA_EXTRACT.name
+    if extract.exists() and not (raw / "treasury-closing-tga.json").exists():
+        series = pd.read_csv(extract, index_col="date", parse_dates=True)["closing_usd_millions"]
+        return (series / 1000).reindex(weekdays)
     balances = {}
     for key, label in TGA_LABELS.items():
         payload = json.loads((raw / f"treasury-{key}.json").read_text())
@@ -127,15 +145,15 @@ def treasury_cash(raw):
             # The field is called open_today_bal even on the newer Closing Balance line.
             field = "open_today_bal" if key == "closing-tga" else "close_today_bal"
             balances[day] = float(record[field]) / 1000  # $M to $B
-    return pd.Series(balances).reindex(WEEKDAYS)
+    return pd.Series(balances).reindex(weekdays)
 
 
-def public_controls(raw):
+def public_controls(raw, weekdays=WEEKDAYS, *, direct=False, include_tga=True):
     inputs = {}
     for series in FRED:
         source = pd.read_csv(raw / f"{series}.csv", index_col="observation_date", parse_dates=True,
                              na_values=["."])
-        inputs[series] = source[series].reindex(WEEKDAYS)
+        inputs[series] = source[series].reindex(weekdays)
     frame = pd.DataFrame(inputs)
     for label, series in {"log_sp500": "SP500", "log_brent": "DCOILBRENTEU",
                           "log_broad_dollar": "DTWEXBGS"}.items():
@@ -148,44 +166,53 @@ def public_controls(raw):
     prices["date"] = pd.to_datetime(prices["time"], utc=True).dt.tz_localize(None)
     prices["PriceUSD"] = pd.to_numeric(prices["PriceUSD"])
     for asset, series in prices.pivot(index="date", columns="asset", values="PriceUSD").items():
-        frame[f"log_{asset}"] = np.log(series.where(series > 0)).reindex(WEEKDAYS)
+        frame[f"log_{asset}"] = np.log(series.where(series > 0)).reindex(weekdays)
 
-    auctions = json.loads((raw / "auctions.json").read_text())
-    if len(auctions["data"]) != auctions["meta"]["total-count"] or not auctions["data"]:
+    if direct:
+        auctions = pd.read_json(raw / "auctions-direct.json", dtype=False)
+        auctions = auctions.loc[auctions["securityTerm"].eq("13-Week"), [
+            "competitiveAuctionCloseDate", "securityTerm", "grandTotalParAwarded", "cusip",
+        ]].rename(columns={"competitiveAuctionCloseDate": "auction_date", "securityTerm": "security_term",
+                           "grandTotalParAwarded": "total_accepted"})
+        auctions["auction_date"] = pd.to_datetime(auctions["auction_date"])
+        auctions = auctions.loc[auctions["auction_date"].between(weekdays[0], weekdays[-1])]
+    else:
+        payload = json.loads((raw / "auctions.json").read_text())
+        if len(payload["data"]) != payload["meta"]["total-count"] or not payload["data"]:
+            raise ValueError("Treasury auctions response is incomplete")
+        auctions = pd.DataFrame(payload["data"])
+    if auctions.empty:
         raise ValueError("Treasury auctions response is incomplete")
-    auctions = pd.DataFrame(auctions["data"])
     if not auctions["security_term"].eq("13-Week").all() or auctions.duplicated(["auction_date", "cusip"]).any():
         raise ValueError("Unexpected bill term or duplicate Treasury auction")
     auctions["auction_date"] = pd.to_datetime(auctions["auction_date"])
     auctions["total_accepted"] = pd.to_numeric(auctions["total_accepted"], errors="raise")
-    if not auctions["auction_date"].isin(WEEKDAYS).all() or not (auctions["total_accepted"] > 0).all():
+    if not auctions["auction_date"].isin(weekdays).all() or not (auctions["total_accepted"] > 0).all():
         raise ValueError("Treasury auction fell outside sample or lacks valid accepted amount")
     quantity = auctions.groupby("auction_date")["total_accepted"].sum() / 1e9
-    frame["auction"] = quantity.reindex(WEEKDAYS, fill_value=0)
-    frame["tga"] = treasury_cash(raw)
+    frame["auction"] = quantity.reindex(weekdays, fill_value=0)
+    if include_tga:
+        frame["tga"] = treasury_cash(raw, weekdays)
     return frame
 
 
-def equation4(panel, h, *, full):
-    """Build Eq. (4), optionally restricting it to observed public inputs."""
+def equation4(panel, h, *, omit_current_3m=False, omit_forward=False, treatments=("flow", "giv5")):
+    """Build the public Eq. (4) controls on the weekday grid."""
+
     y = panel["DGS3MO"]
     data = pd.DataFrame({
         "outcome": 100 * (y.shift(-h) - y.shift(1)),
-        "flow": panel["flow"],
-        "giv5": panel["giv5"],
+        **{name: panel[name] for name in treatments},
         "lag_yield_change": y.shift(1) - y.shift(5),
         "auction": panel["auction"],
         "auction_day": (panel["auction"] > 0).where(panel["auction"].notna()),
     })
-    for rate in ("EFFR", "DGS6MO", "DGS1"):
+    for rate in (() if omit_forward else ("EFFR", "DGS6MO", "DGS1")):
         data[f"forward_{rate}"] = panel[rate].shift(-h) - panel[rate].shift(1)
-    changes, levels = PUBLIC_CHANGES, PUBLIC_LEVELS
-    if full:
-        data["monetary_surprise"] = panel["monetary_surprise"]
-        changes = changes + ADDITIONAL_CHANGES
-        levels = levels + ADDITIONAL_LEVELS
-    for label in changes + levels:
-        data[f"change_{label}"] = panel[label].diff(5)
+    levels = [label for label in PUBLIC_LEVELS if label in panel]
+    for label in PUBLIC_CHANGES + levels:
+        if not omit_current_3m or label != "DGS3MO":
+            data[f"change_{label}"] = panel[label].diff(5)
     for label in levels:
         data[label] = panel[label]
     return data.replace([np.inf, -np.inf], np.nan).dropna()
@@ -262,29 +289,39 @@ def baseline_gate(*, baseline_response_bp=None):
             "observed_baseline_bp": baseline_response_bp}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--directory", type=Path, default=RAW)
-    parser.add_argument("--output", type=Path, default=OUT)
-    args = parser.parse_args()
-    verify(args.directory)
-    if digest(args.directory / "bis-june.pdf") != PAPER_SHA:
-        raise ValueError("The archived paper differs from the pre-specified revision")
-    stable, giv_details, cmc_coverage = stablecoin_inputs(args.directory)
-    public = public_controls(args.directory)
-    panel = stable.join(public)
-    first = panel[["flow", "giv5"]].dropna()
+def first_stage_summary(flow, instrument):
+    first = pd.concat([flow.rename("flow"), instrument.rename("giv5")], axis=1).dropna()
     z = first["giv5"] - first["giv5"].mean()
     x = first["flow"] - first["flow"].mean()
     slope = (z @ x) / (z @ z)
     errors = x - slope * z
-    first_stage = {
+    return {
         "n": len(first), "hac_lags": 1, "usd_bn_per_giv_pp": float(slope),
         "hac_f": float(slope**2 / hac_variance((z * errors).to_numpy(), z @ z, 1, 2)),
         "r2": float(1 - (errors @ errors) / (x @ x)),
         "usd_bn_per_sd_giv": float(slope * first["giv5"].std()),
     }
-    impact_rows = equation4(panel, 0, full=False)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--directory", type=Path, default=RAW)
+    parser.add_argument("--output", type=Path, default=OUT)
+    parser.add_argument("--live", action="store_true", help="Use a locally fetched public vintage")
+    parser.add_argument("--receipt", type=Path, help="Receipt path for an alternate archived capture")
+    args = parser.parse_args(argv)
+    try:
+        verify(args.directory, args.receipt, content=args.live)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"Stablecoin inputs: {error}\n")
+    if not args.live and digest(args.directory / "bis-june.pdf") != PAPER_SHA:
+        parser.exit(1, "The archived paper differs from the pre-specified revision\n")
+    stable, giv_details, cmc_coverage = stablecoin_inputs(args.directory)
+    public = public_controls(args.directory, WEEKDAYS, direct=not (args.directory / "auctions.json").exists(),
+                             include_tga=True)
+    panel = stable.join(public)
+    first_stage = first_stage_summary(panel["flow"], panel["giv5"])
+    impact_rows = equation4(panel, 0)
     identity_error_bp = impact_rows["outcome"] - 100 * (
         impact_rows["change_DGS3MO"] - impact_rows["lag_yield_change"]
     )
@@ -296,13 +333,18 @@ def main():
         "public_proxy": {
             "giv_details": giv_details,
             "market_cap_coverage": cmc_coverage,
-            "summary": {name: describe(panel[name]) for name in ["flow", "giv5", "DGS3MO", "auction", "tga"]},
+            "summary": {name: describe(panel[name]) for name in ["flow", "giv5", "auction", *PUBLIC_CHANGES, *PUBLIC_LEVELS]
+                        if name in panel},
             "unconditional_first_stage": first_stage,
+            "clipping_sensitivity_first_stages": {
+                label: first_stage_summary(panel["flow"], panel[f"giv5_{label}"])
+                for label in ("pair", "none")
+            },
             "impact_identity_max_abs_error_bp": float(identity_error_bp.abs().max()),
             "impact_sensitivity_without_contemporaneous_3m_change": fit(
                 impact_rows.drop(columns="change_DGS3MO"), 1
             ),
-            "local_projections": {h: fit(equation4(panel, h, full=False), max(1, h + 1))
+            "local_projections": {h: fit(equation4(panel, h), max(1, h + 1))
                                   for h in range(41)},
         },
     }

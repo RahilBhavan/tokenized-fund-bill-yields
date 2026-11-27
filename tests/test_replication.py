@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.replicate import (
-    ADDITIONAL_CHANGES, ADDITIONAL_LEVELS, PUBLIC_CHANGES, PUBLIC_LEVELS,
+    PUBLIC_CHANGES, PUBLIC_LEVELS,
     baseline_gate, equation4, fit, granular_iv, hac_variance,
 )
 
@@ -38,22 +38,21 @@ class StablecoinReplicationTest(unittest.TestCase):
         giv, _ = granular_iv(data)
         self.assertTrue(np.isnan(giv.iloc[2]))  # exactly $1M is inactive
 
-    def test_leads_lags_units_and_full_controls(self):
+    def test_leads_lags_and_units(self):
         time = pd.bdate_range("2024-01-01", periods=12)
         series = np.arange(len(time)) * 0.1
-        cols = set(PUBLIC_CHANGES + PUBLIC_LEVELS + ADDITIONAL_CHANGES + ADDITIONAL_LEVELS)
+        cols = set(PUBLIC_CHANGES + PUBLIC_LEVELS)
         frame = pd.DataFrame({col: series for col in cols}, index=time)
-        frame = frame.assign(flow=series, giv5=series, auction=series, monetary_surprise=series)
-        base = equation4(frame, 2, full=True)
+        frame = frame.assign(flow=series, giv5=series, auction=series)
+        base = equation4(frame, 2)
         row = base.loc[time[5]]
         self.assertEqual(list(base.index), list(time[5:10]))
         self.assertAlmostEqual(row["outcome"], 30)
         self.assertAlmostEqual(row["lag_yield_change"], 0.4)
         self.assertAlmostEqual(row["forward_DGS6MO"], 0.3)
-        self.assertAlmostEqual(row["change_mmf_aum"], 0.5)
-        self.assertAlmostEqual(row["monetary_surprise"], 0.5)
+        self.assertNotIn("change_DGS3MO", equation4(frame, 2, omit_current_3m=True))
         frame.loc[time[4], "DGS3MO"] = np.nan
-        self.assertNotIn(time[5], equation4(frame, 2, full=True).index)
+        self.assertNotIn(time[5], equation4(frame, 2).index)
 
     def test_exact_identification_matches_direct_iv_matrix(self):
         rng = np.random.default_rng(172)

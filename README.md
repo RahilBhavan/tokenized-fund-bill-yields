@@ -1,86 +1,78 @@
-# Tokenized fund flows and T-bill yields: Fund effects remain unestimated
+# Tokenized fund flows: Ethereum BUIDL yield asymmetry weakens after reserve adjustment
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-142E28)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-![Stablecoin proxy for January 2021 to March 2026. The estimated 3-month yield response was −3.49 basis points at day 10 per $3.5 billion of five-day inflows. The chart shows horizons 1–40 and pointwise 95% intervals, with a separate marker for the modified impact specification.](evidence/stablecoin-yield-response.png)
+![The public stablecoin IV estimate dips at medium horizons. Its simultaneous 95% band includes zero at all horizons.](evidence/stablecoin-yield-response.png)
 
-This project asks whether daily tokenized Treasury and money market fund flows are associated with 3-month Treasury yields. Its first step reconstructed a stablecoin diagnostic for Ahmed and Aldasoro’s BIS Working Paper 1270 using public market-cap, circulating-supply and rate data. The published baseline remains unverified. The fund-flow estimate and formal outflow-asymmetry tests are pending.
+Gross Ethereum BUIDL supply changes showed an asymmetric association with 3-month Treasury yields at day 10. The same test could not distinguish the slopes after subtracting mapped reserve holdings. This study reconstructs two Ethereum share classes through November 24, 2026 and uses the stablecoin design in BIS Working Paper 1270 as a benchmark. [Results](docs/RESULTS.md)
 
 ## Results
 
-The stablecoin proxy covers January 4, 2021 through March 31, 2026. Responses are in basis points per **$3.5 billion** of five-weekday stablecoin inflows. [Stored estimates](evidence/stablecoin-results.json)
-
-| Check | Result |
+| Test | Finding |
 | --- | --- |
-| Published impact benchmark | −0.71 bp. The original mixed-source instrument and full controls were unavailable, and the printed controls algebraically determine the impact outcome. |
-| Modified public impact fit | −0.53 bp, pointwise 95% interval −1.24 to +0.18 bp. The fit omits one overlapping yield control. |
-| Public day-10 fit | −3.49 bp, pointwise 95% interval −7.05 to +0.07 bp. |
-| Public day-13 fit | −4.00 bp, pointwise 95% interval −8.42 to +0.42 bp. |
+| **Ethereum BUIDL, March 2024–November 2026** | The day-10 gross signed-slope difference is **13.75 bp/$B**, with a simultaneous 95% interval of **[3.28, 24.22]**. Subtracting mapped reserves gives **4.96 [−4.92, 14.83]**. [Fund results](docs/RESULTS.md#observed-ethereum-buidl-fund-flows) |
+| **2026 through November** | The day-10 gross difference is **58.59 bp/$B [24.84, 92.34]**. The reserve-adjusted difference is **17.84 [−41.20, 76.88]**. The adjusted 2026 difference still excludes zero at day 13. [2026 estimates and sensitivities](docs/RESULTS.md#sign-asymmetry-test) |
+| **Public stablecoin IV, 2021–March 2026** | The reconstructed instrument closely matches the paper's daily moments. Day 10 is **−3.49 bp per +$3.5B**, compared with roughly **−4 bp** in the paper. The simultaneous band includes zero throughout. The published impact coding and full inputs remain unverified. [Stablecoin benchmark](docs/RESULTS.md#june-baseline-and-public-reconstruction) |
+| **Stablecoin sign test** | The day-10 outflow first-stage **F=2.64** and the weak-IV region is unbounded along the outflow slope. The signed structural equality test gives **p=.513**. [Stablecoin sign test](docs/RESULTS.md#approximate-stablecoin-sign-test) |
 
-The figure displays the full stored path. The intervals are pointwise, and eight horizons exclude zero at that level. The intervals do not establish a joint test across horizons. [Results and benchmark sources](docs/RESULTS.md)
+### Prior art and contribution
+
+NBER Working Paper 35412 measures tokenized Treasury sector flows and leaves the yield effect open. The Georgetown Psaros Center studies returns and fragmentation. The ECB and BIS document the concentration and structure of tokenized funds. This project estimates a conditional yield association for two observable share classes and tests how it changes when mapped stablecoin-linked holdings are removed. [Prior art](docs/RESULTS.md#prior-art-and-contribution)
 
 ## How it works
 
-`scripts/snapshot.py` records public input URLs and verifies captures against their SHA-256 receipts. `scripts/replicate.py` constructs flows from market caps, builds a granular instrument from token–chain circulating supply, and estimates local projections with HAC standard errors. The modified impact fit is reported separately from the literal specification.
+`scripts/fund_snapshot.py` fetches public Ethereum transfer history and macro inputs. `scripts/replicate.py` rebuilds the stablecoin market-cap flow and granular instrument. `scripts/extend.py` runs signed local projections and weak-instrument tests, and `scripts/projections.py` constructs HAC intervals and simultaneous bands. [Method](docs/METHOD.md)
 
 ## Run it
 
-From the repository root, use Python 3.12. Install the pinned dependencies and run the seven tests. The tests use synthetic inputs.
+Use Python 3.12 or 3.13, curl and network access. The test suite has 16 tests. The analysis endpoints use public reads and require zero credentials.
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+python3.13 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -v
+
+.venv/bin/python -m scripts.snapshot refetch --directory data/stablecoin/refetch
+.venv/bin/python -m scripts.replicate --live --directory data/stablecoin/refetch --output data/stablecoin/rerun.json
+.venv/bin/python -m scripts.extend stablecoin --live --directory data/stablecoin/refetch --output data/stablecoin/extension-rerun.json
+
+.venv/bin/python -m scripts.fund_snapshot chain
+.venv/bin/python -m scripts.fund_snapshot macro
+.venv/bin/python -m scripts.extend fund --output data/funds/rerun.json
 ```
 
-The archived-input rerun requires the original responses at `data/stablecoin/raw/`. With that archive available, verify all 57 inputs, rerun the diagnostic and compare it with the committed output.
-
-```bash
-.venv/bin/python scripts/snapshot.py verify
-.venv/bin/python -m scripts.replicate --output data/stablecoin/rerun.json
-diff -u evidence/stablecoin-results.json data/stablecoin/rerun.json
-```
-
-The archive is excluded from Git. For a keyless attempt to retrieve the historical inputs, use curl and an unused, git-ignored destination.
-
-```bash
-.venv/bin/python scripts/snapshot.py refetch --directory data/stablecoin/refetch
-```
-
-The refetch command checks the downloaded bytes against the archived receipt. Provider updates and response timestamps can cause a checksum failure even when historical observations agree. HTTP failures can also prevent a refetch. A fresh checkout can run the tests and inspect the evidence, but exact reproduction requires the original archive. [Capture details](docs/SOURCES.md#archive-and-redistribution)
+The Ethereum download can take several minutes and resumes from locally cached transfer pages. The stablecoin refetch writes request and content-comparison receipts. If Treasury Fiscal Data is unavailable, it uses TreasuryDirect awards and a pinned U.S. Treasury closing-balance extract. The original provider bodies stay local. [Verification commands and expected output](docs/RESULTS.md#reproduction)
 
 ## Repository layout
 
-- `docs/` contains the research records.
-- `evidence/` contains the source receipts, computed results and README figure.
-- `posts/` contains text drafts.
-- `scripts/` contains the snapshot and estimation code.
-- `tests/` contains the synthetic replication tests.
-- `data/` is an ignored destination for local captures and reruns.
+- `docs/` contains the method, results, source, decision and review records.
+- `evidence/` contains source receipts, aggregate estimates, the federal closing-balance extract and the figure.
+- `posts/` contains source-linked text drafts.
+- `scripts/` and `tests/` contain the reproduction commands and synthetic tests.
+- `data/` is the ignored local directory for provider responses and reruns.
 
 ## Documentation
 
-[Public repository](https://github.com/RahilBhavan/tokenized-fund-bill-yields)
-
-- [Index](docs/README.md) guides readers through the project records.
-- [Method](docs/METHOD.md) explains the target, instrument, controls and impact identity.
-- [Results](docs/RESULTS.md) reports the baseline gate and public estimates.
-- [Sources](docs/SOURCES.md) records provenance, access failures and archive handling.
-- [Decisions](docs/DECISIONS.md) records the replication rule and the approved approximate extension.
-- [Quality review](docs/QUALITY.md) records the independent assessment and follow-up work.
+- [Index](docs/README.md) links the research records.
+- [Method](docs/METHOD.md) describes the input construction, timing, inference and limits.
+- [Results](docs/RESULTS.md) gives the baseline comparison, fund paths and sign tests.
+- [Sources](docs/SOURCES.md) lists the providers, contract provenance and reuse terms.
+- [Decisions](docs/DECISIONS.md) records the pre-estimation protocol and power calculation.
+- [Quality review](docs/QUALITY.md) records the independent assessment of the earlier slice.
 
 ## Sources
 
-CoinMarketCap supplies end-of-day market caps and DeFiLlama supplies token–chain circulation. Federal Reserve data via FRED, Treasury Fiscal Data and Coin Metrics supply yields and controls. The input window is January 2021 through March 2026. The November 26, 2026 UTC capture is pinned by URL and SHA-256. [Source receipt](evidence/stablecoin-sources.json) · [Provider notes](docs/SOURCES.md)
+The benchmark uses CoinMarketCap, DeFiLlama, FRED, the U.S. Treasury and Coin Metrics. The fund analysis adds issuer-documented Ethereum contracts, Blockscout transfer logs and pinned dRPC state checks. The extended macro capture ends November 24, 2026. [Source details and receipts](docs/SOURCES.md)
 
 ## Scope and limits
 
-- This is independent empirical research. The project has no affiliation with the BIS, data providers or fund issuers.
-- The proxy uses substitute inputs and incomplete controls. The author implementation remains unverified. The fund extension will estimate conditional associations.
-- The repository contains public source receipts, code and aggregate results. Exact input reproduction remains archive-dependent.
+- This is independent research. The project has no affiliation with the fund, the BIS or the providers.
+- The Ethereum ledger covers two BUIDL share classes. Gross token changes can include dividends and class or chain changes. Published reserve addresses capture only mapped balances.
+- The fund regression measures an association conditional on market controls. It lacks an eligible instrument and cannot identify the causal yield effect of tokenized funds across markets.
+- Providers can revise observations or change keyless access. The receipts detect changes. Commercial inputs are fetched locally under their provider terms.
 
 ## License
 
-The project code is licensed under the [MIT License](LICENSE). Third-party filings, papers and data retain their own terms.
+The [MIT License](LICENSE) applies to the code. Third-party material retains its provider terms. [Treasury extract reuse](docs/SOURCES.md#archive-and-redistribution)
 
 Part of [Rahil Bhavan's projects](https://github.com/RahilBhavan).

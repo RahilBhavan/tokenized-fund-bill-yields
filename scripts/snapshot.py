@@ -1,13 +1,20 @@
 """Capture bounded, public GET responses and verify the archived inputs."""
 import argparse
+import csv
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 import hashlib
 import json
+import shutil
 from pathlib import Path
 import subprocess
 from urllib.parse import urlencode
 
+CONTENT_RECEIPT = Path("evidence/stablecoin-content.json")
+LOCAL_RECEIPT = "refetch-receipt.json"
+TGA_EXTRACT = Path("evidence/treasury-closing-balance.csv")
+TGA_EXTRACT_SHA = "1045ef992c4072b4d4deeb0d580cbe167c26890bd449807c43bbcda231150d0b"
+DIRECT = "https://www.treasurydirect.gov/TA_WS/securities/search?"
 RAW = Path("data/stablecoin/raw")
 RECEIPT = Path("evidence/stablecoin-sources.json")
 START, END = "2021-01-04", "2026-03-31"
@@ -117,43 +124,139 @@ def get(item, directory):
     }
 
 
-def verify(directory):
-    records = json.loads(RECEIPT.read_text())["inputs"]
-    for name, url in INPUTS.items():
-        record = records[name]
-        if record["url"] != url or record["http_status"] != 200:
+def auction_url(end):
+    # The search date window can exclude an auction whose issue date follows the cutoff.
+    # The parser applies the actual auction-date cutoff independently.
+    issue_cutoff = date.fromisoformat(end) + timedelta(days=7)
+    return DIRECT + urlencode({"type": "Bill", "startDate": START, "endDate": issue_cutoff, "format": "json"})
+
+
+def canonical_observations(path):
+    if path.suffix == ".pdf":
+        return digest(path)
+    if path.suffix == ".csv":
+        with path.open(newline="") as stream:
+            return list(csv.DictReader(stream))
+    payload = json.loads(path.read_text())
+    if path.name.startswith("cmc-"):
+        asset = payload["data"]
+        return [asset["id"], asset["symbol"],
+                sorted((quote["timeOpen"][:10], quote["quote"].get("marketCap"))
+                       for quote in asset["quotes"] if quote["timeOpen"][:10] <= END)]
+    if path.name.removesuffix(".json") in COINS:
+        la, lb = [int((date.fromisoformat(day) - date(1970, 1, 1)).days * 86400)
+                  for day in (START, END)]
+        return [payload["id"], payload["symbol"], payload["pegType"], {
+            chain: sorted((int(row["date"]), row.get("circulating", {}).get("peggedUSD"))
+                          for row in value["tokens"] if la <= int(row["date"]) <= lb)
+            for chain, value in payload["chainBalances"].items()
+            if any(la <= int(row["date"]) <= lb for row in value["tokens"])
+        }]
+    if path.name in ("auctions.json", "auctions-direct.json"):
+        if path.name == "auctions-direct.json":
+            return sorted([row["competitiveAuctionCloseDate"][:10], row["cusip"],
+                           int(row["grandTotalParAwarded"])] for row in payload
+                          if row["securityTerm"] == "13-Week"
+                          and START <= row["competitiveAuctionCloseDate"][:10] <= END)
+        return sorted([row["auction_date"], row["cusip"], int(float(row["total_accepted"]))]
+                      for row in payload["data"])
+    return sorted(payload["data"], key=lambda row: json.dumps(row, sort_keys=True))
+
+
+def observation_hash(path):
+    encoded = json.dumps(canonical_observations(path), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+def verify(directory, receipt=None, *, content=False):
+    if not directory.is_dir():
+        raise ValueError(f"Missing input directory {directory}. Use snapshot.py refetch or supply the original archive.")
+    receipt = receipt or (directory / LOCAL_RECEIPT if content else RECEIPT)
+    if not receipt.is_file():
+        raise ValueError(f"Missing input receipt {receipt}. Refetch into a new data directory first.")
+    records = json.loads(receipt.read_text())["inputs"]
+    expected = INPUTS.copy()
+    if content:
+        if "auctions-direct.json" in records:
+            del expected["auctions.json"]
+            expected["auctions-direct.json"] = auction_url(END)
+        tga_available = [name for name in expected if name.startswith("treasury-") and name in records]
+        if not tga_available:
+            expected = {name: url for name, url in expected.items() if not name.startswith("treasury-")}
+            if digest(directory / TGA_EXTRACT.name) != TGA_EXTRACT_SHA:
+                raise ValueError("Treasury closing balance extract differs from the pinned SHA-256")
+    for name, url in expected.items():
+        record = records.get(name, {})
+        if record.get("url") != url or record.get("http_status") != 200:
             raise ValueError(f"{name}: URL or HTTP status disagrees with the input receipt")
+        if not (directory / name).is_file():
+            raise ValueError(f"{name}: missing snapshot file")
         if digest(directory / name) != record["sha256"]:
             raise ValueError(f"{name}: snapshot SHA-256 mismatch")
-    print(f"Verified {len(INPUTS)} files against {RECEIPT}")
+    print(f"Verified {len(expected)} responses against {receipt}")
+
+
+def fetch_public(directory):
+    directory.mkdir(parents=True, exist_ok=False)
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        records = dict(workers.map(lambda item: get(item, directory), INPUTS.items()))
+    failures = {name: row for name, row in records.items() if row["http_status"] != 200}
+    if "auctions.json" in failures:
+        name, fallback = get(("auctions-direct.json", auction_url(END)), directory)
+        if fallback["http_status"] != 200:
+            raise ValueError(f"TreasuryDirect auction fallback returned HTTP {fallback['http_status']}")
+        records[name] = fallback
+        del records["auctions.json"]
+        (directory / "auctions.json").unlink()
+    if any(name.startswith("treasury-") for name in failures):
+        for name in tuple(records):
+            if name.startswith("treasury-"):
+                del records[name]
+                (directory / name).unlink()
+        shutil.copyfile(TGA_EXTRACT, directory / TGA_EXTRACT.name)
+    unavailable = set(failures) & records.keys()
+    if unavailable:
+        raise ValueError(f"Required provider requests failed: {sorted(unavailable)}")
+    known = json.loads(CONTENT_RECEIPT.read_text())
+    archived = json.loads(RECEIPT.read_text())["inputs"]
+    comparison = {}
+    for name in known:
+        if name == "auctions.json" and name not in records:
+            comparison[name] = ("SAME_OBSERVATIONS_VIA_TREASURYDIRECT"
+                                if observation_hash(directory / "auctions-direct.json") == known[name]
+                                else "CHANGED_OBSERVATIONS")
+        elif name not in records:
+            comparison[name] = "PINNED_FEDERAL_EXTRACT"
+        elif records[name]["sha256"] == archived[name]["sha256"]:
+            comparison[name] = "EXACT_BYTES"
+        elif observation_hash(directory / name) == known[name]:
+            comparison[name] = "SAME_OBSERVATIONS"
+        else:
+            comparison[name] = "CHANGED_OBSERVATIONS"
+    (directory / LOCAL_RECEIPT).write_text(json.dumps({
+        "inputs": records, "failed_requests": failures, "comparison_to_archive": comparison,
+    }, indent=2) + "\n")
+    for status in sorted(set(comparison.values())):
+        print(f"{status}: {sum(value == status for value in comparison.values())}")
+    verify(directory, content=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["capture", "verify", "refetch"])
+    parser.add_argument("action", choices=["verify", "refetch", "fingerprint"])
     parser.add_argument("--directory", type=Path, default=RAW)
-    parser.add_argument("--access-date", help="UTC date of a new evidence capture")
     args = parser.parse_args()
-    if args.action == "verify":
-        verify(args.directory)
-        return
-    if args.action == "capture" and (not args.access_date or RECEIPT.exists()):
-        parser.error("capture requires --access-date and a new receipt path")
-    args.directory.mkdir(parents=True, exist_ok=False)
-    sources = INPUTS | PROBES if args.action == "capture" else INPUTS
-    with ThreadPoolExecutor(max_workers=4) as workers:
-        records = dict(workers.map(lambda item: get(item, args.directory), sources.items()))
-    for name in INPUTS:
-        if records[name]["http_status"] != 200:
-            raise ValueError(f"{name}: HTTP {records[name]['http_status']}")
-    if args.action == "capture":
-        receipt = {
-            "access_date_utc": args.access_date,
-            "inputs": {name: records[name] for name in INPUTS},
-            "probes": {name: records[name] for name in PROBES},
-        }
-        RECEIPT.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
-    verify(args.directory)
+    try:
+        if args.action == "verify":
+            verify(args.directory)
+        elif args.action == "refetch":
+            fetch_public(args.directory)
+        else:
+            verify(args.directory)
+            hashes = {name: observation_hash(args.directory / name) for name in INPUTS}
+            CONTENT_RECEIPT.write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n")
+    except (ValueError, OSError, KeyError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"Stablecoin snapshot: {error}\n")
 
 
 if __name__ == "__main__":

@@ -1,27 +1,39 @@
 # X drafts
 
-Text drafts for owner review. The approximate extension and formal asymmetry tests are pending.
+Prepared for owner review. Each draft stands on its own and links to the matching evidence.
 
-## The open question
+## The stablecoin benchmark
 
-Whether tokenized Treasury fund flows move T-bill yields is still open. The stablecoin replication gate closed because we couldn’t reconstruct the published instrument and full controls. Fund-flow estimates and outflow-asymmetry tests are pending.
+The public stablecoin IV puts the 3-month yield dip at 3.5 bp after 10 weekdays for a $3.5B inflow. The BIS benchmark is about 4 bp. The public simultaneous band spans zero across the path.
 
-Source notes. Missing baseline inputs and the scope of the test that stopped. [Results](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#stablecoin-replication-kill-test)
+[Results and chart](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#stablecoin-paths-and-asymmetry)
 
-## What matched
+Attach [The yield dip is uncertain](../evidence/stablecoin-yield-response.png).
 
-The stablecoin replication gate remains closed. Public data matched the paper’s five-day stablecoin flow mean ($0.88B) and standard deviation ($1.74B) at reported precision. The published instrument and some controls remained unavailable.
+**Alt text**
 
-Source notes. The five-day window, mean and standard deviation refer to the stablecoin flow series. The matches are rounded to the published precision. [Public inputs](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#what-the-public-inputs-reproduce) · [Gate outcome](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#stablecoin-replication-kill-test)
+The 3-month yield estimate per $3.5B of stablecoin flow is about −3.5 bp at day 10. The simultaneous 95% interval spans zero at every horizon from impact through day 40. The diamond marks the modified impact controls.
 
-## The impact estimate
+## What reserve adjustment changes
 
-Tokenized Treasury fund effects remain unestimated. In a modified stablecoin model, a $3.5B five-day inflow implied a −0.53 bp move in the 3-month yield. The 95% interval spanned −1.24 to +0.18 bp. The published instrument and full controls remain unavailable.
+In 2026, a $100M gross net burn of Ethereum BUIDL was associated with a +5.97 bp move in the 3-month yield by day 10. Subtracting mapped reserves gives +2.84 bp, with a 95% interval of −0.09 to +5.77 bp.
 
-Source notes. The tenor, impact response and inflow size refer to the public sensitivity that omits the contemporaneous yield change. The inflow is measured over five trading days in the published benchmark and the public reconstruction uses weekdays. [Impact sensitivity](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#impact-identity-and-public-estimates) · [Gate outcome and benchmark](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#stablecoin-replication-kill-test)
+[2026 estimate](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#sign-asymmetry-test)
 
-## The impact controls
+## What the stablecoin instrument identifies
 
-The stablecoin replication gate closed, leaving the tokenized-fund question open. Taken literally, the paper’s impact controls already pin down the yield change the model uses as its outcome. How the authors coded those controls remains unknown.
+The outflow side of the public stablecoin IV is weak. Its day-10 first-stage F is 2.64, and the weak-IV confidence region is unbounded in that direction. The data leave the structural outflow response unresolved.
 
-Source notes. The identity applies to the printed timing at impact. The study’s actual control coding remains unknown. [Impact identity](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#impact-identity-and-public-estimates) · [Gate outcome](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#stablecoin-replication-kill-test)
+[Stablecoin asymmetry](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#approximate-stablecoin-sign-test)
+
+## How much of the market is visible
+
+The two observed Ethereum BUIDL contracts held $1.27B on May 4, 2026. That's about 8% of the $15.6B universe measured in NBER WP 35412. The yield estimates cover that Ethereum slice.
+
+[Coverage and denominators](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#coverage)
+
+## Chart review
+
+The attached 1200 × 675 PNG uses Proofline 1.0.0 and contains 18 words outside the numeric ticks. The export was checked at full size, at 400 px and at 342 px, including a grayscale check. The solid ink and paper contrast is 13.20:1. The path, the two ordered bands, the zero line, the impact diamond and the post use the same data and units. The plot script verifies horizon coverage, band order and the position of the estimated line inside both bands. Exact visual approval is pending.
+
+SHA-256 `6642efb8438821bbaf8aab90c37c53bfc473661bb9c1ad88e2c9c14328e7251b`.

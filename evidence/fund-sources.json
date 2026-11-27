@@ -1,0 +1,86 @@
+{
+  "access_date_utc": "2026-11-27",
+  "rpc": "https://eth.drpc.org",
+  "explorer": "https://eth.blockscout.com/api/v2/tokens/",
+  "block_locator": "https://coins.llama.fi/block/ethereum/",
+  "issuer": "https://public-feed.securitize.io/asset-info?symbol=BUIDL",
+  "tokens": {
+    "buidl": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+    "buidl_i": "0x6a9DA2D710BB9B700acde7Cb81F10F1fF8C89041"
+  },
+  "wallets": {
+    "anchorage": "0x2004F7f7B600d962170d7f28114Cc123c5e98451",
+    "spark": "0x1601843c5E9bC251A3272907010AFa41Fa18347E",
+    "grove": "0x491EDFB0B8b608044e227225C715981a30F3A44E",
+    "frax": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+    "grove_basin": "0xCBa428fB052B365557DAf52b744DFfF20d5FbEdD",
+    "bridge": "0xcbB5B950A76B82Ec7982bABa99F5D4a92bA2288E"
+  },
+  "history_sha256": "95c9048a0f60d99fd05b3c29c0f9e057b043ad2380d0a3eb0cfe10478bf1da40",
+  "transfer_counts": {
+    "buidl": 17742,
+    "buidl_i": 1666
+  },
+  "blocks": {
+    "2024-03-01": {
+      "number": 19343771,
+      "hash": "0x42792c0b2823f33fd75c663b768671ab7aa7c718d1a2f0dc2d0efb0265ed0723"
+    },
+    "2024-09-01": {
+      "number": 20659157,
+      "hash": "0x49fa399569373a2001468da1ac6e23297e283d3959e0bc52fad70a576e0cebd6"
+    },
+    "2025-12-31": {
+      "number": 24136052,
+      "hash": "0xa08a367ae7bf2f0d018a5001dcf3084e36aa7ce78957ca3b6a4eedc8e59a2474"
+    },
+    "2026-05-04": {
+      "number": 25025077,
+      "hash": "0xeb94ca4dc5abf56ff2571d7a9b1dc34555a22f4ba10cf698b71d4a95f72ffb36"
+    },
+    "2026-11-24": {
+      "number": 26488468,
+      "hash": "0x7b7a7a3287c65eb631d1832c6bd2808c8dfc8786602748d0ed121bd09d6ce396"
+    }
+  },
+  "verified_raw_supply": {
+    "2024-03-01": {
+      "buidl": 0,
+      "buidl_i": 0
+    },
+    "2024-09-01": {
+      "buidl": 502545708970000,
+      "buidl_i": 0
+    },
+    "2025-12-31": {
+      "buidl": 171568651630349,
+      "buidl_i": 324531778590100
+    },
+    "2026-05-04": {
+      "buidl": 147704045880349,
+      "buidl_i": 1120976544710100
+    },
+    "2026-11-24": {
+      "buidl": 166960053057549,
+      "buidl_i": 239424622455100
+    }
+  },
+  "verified_end_raw_balances": {
+    "buidl": {
+      "anchorage": 0,
+      "spark": 0,
+      "grove": 0,
+      "frax": 15912733990000,
+      "grove_basin": 0,
+      "bridge": 0
+    },
+    "buidl_i": {
+      "anchorage": 0,
+      "spark": 0,
+      "grove": 0,
+      "frax": 0,
+      "grove_basin": 0,
+      "bridge": 0
+    }
+  }
+}

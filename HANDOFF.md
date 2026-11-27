@@ -1,19 +1,25 @@
-# Partly done — stablecoin diagnostic complete
+# Handoff
 
-The published stablecoin baseline remains unverified. The project owner authorized publication of a sanitized GitHub repository and separately approved a noncausal approximation for tokenized funds and a formal asymmetry analysis. The original baseline gate remains closed. The project code uses the [MIT License](LICENSE).
+The implementation is in the working tree. [Results](docs/RESULTS.md) collects the numerical findings and links to all paths. [Decisions](docs/DECISIONS.md) records the specification and MDE chosen before estimating. [Round 1 review](docs/QUALITY.md) covers the earlier diagnostic and remains a separate record.
 
-## Verified
+## What was implemented
 
-- The June 2026 BIS paper reports −0.71 bp on impact per $3.5 billion in five-trading-day stablecoin inflows. Public flow and yield summary statistics match the published precision. [Results](docs/RESULTS.md)
-- The literal printed impact controls determine the outcome. The modified public fit is −0.53 bp, with a pointwise 95% interval of −1.24 to +0.18 bp. The stored output covers all horizons and includes the full pointwise evidence. [Method](docs/METHOD.md) · [Numerical output](evidence/stablecoin-results.json)
-- Independent verification reran seven tests, matched 57 analysis-file checksums and reproduced the stored results byte for byte. Another review independently checked the IV estimates and HAC errors. The latest independent assessment recorded evidence and reproducibility gaps for the empirical slice. [Reproduction](README.md#run-it) · [Quality review](docs/QUALITY.md)
-- The pre-publication rerun installed the pinned dependencies, passed all seven tests in a clean working copy and reproduced the stored JSON byte for byte using the archive. All 79 archived input and probe hashes matched their receipts. The live refetch did not complete verification. [Archive and redistribution](docs/SOURCES.md#archive-and-redistribution)
-- Four source-linked text drafts were prepared. Social publication and outreach require separate authorization. [Drafts](posts/DRAFTS.md)
+- A prespecified public stablecoin extension with OLS, signed GIV reduced form, descriptive May-style interaction, signed IV relevance checks and joint Anderson–Rubin inference. The negative first-stage F is 2.64 at day 10 and the joint AR region is unbounded in that direction.
+- A two-contract Ethereum BUIDL ledger through November 24, 2026, with day-10 gross asymmetry in both samples and weaker day-10 differences after mapped reserve subtraction. The 2026 reserve-adjusted day-13 difference still excludes zero in the simultaneous test.
+- Full response paths, weekday-calendar Bartlett HAC, simulated sup-t bands and controls, class, reserve, bridge and trimming sensitivities. The original stablecoin HAC output remains available for comparison.
+- A refetch pipeline that checks parsed observations and uses an explicitly redistributable federal closing-balance extract. The commercial inputs, papers and raw chain responses remain in local ignored captures. [Method](docs/METHOD.md) · [Source terms](docs/SOURCES.md#archive-and-redistribution)
 
-## Pending
+## Verification for the coordinating agent
 
-- Verify the sanitized history before GitHub publication. Keep the original archive private. A fresh checkout supports tests and evidence inspection. Exact reproduction requires the frozen inputs. [Archive and redistribution](docs/SOURCES.md#archive-and-redistribution)
-- Pre-specify the sign-split stablecoin tests, then pin the fund panel and compute power before fitting the fund model. Report response paths, uncertainty, weak identification and null findings. The 2026 subsample must end at an observed, pinned date. [Decisions](docs/DECISIONS.md)
-- Prior review applies to the recorded stablecoin diagnostic. The empirical extension and README figure remain subject to review. [Quality review](docs/QUALITY.md)
+The implementation check used the public file tree in an isolated checkout with no original provider archives. The documented fetch commands matched 19,408 Ethereum transfers and independently fetched the macro panel. All 16 tests passed. The clean-checkout stablecoin diagnostic and fund JSON were byte-identical. Stablecoin extension estimates, intervals and tests matched exactly after excluding fetch metadata. Review the exact commands and comparator fields in [Reproduction](docs/RESULTS.md#reproduction). A new independent assessment of this extension is pending.
 
-Public repository: [tokenized-fund-bill-yields](https://github.com/RahilBhavan/tokenized-fund-bill-yields).
+The project uses the [MIT License](LICENSE) for code. The federal extract follows [Treasury's redistribution terms](https://fiscaldata.treasury.gov/api-documentation/#license-and-authorization). The repository's proposed short description is “Ethereum BUIDL flows and Treasury yields, with reserve sensitivities and a stablecoin IV benchmark.” Suggested topics are `treasury-bills`, `tokenized-funds`, `stablecoins`, `econometrics` and `reproducible-research`.
+
+## Remaining boundaries
+
+- The author-baseline gate remains closed. The mixed-source vintage, proprietary controls and impact implementation remain unavailable.
+- The Ethereum inference represents two BUIDL share classes. Additional chain, issuer NAV and omnibus custody histories would be required for sector-wide or fully reserve-adjusted inference. The measured data fail the fund IV active-pair screen.
+- A calendar-2026 rerun needs the remaining yield, macro and onchain observations. Update the pinned cutoff and source receipts after year-end releases, then rerun the published fund commands.
+- The coordinating agent reran all 16 tests, verified the 57 archived inputs and matched all three estimation outputs using the documented comparisons. The second independent quality review is pending. Exact visual approval stays pending with the project owner. [Drafts and chart](posts/DRAFTS.md)
+
+[Public repository](https://github.com/RahilBhavan/tokenized-fund-bill-yields)
