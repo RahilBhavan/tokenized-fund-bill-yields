@@ -207,6 +207,13 @@ class FundIntegration(unittest.TestCase):
             self.assertEqual(daily.at["2026-09-17", "mapped_redemption_fifo_usd"], 0)
             np.testing.assert_array_equal(
                 daily["adjusted_supply_usd"].reindex(extend.FUND_GRID.strftime("%Y-%m-%d")), changes.cumsum() / 1e6)
+            gross = pd.Series(changes.cumsum(), index=extend.FUND_GRID).diff(5) / 1e15
+            for (start, sample), removed in zip((("2024-03-01", result["samples"]["full"]), ("2026-01-01", result["samples"]["2026"])), (8, 3)):
+                magnitude = gross.loc[start:].abs()
+                above = int((magnitude > magnitude.quantile(0.99)).sum())
+                self.assertEqual(above, removed)
+                primary, trimmed = (sample["scenarios"][label][10]["n"] for label in ("primary", "trim_largest_one_percent"))
+                self.assertEqual(primary - trimmed, above)
             for sample in result["samples"].values():
                 self.assertEqual(len(sample["exploratory_linear_paths"]["primary"]), 41)
                 impact = sample["scenarios"]["net_mapped_reserve"][0]["coefficients"]

@@ -7,12 +7,35 @@ from pathlib import Path
 from scripts.fund_diagnostics import DEPENDENCE_MONTHS, per_100m_outflow
 
 SAMPLES = {"2025-10": "full", "2026-08": "2026"}
-TREATMENTS = (("gross", "primary"), ("adjusted for mapped reserves", "net_mapped_reserve"))
+TREATMENTS = (("gross", "primary"), ("adjusted for mapped reserves", "net_mapped_reserve"),
+              ("adjusted, mint/burn only", "mint_burn_mapped_only"))
 
 
 def interval(row):
     low, high = row["pointwise95"]
     return f"{row['estimate']:+.2f} [{low:+.2f}, {high:+.2f}]"
+
+
+def excluding_zero(coefficient):
+    low, high = coefficient["pointwise95"]
+    return low > 0 or high < 0
+
+
+def deletion_counts(results):
+    """Count single-month deletions whose day-10 negative-slope (outflow) interval excludes zero.
+
+    Returns {(sample, key): (months deleted, months whose deletion excludes zero, those months, all months excluded zero)}."""
+    counts = {}
+    for sample in ("full", "2026"):
+        diagnostics = results["samples"][sample]["exploratory_day10"]
+        for _, key in TREATMENTS:
+            if key not in diagnostics:
+                continue
+            by_month = diagnostics[key]["leave_one_month_out"]["by_month"]
+            months = sorted(month for month, row in by_month.items()
+                            if excluding_zero(row["split"]["coefficients"]["negative"]))
+            counts[sample, key] = (len(by_month), len(months), months)
+    return counts
 
 
 def lines(results, daily):
@@ -23,6 +46,11 @@ def lines(results, daily):
             row = sample[key]["leave_one_month_out"]["month_dependence"][month]["outflow_per_100m"]
             out.append(f"{SAMPLES[month]:>4} sample, {label:<28} all months {interval(row['all_months'])}"
                        f" | {month} left out {interval(row['left_out'])}")
+    out.append("Single-month deletions (day-10 outflow interval excludes zero)")
+    for (sample, key), (total, kept, months) in deletion_counts(results).items():
+        label = next(name for name, treatment in TREATMENTS if treatment == key)
+        listed = ", ".join(months) if kept < 6 else "see by_month"
+        out.append(f"{sample:>4} sample, {label:<28} {kept} of {total} deletions: {listed}")
     top = results["samples"]["full"]["exploratory_day10"]["net_mapped_reserve"]["largest_outflow_windows"][0]
     out.append(f"Largest adjusted full-sample outflow window: {top['end']}, {top['flow_usd'] / 1e6:,.1f} $M, "
                f"day-10 yield change {top['day10_yield_change_bp']:+.1f} bp")

@@ -25,7 +25,14 @@ FUND_TREATMENTS = {
     "net_mapped_reserve_and_bridge": "net_mapped_reserve_and_bridge",
     "same_day_wallet_subtraction": "same_day_wallet_subtraction",
     "redemption_transfer_date": "redemption_transfer_date",
+    "mint_burn_mapped_only": "mint_burn_mapped_only",
 }
+MINT_BURN_ONLY = "mint_burn_mapped_only"
+
+
+def within_cutoff(frame, cutoff):
+    """Keep rows whose absolute flow is at most the cutoff (the trimmed-scenario rule)."""
+    return frame.loc[frame["flow"].abs() <= cutoff]
 
 
 def public_rows(panel, **kwargs):
@@ -113,6 +120,9 @@ def read_funds(raw):
         "net_mapped_reserve_and_bridge": adjusted - observed["bridge"],
         "same_day_wallet_subtraction": observed["supply"] - mapped,
         "redemption_transfer_date": observed["supply"] - mapped - pending["total"],
+        # Rule-based sensitivity: remove only mints and burns attributed to mapped wallets, so a transfer
+        # from an unmapped holder into a mapped wallet (the October 2025 Anchorage move) is not booked as a flow.
+        MINT_BURN_ONLY: observed["supply"] - counterparties.stocks[False]["mapped_reserve"],
     }) / 1e6
     daily_csv = daily.to_csv(float_format="%.6f", lineterminator="\n")
     ambiguity = bounds["maximum"] - bounds["minimum"]
@@ -182,12 +192,13 @@ def fund_analysis(raw, daily_output=None):
             panel = public.assign(flow=flows[treatment])
             columns = ("flow", "stablecoin_flow") if stable else ("flow",)
             cutoff = panel.loc[start:, "flow"].abs().quantile(0.99) if trim else np.inf
-            rows = [row.loc[start:].loc[lambda df: df["flow"].abs() <= cutoff] for row in
+            rows = [within_cutoff(row.loc[start:], cutoff) for row in
                     public_rows(panel, omit_current_3m=True, omit_forward=not forward, treatments=columns)]
             scenarios[label] = projection_path(rows, FUND_GRID, "split", "flow")
             linear[label] = projection_path(rows, FUND_GRID, "linear", "flow")
-            if label in ("primary", "net_mapped_reserve"):
+            if label in ("primary", "net_mapped_reserve", MINT_BURN_ONLY):
                 diagnostics[label] = day10_checks(rows[10], flows[treatment], FUND_GRID)
+            if label in ("primary", "net_mapped_reserve"):
                 diagnostics[label]["largest_windows"] = counterparties.windows(
                     rows[10], adjusted=label == "net_mapped_reserve")
                 diagnostics[label]["largest_outflow_windows"] = counterparties.windows(

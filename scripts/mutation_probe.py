@@ -1,7 +1,8 @@
 """Single-line mutation probe for the published estimates and audit counts.
 
 Applies each mutant to a scratch copy, runs the unit suite and reports killed or SURVIVED.
-Group r5 holds the eight mutants the round-5 reviewer found surviving. Group r4 holds the seven that
+Group r6 holds the audit-field, trim, label and mint/burn mutants the round-6 reviewer found surviving, plus
+mutants of the round-6 additions. Group r5 holds the eight mutants the round-5 reviewer found surviving. Group r4 holds the seven that
 round 4 listed (all killed since the round-4 repair). Group x adds further published-number rules.
 Usage: python3 scripts/mutation_probe.py [--only GROUP]   (exits 1 if any mutant survives or cannot apply)"""
 import argparse
@@ -13,12 +14,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 P, D, E = "scripts/projections.py", "scripts/fund_diagnostics.py", "scripts/extend.py"
+L = "scripts/leave_out.py"
 # (name, file, old text, new text, group)
 MUTANTS = [
+    ("trim cutoff quantile .99 to .98", E, "quantile(0.99) if trim", "quantile(0.98) if trim", "r6"),
+    ("trim keeps rows strictly below the cutoff", E, 'frame["flow"].abs() <= cutoff', 'frame["flow"].abs() < cutoff', "r6"),
+    ("NBER share denominator 15.6e9 to 15.0e9", E, '"gross"] / 15.6e9)', '"gross"] / 15.0e9)', "r6"),
+    ("NBER share uses May 5 close", E, 'series.loc["2026-05-04", "gross"] / 15.6e9', 'series.loc["2026-05-05", "gross"] / 15.6e9', "r6"),
+    ("ambiguous days > to >=", E, "(ambiguity > 0).sum()", "(ambiguity >= 0).sum()", "r6"),
+    ("peak allocation range max to min", E, "ambiguity.max() / 1e6", "ambiguity.min() / 1e6", "r6"),
+    ("slope_range minimum label uses the upper bound", D,
+     'low = min(by_month, key=lambda month: by_month[month]["pointwise95"][0])', 'low = min(by_month, key=lambda month: by_month[month]["pointwise95"][1])', "r6"),
+    ("slope_range maximum label uses the lower bound", D,
+     'high = max(by_month, key=lambda month: by_month[month]["pointwise95"][1])', 'high = max(by_month, key=lambda month: by_month[month]["pointwise95"][0])', "r6"),
+    ("slope_range estimates reversed", D, '"estimates": [min(estimates), max(estimates)],', '"estimates": [max(estimates), min(estimates)],', "r6"),
+    ("mint/burn-only removes the wrong group", E, 'stocks[False]["mapped_reserve"]', 'stocks[False]["issuer_routing"]', "r6"),
+    ("mint/burn-only uses the adjusted stock", E, 'stocks[False]["mapped_reserve"]', 'stocks[True]["mapped_reserve"]', "r6"),
+    ("deletion count requires both bounds", L, "return low > 0 or high < 0", "return low > 0 and high < 0", "r6"),
+    ("deletion count counts a bound at zero", L, "return low > 0 or high < 0", "return low >= 0 or high < 0", "r6"),
     ("p-value divisor sqrt(2) to 2", P, "erfc(abs(b/s)/sqrt(2))", "erfc(abs(b/s)/2)", "r5"),
     ("counterparty window start -5 to -4", D, "self.calendar.get_loc(day) - 5]", "self.calendar.get_loc(day) - 4]", "r5"),
     ("transfer-date sensitivity uses mapped lots", E,
-     'observed["supply"] - mapped - pending["total"],\n    }) / 1e6', 'observed["supply"] - mapped - pending["mapped"],\n    }) / 1e6', "r5"),
+     '"redemption_transfer_date": observed["supply"] - mapped - pending["total"],',
+     '"redemption_transfer_date": observed["supply"] - mapped - pending["mapped"],', "r5"),
     ("mapped_positive_closing_days > to >=", E, '(pending["mapped"] > 0).sum()', '(pending["mapped"] >= 0).sum()', "r5"),
     ("active_weekdays > to >=", E, '> 1e6).sum()', '>= 1e6).sum()', "r5"),
     ("flow_sd ddof 1 to 0", P, "x_raw.std(ddof=1)", "x_raw.std(ddof=0)", "r5"),
@@ -62,7 +80,7 @@ def main(only=None, repo=ROOT):
             run = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
                                  cwd=work, capture_output=True, text=True)
             results.append((name, group, "killed" if run.returncode else "SURVIVED"))
-    for group in ("r5", "r4", "x"):
+    for group in ("r6", "r5", "r4", "x"):
         rows = [r for r in results if r[1] == group]
         if rows:
             print(f"group {group}: killed {sum(r[2] == 'killed' for r in rows)}/{len(rows)}")
@@ -73,5 +91,5 @@ def main(only=None, repo=ROOT):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=("r5", "r4", "x"))
+    parser.add_argument("--only", choices=("r6", "r5", "r4", "x"))
     sys.exit(main(parser.parse_args().only))

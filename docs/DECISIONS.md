@@ -58,3 +58,11 @@ This log records the baseline passing rule, reconstruction choices and publicati
 - Compute the leave-out in `scripts/fund_diagnostics.py` (`month_dependence`), store it in `evidence/fund-results.json`, and print it with `python -m scripts.leave_out`. The adjusted treatment still counts transfers into mapped wallets as flows. A mint-and-burn-only sensitivity is not added.
 - Add `tests/test_leave_out_and_audit.py` and a rerunnable `scripts/mutation_probe.py`. Probe result: 23 of 23 mutants killed (8 of 8 round-5 survivors, 7 of 7 round-4, 8 of 8 added). Before the new tests, 0 of the 8 round-5 survivors and 9 of the 23 were killed.
 - Cards are unchanged: neither card states the full-sample adjusted sentence, and `scripts.figure --check` passes on the new JSON.
+
+### November 28, 2026 round-6 repair
+
+- Cut the lede to three sentences. The full-sample reserve-adjusted outflow estimate is near zero and rests on one $1.8B transfer on 2025-10-13. Excluding October 2025 is the only one of 33 single-month deletions that moves it off zero, so it is presented as a sensitivity, not as the corrected number. `python -m scripts.leave_out` prints the 1-of-33 count and `tests/test_round6.py` pins it.
+- Build the rule-based mint/burn-only adjusted series (`mint_burn_mapped_only`, supply minus mint/burn attributed to mapped wallets) as a sensitivity from the pinned archive: +1.53 bp per $100M [+0.09, +2.98] in the full sample, 26 of 33 single-month deletions off zero. It is one RESULTS row, not a headline, and the cards do not use it.
+- End Draft 2 after the August sentence, restore "per $100M" units and keep the alt text to the full-sample, 2026 gross and 2026 adjusted figures.
+- Add tests for the NBER coverage share, ambiguous-day count and peak range, trim rule, slope-range month labels and a golden offline rebuild from the pinned data. Add 13 mutants (group r6) to `scripts/mutation_probe.py`.
+- The independent review loop closes after round 7. Card approval, posting and the multichain decision stay with Rahil. The calendar-2026 rerun waits for year-end data.
