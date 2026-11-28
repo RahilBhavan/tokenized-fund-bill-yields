@@ -1,5 +1,83 @@
 # Quality review
 
+## Round 4: November 28, 2026 UTC
+
+This independent review covers HEAD `3bd67cb087469db90e4bff75d04903a024b3bbe9`: the settlement repair (`1df2cb8`) and its recheck (`3bd67cb`). It scores against rubric v1, and the overall score is the lowest dimension. Owner-only and date-bound work does not lower a score. Reviewer: `claude-opus-5-5` (Claude family). Builder: GPT-6.2 Sol, recorded in DECISIONS, so the families differ. [Scores and gaps](../QUALITY.json)
+
+| Answer | Evidence | Reproducibility | Usefulness | Completeness | Documentation | Post kit | Code | **Overall (min)** |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 8 | 10 | 9 | 10 | 9 | 8 | 8 | **8** |
+
+Round 3 scored 7 at `2cb826d`. The repair fixes the measurement artifact that capped that round. The lede no longer overclaims. The remaining cap is disclosure: the headline reserve-adjusted outflow estimate rests on one episode, and the full-sample adjusted null is missing from the prose.
+
+### Independent rerun
+
+| Check | Result |
+|---|---|
+| `python -m unittest discover -s tests` (fresh clone, Python 3.13.15 venv) | **32 tests OK** |
+| `scripts.extend fund` offline from the pinned archive (the archive digest is checked) | `fund-results.json` and `buidl-ethereum-daily.csv` **byte-identical** to `evidence/` |
+| `scripts.figure --kind fund --check` from the rebuild, and `--kind stablecoin --check` | Pass. The fund PNG is byte-identical |
+| `scripts.check_estimates` | Fund: 1,684 fits, coefficient error 8.70×10⁻¹⁰, SE error 4.91×10⁻⁸. The stablecoin half needs the live refetch, which was not rerun this round |
+
+Numbers checked against `evidence/fund-results.json`, with no mismatches:
+- 2026 day-10 outflow slopes of −59.67 and −48.76 bp/$B, which are 5.97 and 4.88 bp per $100M.
+- Adjusted difference 42.19 [9.88, 74.51], p = .0105.
+- Adjusted pooled slope −20.17 [−41.28, 0.94].
+- Flow SD of $85.2M → $29.3M, an 88% drop in variance.
+- Mapped shares of 39.4% and 78.9%.
+- Redemption audit totals of $5.169B, $3.431B, $425.0M, 11 closes and a $200M peak.
+
+### FIFO settlement fix
+
+The fix is correct:
+- `redemption_lots` orders logs by (block, log index), rejects duplicates and overdrafts, and debits lots FIFO, keeping partial remainders at the front.
+- Adjusted supply = gross − mapped direct balances − mapped-origin lots still in redemption custody. A mapped send to the redemption wallet therefore leaves adjusted supply unchanged, and the later burn lowers gross and pending together.
+- Both series reconcile to the attributed flows in integer units at every close. Mapped balances bounded by mapped-first and mapped-last orderings coincide at all 999 closes.
+- Mutating the adjusted definition back to same-day subtraction, or flipping the pending-lot adjustment sign, fails the delayed-burn tests.
+
+### Causality in the lede
+
+The lede does not overclaim causality. It opens with "The data cannot tell whether BUIDL flows move bill yields". It uses "associated" and "preceded", and Scope says the regression lacks an instrument. RESULTS calls the full-sample V consistent with confounding or reverse causality.
+
+### Red-team findings
+
+1. **The adjusted 2026 outflow estimate rests on one episode.** The largest adjusted 2026 outflows are five overlapping windows ending August 21–27, from about −$98M to −$120M. The next largest is −$31M. Leaving out August keeps the point estimate (−63.45 bp/$B) but gives [−188.14, 61.23], which includes zero. RESULTS reports leave-out ranges for the difference and the pooled slope only. The gross 2026 outflow slope is robust: its worst leave-out upper bound is −25.3.
+2. **The full-sample adjusted outflow null is not stated.** The adjusted outflow slope is 0.67 bp/$B [−2.00, 3.35], an implied −0.07 bp per $100M outflow. So the full-sample gross outflow association is a mapped-reserve effect, mainly Anchorage in October 2025. The card shows this, but no prose does.
+3. **Draft 2's heading says reserves "cut" the estimate.** The two intervals overlap almost entirely and their difference is untested. The supported point is that the association survives the adjustment.
+4. **Mutation probe: 15 mutants, 10 killed by tests.** The equality-difference score, interval symmetry, FOMC window length and lead-placebo shift are untested at unit level. `check_estimates` and the evidence rebuild catch the first three. The partial-lot requeue position is also unpinned, though it is output-equivalent on observed data. All mutants were reverted.
+
+### Round 3 gaps at this HEAD
+
+| Round 3 gap | Status |
+|---|---|
+| Settlement-lag artifact in the adjusted treatment | **Closed.** FIFO pending lots are subtracted. Rebuild and tests verified |
+| Lede's reserve-adjusted claims depend on the artifact | **Closed.** The lede and table were rewritten, and the adjusted pooled interval is reported as spanning zero |
+| Pooled-slope leave-one-month-out missing | **Closed.** Rows were added to the influence table |
+| Draft 2 and card inherit the artifact; title is a label; per-$1B extrapolation | **Closed.** The card title states the point, both card and draft use per-$100M units, and the numbers are corrected (heading framing is a new nit) |
+| Mapped-reserve share unstated | **Closed.** There is a README table and a published daily ledger CSV |
+| No delayed-redemption test | **Closed.** There are delayed-burn, mixed-sender and integration tests |
+| SOURCES fonts contradiction; README cites round 2 | **Closed** |
+| Coverage (Rahil), December data (time), card approval (Rahil) | Open, exempt |
+
+### Dimension reasoning
+
+- **Answer 8:** The lede is clear and honestly hedged. It leaves out the full-sample adjusted null.
+- **Evidence 8:** Every number traces. The headline adjusted estimate's dependence on August is not disclosed beside it.
+- **Reproducibility 10:** The offline rebuild is byte-identical.
+- **Usefulness 9:** The double-counting share and the daily ledger are citable. The narrow coverage is an owner decision.
+- **Completeness 10.**
+- **Documentation 9:** STATE, HANDOFF, DECISIONS and both READMEs still call round 3 final.
+- **Post kit 8:** Draft 2's heading framing.
+- **Code 8:** 5 of 15 mutants survive the unit suite.
+
+### Path to 9+
+
+Disclose the August dependence and the full-sample adjusted null next to the claims. Retitle Draft 2 around survival. Add tests for the difference SE, FOMC window, placebo alignment and partial-lot order. Refresh the score trend in the docs.
+
+### Not checked
+
+This round did not rerun the live stablecoin refetch, the live Ethereum chain refetch or the keyless RPC checks. Round 3 ran them and the archive digest is unchanged. Card design approval is Rahil's.
+
 ## Round 3: November 27, 2026 UTC
 
 This independent model-assisted review covers HEAD `2cb826d33aeafda632313f3437747f2f65c2bbfb`, the repair of the round 2 findings. It scores against the project rubric (v1). The overall score is the lowest dimension score. Work that waits on the project owner or on a date does not lower a score. The reviewer is `claude-opus-5-5` (Claude family). The repository does not record the builder's model, so the owner should confirm that the two model families differ. [Scores and gaps](../QUALITY.json)

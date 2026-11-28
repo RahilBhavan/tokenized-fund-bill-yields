@@ -1,89 +1,75 @@
 {
   "rubric_version": 1,
-  "round": 3,
+  "round": 4,
   "reviewer": "claude-opus-5-5",
-  "reviewed_head": "2cb826d33aeafda632313f3437747f2f65c2bbfb",
-  "reviewed_at": "2026-11-27T05:05:03Z",
-  "reviewed_scope": "Full project at HEAD 2cb826d: stablecoin benchmark and sign tests, Ethereum BUIDL fund panel, signed and pooled fits, timing and influence diagnostics, reserve accounting, docs, post kit, both cards and code",
+  "reviewed_head": "3bd67cb087469db90e4bff75d04903a024b3bbe9",
+  "reviewed_at": "2026-11-28T19:21:41Z",
+  "reviewed_scope": "Settlement repair 1df2cb8 and recheck 3bd67cb at HEAD 3bd67cb: FIFO redemption-lot code, adjusted treatment, docs, drafts, cards, tests; offline rebuild from the pinned private archive",
   "scores": {
-    "answer": 7,
-    "evidence": 7,
+    "answer": 8,
+    "evidence": 8,
     "reproducibility": 10,
-    "usefulness": 8,
+    "usefulness": 9,
     "completeness": 10,
     "documentation": 9,
-    "post_kit": 7,
+    "post_kit": 8,
     "code": 8
   },
-  "overall": 7,
+  "overall": 8,
   "gaps": [
     {
       "dimension": "evidence",
-      "issue": "The mapped-reserve-adjusted treatment contains a settlement-lag artifact. read_funds defines it as gross supply minus same-day mapped wallet balances. When a mapped wallet redeems through the issuer redemption wallet, its balance falls on the transfer day and supply falls on the burn day. On 2026-09-16 Grove sent $200M of BUIDL-I to the redemption wallet, and it was burned on 2026-09-17. The adjusted series therefore books a spurious +$200M non-reserve inflow (window ending 2026-09-16) and a matching -$200M outflow (window ending 2026-09-23). These are two of the three largest adjusted 2026 windows, about 5.5 times the $36.5M adjusted SD, and they straddle the September 16 FOMC. RESULTS notes the mechanism in general terms (line 177) but does not correct it. In a reviewer probe on the reproduced data, keeping redemption-wallet lots sent by mapped wallets in the mapped bucket until burn changes the 2026 day-10 adjusted fit. Adjusted SD falls from $36.5M to $29.3M. Negative slope moves from -28.42 [-57.73, 0.88] to -48.76 [-79.03, -18.49]. The equality difference moves from 17.84 [-20.28, 55.96] to 42.19 [9.88, 74.51], p=.011. The pooled slope moves from -17.47 [-29.87, -5.07] to -20.17 [-41.28, 0.94]. The FOMC-exclusion difference is 48.73 [12.54, 84.92], so the adjusted 'FOMC sensitivity' comes mostly from the artifact. Treating every redemption lot at its request date gives nearly the same numbers (43.33 [10.37, 76.29]). Full-sample results barely change (difference 4.96 to 5.12). The 34.6% 'mapped reserve' covariance share of the 2026 adjusted flow in the concentration table is this residue.",
-      "fix": "In scripts/extend.py read_funds, also subtract the redemption-wallet balance attributable by FIFO to mapped senders (reuse the lot logic in fund_diagnostics.attributed_moves) for net_mapped_reserve and net_mapped_reserve_and_bridge. Alternatively, define the adjusted flow from mint/burn attribution net of mapped owners. Record the change in DECISIONS as a post-review measurement repair. Rerun scripts.extend fund and scripts.check_estimates. Then update every adjusted number in RESULTS: the sign test, sensitivities, pooled slopes, timing table, largest windows, concentration table and tokenization-teams paragraph. Update README, the fund card and draft 2 to match. Keep the old definition as a labelled sensitivity.",
+      "issue": "The lede, the 2026 results row and Draft 2 quote the reserve-adjusted 2026 day-10 outflow estimate, +4.88 bp per $100M [1.85, 7.90]. Its precision rests on one late-August 2026 episode. Across 2026 the largest adjusted five-weekday outflows are five overlapping windows ending August 21-27 (about -$98M to -$120M). The next largest is -$31M (October 26). In evidence/fund-results.json, leaving out August 2026 keeps the point estimate (-63.45 bp/$B, or +6.35 bp per $100M) but widens the interval to [-188.14, 61.23] bp/$B, which includes zero. RESULTS reports leave-one-month-out ranges for the signed difference and the pooled slope, but not for the negative slope that the headline quotes. The gross 2026 outflow slope is robust: its largest leave-out upper bound is -25.3 bp/$B.",
+      "fix": "Add a leave-one-month-out row for the positive and negative signed slopes to the calendar/influence table. Next to the 4.88 bp claim (README, RESULTS sign-asymmetry paragraph, Draft 2), state that the adjusted outflow estimate rests on one late-August ~$120M episode and that dropping August leaves the point estimate but makes the interval include zero. Name the addresses behind the August windows from the counterparty evidence.",
       "owner": "agent"
     },
     {
       "dimension": "answer",
-      "issue": "The lede's two 2026 reserve-adjusted claims depend on the artifact above. 'The pooled day-10 slope stayed negative after subtracting mapped reserves. Both 2026 pointwise intervals excluded zero' becomes -20.17 [-41.28, 0.94] after the repair. 'The adjusted equality result is sensitive to horizon and FOMC timing' becomes a rejection at day 10 that survives the FOMC exclusion. Even before the repair, the adjusted pooled slope rests on September 2026: leaving out that anchor month gives -3.76 [-32.9, 25.4], which RESULTS does not report. The lede also packs six sentences of test jargon (pooled directional slope, pointwise against simultaneous, gross signed slopes, adjusted equality). It says 'large' inflows and outflows although the slopes are linear on each side. It says flows 'lined up with higher 3-month yields' without 'after market controls'. The largest full-sample outflow windows had raw day-10 yield changes of -3 bp.",
-      "fix": "After the measurement repair, rewrite the lede as at most three plain sentences. (1) The data cannot identify a causal effect. (2) Full sample: after market controls, inflows and outflows were both followed by higher 3-month yields, so there is no directional slope. (3) 2026: outflows were followed by higher yields, and the outflow association survived removing mapped stablecoin-reserve holders, with the corrected numbers. Drop 'large'. Move the pointwise and simultaneous detail to the Results table.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "evidence",
-      "issue": "Leave-one-month-out is reported only for the signed-slope difference. The lede leans on the pooled slopes, whose leave-out ranges are in the JSON but not in RESULTS. At HEAD the 2026 pooled ranges are [-35.97, -14.11] for gross (maximum upper bound 0.77) and [-22.11, -3.76] for adjusted (maximum upper bound 25.37, when September 2026 is dropped).",
-      "fix": "Add pooled-slope rows (estimate range and the largest upper bound) to the timing and influence table for all four sample-treatment cells. Report them for the corrected adjusted series.",
+      "issue": "The README lede gives the full-sample gross V and both 2026 outflow estimates. It omits the full-sample reserve-adjusted result, where the outflow association vanishes: 0.67 bp/$B [-2.00, 3.35], an implied -0.07 bp per $100M outflow, against -6.57 gross. The full-sample gross outflow association is therefore driven by mapped reserve moves, mainly Anchorage in October 2025. The card shows this as a zero diamond, but no prose in README or RESULTS gives the full-sample adjusted signed slopes. The sensitivity table reports only their difference, 5.12 [-1.66, 11.89].",
+      "fix": "Add one clause to the lede and the fund results row, for example: 'In the full sample, removing mapped reserves removes the outflow association (-0.07 bp per $100M outflow [-0.34, 0.20])'. Add the full-sample and 2026 adjusted signed slopes, not only their difference, to the sensitivity section.",
       "owner": "agent"
     },
     {
       "dimension": "post_kit",
-      "issue": "Draft 2 and the 'Less reserves' 2026 row of the fund card inherit the artifact. Draft 2's +2.84 bp [-0.09, 5.77] per $100M becomes +4.88 [+1.85, +7.90] after the repair, which reverses what the draft implies about reserve adjustment. The card title 'Yields after BUIDL flows' is a label, not the point, unlike the stablecoin card. The card plots per $1B while draft 2 quotes per $100M, and the largest 2026 five-weekday outflow was $384M, so the 2026 panel's per-$1B values (+59.67, +28.42) extrapolate beyond the data without saying so.",
-      "fix": "Regenerate the fund card and draft 2 from the corrected JSON. Give the card a point-stating title of at most 20 words in total, for example 'BUIDL outflows preceded higher bill yields in 2026'. Plot the card per $100M to match the draft and the in-sample range, and update the --check scale and copy. Refresh the chart-review hashes in DRAFTS.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "usefulness",
-      "issue": "The most citable fact for an RWA team is computed but unstated: how much of Ethereum BUIDL sat in mapped stablecoin-reserve wallets on the benchmark dates. evidence/fund-results.json coverage shows $1.000B of $1.269B (78.9%, mostly Grove) on 2026-05-04, the NBER w35412 date, and $195.4M of $496.1M (39.4%) on 2025-12-31, the ECB date. A sector measure that adds Sky/Grove or USDtb reserve positions to BUIDL supply would count those dollars twice. The flow-variance takeaway (SD $85M to $36M, 82% of variance) also changes to $29.3M (88%) after the repair. No reusable daily series is published.",
-      "fix": "Add a stock-overlap sentence and small table (mapped-reserve share of observed supply on 2025-12-31, 2026-05-04 and the cutoff, by wallet) to the README tokenization-teams paragraph and RESULTS. Publish evidence/buidl-ethereum-daily.csv (date, gross supply, mapped balances by wallet, FIFO mapped redemption lots, corrected adjusted supply) with its SHA-256, derived from public chain data. Update the SD and variance takeaway to the corrected figures.",
+      "issue": "Draft 2's heading, 'Removing mapped reserves cut the 2026 outflow estimate from 5.97 to 4.88 bp per $100M', presents a reduction between two heavily overlapping pointwise intervals ([3.87, 8.07] and [1.85, 7.90]) whose difference was never tested. The point the evidence supports is that the 2026 outflow association survives the reserve adjustment. The draft also omits the August dependence in the first gap.",
+      "fix": "Retitle Draft 2 around survival, for example: '2026 BUIDL outflows still preceded higher bill yields after removing mapped reserves'. Add a short qualifier that the adjusted estimate rests on one August episode, or quote only the gross estimate.",
       "owner": "agent"
     },
     {
       "dimension": "code",
-      "issue": "No test covers a mapped-wallet redemption that settles on a later day. The synthetic fund tests check same-day ledger accounting and FIFO attribution in fund_diagnostics, but the treatment builder in read_funds does not use FIFO, so the artifact passes all 30 tests.",
-      "fix": "Add a unit test. A mapped wallet sends X to REDEMPTION on day d, the burn happens on d+1, and the test asserts that the corrected adjusted supply path is flat across d and d+1 while gross supply falls by X on d+1. Add a fund_analysis integration case with such a lag.",
+      "issue": "Reviewer mutation probe: 15 single-line mutants of core calculations, 10 killed by the unit suite. Five survived. (1) The equality-difference score column (scores[:,0]-scores[:,1] changed to +) leaves the Wald test and the difference interval untested at unit level. (2) An asymmetric lower pointwise bound. (3) FOMC treatment-window length (rolling 6 changed to 5). (4) The lead-placebo shift (-16 changed to -15). (5) Re-queuing a partly consumed redemption lot at the back instead of the front. scripts.check_estimates and the byte-for-byte evidence rebuild catch mutants 1-3, but they are reproduction steps, not tests. Mutant 5 leaves the observed outputs byte-identical, consistent with the documented order invariance, but the mixed-sender FIFO unit test does not pin partial-lot order. The audit field max_mapped_lag_calendar_days is also untested (lag forced to 0 survives).",
+      "fix": "Add a synthetic test that checks the difference coefficient's SE against a hand-computed [1,-1] contrast and the pointwise interval symmetry. Add a test with a known FOMC date that pins the six-weekday window and the t+11..t+16 placebo alignment. Add a FIFO case where a partly consumed lot must be debited before a later lot. Assert the redemption audit lag fields.",
       "owner": "agent"
     },
     {
       "dimension": "documentation",
-      "issue": "The SOURCES 'Archive and redistribution' table says 'Dependency packages and third-party fonts are not bundled.' That contradicts assets/fonts (bundled OFL fonts) and the SOURCES line about font binaries. README, docs/README.md and STATE describe the round 2 review as the current assessment.",
-      "fix": "Change the row to say the OFL font binaries are bundled under their licenses and dependency packages are not. When repairing round 3, point README, docs/README.md, STATE and HANDOFF to the round 3 review.",
+      "issue": "STATE, HANDOFF, DECISIONS, README and docs/README.md describe round 3 as the final assessment and the settlement repair as 'unscored under the three-round limit'. This round 4 review scores the repair, so those lines are now stale. scripts.check_estimates also exits with a raw FileNotFoundError traceback when the stablecoin refetch directory is absent. The README documents the order, but the script gives no clean message.",
+      "fix": "Update the score trend to 5 -> 6 -> 7 -> 8 with reviewed head 3bd67cb in STATE, HANDOFF, DECISIONS and both READMEs. In check_estimates, report a missing refetch with the command to run.",
       "owner": "agent"
     },
     {
       "dimension": "usefulness",
-      "issue": "Coverage is two Ethereum BUIDL classes, 8.1% of the NBER May 4, 2026 universe. Keyless multichain history is unavailable. A reviewer recheck on 2026-11-27 confirmed DeFiLlama serves BUIDL, USYC, USTB and Ondo as 'dummy.js' modules with empty TVL arrays. A wider panel needs a keyed or paid historical provider, which only the owner can authorize.",
-      "fix": "Owner decision: authorize a keyed historical multichain source (for example RWA.xyz API), or accept the Ethereum scope as final. The evidence/fund-coverage-probes.json routes are the starting point.",
+      "issue": "Coverage is two Ethereum BUIDL classes, 8.1% of the NBER May 4, 2026 universe. Keyless multichain history is unavailable, and a wider panel needs a keyed or paid historical provider.",
+      "fix": "Owner decision: authorize a keyed historical multichain source or accept the Ethereum scope as final.",
       "owner": "rahil"
     },
     {
       "dimension": "completeness",
       "issue": "A full calendar-2026 subsample needs December 2026 yields, macro data and onchain observations.",
-      "fix": "After the sources publish through 2026-12-31, follow the HANDOFF steps: update END in scripts/fund_snapshot.py, pin the 2026-12-09 FOMC date, then run scripts.fund_snapshot discover/macro and scripts.extend fund in a fresh directory.",
+      "fix": "After December 31, 2026 data are published, follow the HANDOFF calendar-2026 commands (END, FOMC_DAYS add 2026-12-09, discover, macro, extend fund) and refresh the documented numbers.",
       "owner": "time"
     },
     {
       "dimension": "post_kit",
       "issue": "Visual approval of both cards and authorization to publish posts belong to the project owner.",
-      "fix": "Owner reviews the regenerated cards and drafts in posts/DRAFTS.md and decides on approval and posting.",
+      "fix": "Rahil reviews the exact card hashes in posts/DRAFTS.md and decides on posting.",
       "owner": "rahil"
     }
   ],
   "rahil_decisions": [
-    "Keep the raw provider archive private; publish aggregate outputs and receipts (standing decision, round 1).",
-    "Approve or reject the regenerated fund and stablecoin cards; design approval is the owner's.",
+    "Approve or reject the exact fund and stablecoin cards (hashes in posts/DRAFTS.md).",
     "Authorize or decline X posting and any outreach; none is authorized now.",
-    "Decide whether to authorize a keyed historical multichain source to extend BUIDL coverage beyond Ethereum, or accept the keyless Ethereum scope as final.",
-    "Confirm that the builder model family differs from the reviewer's (Claude, claude-opus-5-5). The repository does not record the builder model, as the brief and rubric require."
+    "Authorize a keyed historical multichain source to extend BUIDL coverage beyond Ethereum, or accept the keyless Ethereum scope as final."
   ],
   "pending_exempt": [
     "Coverage beyond two Ethereum BUIDL classes needs an owner-authorized keyed provider.",
@@ -91,18 +77,14 @@
     "Visual approval of the cards and authorization to publish posts belong to the project owner."
   ],
   "verification": {
-    "environment": "Fresh clone of 2cb826d in an isolated scratch directory, Python 3.13.15 venv, pip --only-binary=:all: -r requirements-figure.txt, no provider archive; heavy steps run under the shared workload budget",
-    "tests": "30 tests OK (4.3 s)",
-    "stablecoin_refetch": "exit 0 in 10 s; 18 EXACT_BYTES, 39 SAME_OBSERVATIONS of 57; Treasury Fiscal Data answered this time, so no fallback was needed",
-    "stablecoin_results": "byte-identical to evidence/stablecoin-results.json",
-    "stablecoin_extension": "matches after the documented exclusion of mode, source_comparison and auction_source; without it, only mode and source_comparison differ",
-    "fund_chain": "19,408 transfers; history fingerprint 95c9048a... matches the receipt (5 min 33 s)",
-    "fund_results": "matches after the documented exclusion of macro_input_sha256; normalized macro panel hash a6606e5a... matches",
-    "figures": "both --check runs pass (19 and 20 words, 13.20:1); both PNGs byte-identical to evidence (cf1addee..., 0cd3bfb5...)",
-    "check_estimates": "1,356 fund fits, max coefficient error 8.70e-10, max SE error 4.09e-08; 41 stablecoin fits, 3.09e-11 and 9.83e-12",
-    "keyless_rpc": "eth.drpc.org at block 26,488,468: block hash 0x7b7a7a32... and timestamp 2026-11-24 23:59:59 UTC match; totalSupply 166,960,053.06 + 239,424,622.46 = $406.38M; balanceOf(0x68a9...dff1) on BUIDL-I = $113.55M, all matching the receipts",
-    "number_check": "Every README, RESULTS and draft fund number checked against evidence/fund-results.json, and stablecoin numbers against evidence/stablecoin-extension.json; coverage and ECB/NBER ratios recomputed; no mismatches",
-    "reviewer_probes": "Settlement-lag correction of the adjusted treatment, pooled-slope leave-one-month-out, FOMC exclusion and day 13 on the reproduced panel using project functions; the probe reproduces the project's gross and adjusted estimates exactly before correction; see docs/QUALITY.md"
+    "environment": "Fresh local clone of 3bd67cb in ~/scratch, Python 3.13.15 venv, pip --only-binary=:all: -r requirements-figure.txt; the private provider archive (data/) copied from the working tree; heavy steps under the shared workload budget",
+    "tests": "32 tests OK (7.4 s)",
+    "fund_rebuild": "scripts.extend fund offline from the pinned archive (history digest checked by read_funds): evidence/fund-results.json and evidence/buidl-ethereum-daily.csv byte-identical",
+    "figures": "fund --check from the rebuild and stablecoin --check pass (20 words, 13.20:1); the fund PNG is byte-identical to evidence",
+    "check_estimates": "Fund 1,684 fits, max coefficient error 8.70e-10, max SE error 4.91e-08; the stablecoin half needs the live refetch, which was not rerun this round (round 3 ran it)",
+    "number_check": "Lede and table numbers checked against evidence/fund-results.json: -59.67 and -48.76 bp/$B (5.97 and 4.88 per $100M), adjusted difference 42.19 [9.88, 74.51] p=.0105, adjusted pooled -20.17 [-41.28, 0.94], gross SD 85.2 and adjusted SD 29.3 ($M, 88% variance drop), mapped shares 39.4% and 78.9%, and the redemption audit ($5.169B burned, $3.431B mapped, $425.0M overnight, 11 positive closes, $200M peak, zero ordering ambiguity). No mismatches",
+    "fifo_review": "redemption_lots sorts by (block, log index), rejects duplicates and overdrafts, and debits FIFO with partial-lot remainders kept at the front. Adjusted supply subtracts mapped direct balances plus mapped-origin pending lots. A mapped send therefore leaves adjusted supply unchanged, and the later burn lowers gross and pending together. Both series reconcile to the attributed flows in integer units at every close. Correct",
+    "mutation_probe": "15 single-line mutants; unit suite killed 10. Survivors: difference-score sign, asymmetric lower bound, FOMC window length, lead-placebo shift, partial-lot requeue position (plus untested audit lag). The evidence rebuild catches the first three. The requeue mutant leaves outputs byte-identical. All mutants reverted; both trees clean"
   },
   "history": [
     {
@@ -366,7 +348,85 @@
         "code": 8
       },
       "reviewed_at": "2026-11-27T05:05:03Z",
-      "reviewed_scope": "Full project at HEAD 2cb826d: stablecoin benchmark and sign tests, Ethereum BUIDL fund panel, signed and pooled fits, timing and influence diagnostics, reserve accounting, docs, post kit, both cards and code"
+      "reviewed_scope": "Full project at HEAD 2cb826d: stablecoin benchmark and sign tests, Ethereum BUIDL fund panel, signed and pooled fits, timing and influence diagnostics, reserve accounting, docs, post kit, both cards and code",
+      "gaps": [
+        {
+          "dimension": "evidence",
+          "issue": "The mapped-reserve-adjusted treatment contains a settlement-lag artifact. read_funds defines it as gross supply minus same-day mapped wallet balances. When a mapped wallet redeems through the issuer redemption wallet, its balance falls on the transfer day and supply falls on the burn day. On 2026-09-16 Grove sent $200M of BUIDL-I to the redemption wallet, and it was burned on 2026-09-17. The adjusted series therefore books a spurious +$200M non-reserve inflow (window ending 2026-09-16) and a matching -$200M outflow (window ending 2026-09-23). These are two of the three largest adjusted 2026 windows, about 5.5 times the $36.5M adjusted SD, and they straddle the September 16 FOMC. RESULTS notes the mechanism in general terms (line 177) but does not correct it. In a reviewer probe on the reproduced data, keeping redemption-wallet lots sent by mapped wallets in the mapped bucket until burn changes the 2026 day-10 adjusted fit. Adjusted SD falls from $36.5M to $29.3M. Negative slope moves from -28.42 [-57.73, 0.88] to -48.76 [-79.03, -18.49]. The equality difference moves from 17.84 [-20.28, 55.96] to 42.19 [9.88, 74.51], p=.011. The pooled slope moves from -17.47 [-29.87, -5.07] to -20.17 [-41.28, 0.94]. The FOMC-exclusion difference is 48.73 [12.54, 84.92], so the adjusted 'FOMC sensitivity' comes mostly from the artifact. Treating every redemption lot at its request date gives nearly the same numbers (43.33 [10.37, 76.29]). Full-sample results barely change (difference 4.96 to 5.12). The 34.6% 'mapped reserve' covariance share of the 2026 adjusted flow in the concentration table is this residue.",
+          "fix": "In scripts/extend.py read_funds, also subtract the redemption-wallet balance attributable by FIFO to mapped senders (reuse the lot logic in fund_diagnostics.attributed_moves) for net_mapped_reserve and net_mapped_reserve_and_bridge. Alternatively, define the adjusted flow from mint/burn attribution net of mapped owners. Record the change in DECISIONS as a post-review measurement repair. Rerun scripts.extend fund and scripts.check_estimates. Then update every adjusted number in RESULTS: the sign test, sensitivities, pooled slopes, timing table, largest windows, concentration table and tokenization-teams paragraph. Update README, the fund card and draft 2 to match. Keep the old definition as a labelled sensitivity.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "answer",
+          "issue": "The lede's two 2026 reserve-adjusted claims depend on the artifact above. 'The pooled day-10 slope stayed negative after subtracting mapped reserves. Both 2026 pointwise intervals excluded zero' becomes -20.17 [-41.28, 0.94] after the repair. 'The adjusted equality result is sensitive to horizon and FOMC timing' becomes a rejection at day 10 that survives the FOMC exclusion. Even before the repair, the adjusted pooled slope rests on September 2026: leaving out that anchor month gives -3.76 [-32.9, 25.4], which RESULTS does not report. The lede also packs six sentences of test jargon (pooled directional slope, pointwise against simultaneous, gross signed slopes, adjusted equality). It says 'large' inflows and outflows although the slopes are linear on each side. It says flows 'lined up with higher 3-month yields' without 'after market controls'. The largest full-sample outflow windows had raw day-10 yield changes of -3 bp.",
+          "fix": "After the measurement repair, rewrite the lede as at most three plain sentences. (1) The data cannot identify a causal effect. (2) Full sample: after market controls, inflows and outflows were both followed by higher 3-month yields, so there is no directional slope. (3) 2026: outflows were followed by higher yields, and the outflow association survived removing mapped stablecoin-reserve holders, with the corrected numbers. Drop 'large'. Move the pointwise and simultaneous detail to the Results table.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "evidence",
+          "issue": "Leave-one-month-out is reported only for the signed-slope difference. The lede leans on the pooled slopes, whose leave-out ranges are in the JSON but not in RESULTS. At HEAD the 2026 pooled ranges are [-35.97, -14.11] for gross (maximum upper bound 0.77) and [-22.11, -3.76] for adjusted (maximum upper bound 25.37, when September 2026 is dropped).",
+          "fix": "Add pooled-slope rows (estimate range and the largest upper bound) to the timing and influence table for all four sample-treatment cells. Report them for the corrected adjusted series.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "post_kit",
+          "issue": "Draft 2 and the 'Less reserves' 2026 row of the fund card inherit the artifact. Draft 2's +2.84 bp [-0.09, 5.77] per $100M becomes +4.88 [+1.85, +7.90] after the repair, which reverses what the draft implies about reserve adjustment. The card title 'Yields after BUIDL flows' is a label, not the point, unlike the stablecoin card. The card plots per $1B while draft 2 quotes per $100M, and the largest 2026 five-weekday outflow was $384M, so the 2026 panel's per-$1B values (+59.67, +28.42) extrapolate beyond the data without saying so.",
+          "fix": "Regenerate the fund card and draft 2 from the corrected JSON. Give the card a point-stating title of at most 20 words in total, for example 'BUIDL outflows preceded higher bill yields in 2026'. Plot the card per $100M to match the draft and the in-sample range, and update the --check scale and copy. Refresh the chart-review hashes in DRAFTS.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "usefulness",
+          "issue": "The most citable fact for an RWA team is computed but unstated: how much of Ethereum BUIDL sat in mapped stablecoin-reserve wallets on the benchmark dates. evidence/fund-results.json coverage shows $1.000B of $1.269B (78.9%, mostly Grove) on 2026-05-04, the NBER w35412 date, and $195.4M of $496.1M (39.4%) on 2025-12-31, the ECB date. A sector measure that adds Sky/Grove or USDtb reserve positions to BUIDL supply would count those dollars twice. The flow-variance takeaway (SD $85M to $36M, 82% of variance) also changes to $29.3M (88%) after the repair. No reusable daily series is published.",
+          "fix": "Add a stock-overlap sentence and small table (mapped-reserve share of observed supply on 2025-12-31, 2026-05-04 and the cutoff, by wallet) to the README tokenization-teams paragraph and RESULTS. Publish evidence/buidl-ethereum-daily.csv (date, gross supply, mapped balances by wallet, FIFO mapped redemption lots, corrected adjusted supply) with its SHA-256, derived from public chain data. Update the SD and variance takeaway to the corrected figures.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "code",
+          "issue": "No test covers a mapped-wallet redemption that settles on a later day. The synthetic fund tests check same-day ledger accounting and FIFO attribution in fund_diagnostics, but the treatment builder in read_funds does not use FIFO, so the artifact passes all 30 tests.",
+          "fix": "Add a unit test. A mapped wallet sends X to REDEMPTION on day d, the burn happens on d+1, and the test asserts that the corrected adjusted supply path is flat across d and d+1 while gross supply falls by X on d+1. Add a fund_analysis integration case with such a lag.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "documentation",
+          "issue": "The SOURCES 'Archive and redistribution' table says 'Dependency packages and third-party fonts are not bundled.' That contradicts assets/fonts (bundled OFL fonts) and the SOURCES line about font binaries. README, docs/README.md and STATE describe the round 2 review as the current assessment.",
+          "fix": "Change the row to say the OFL font binaries are bundled under their licenses and dependency packages are not. When repairing round 3, point README, docs/README.md, STATE and HANDOFF to the round 3 review.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "usefulness",
+          "issue": "Coverage is two Ethereum BUIDL classes, 8.1% of the NBER May 4, 2026 universe. Keyless multichain history is unavailable. A reviewer recheck on 2026-11-27 confirmed DeFiLlama serves BUIDL, USYC, USTB and Ondo as 'dummy.js' modules with empty TVL arrays. A wider panel needs a keyed or paid historical provider, which only the owner can authorize.",
+          "fix": "Owner decision: authorize a keyed historical multichain source (for example RWA.xyz API), or accept the Ethereum scope as final. The evidence/fund-coverage-probes.json routes are the starting point.",
+          "owner": "rahil"
+        },
+        {
+          "dimension": "completeness",
+          "issue": "A full calendar-2026 subsample needs December 2026 yields, macro data and onchain observations.",
+          "fix": "After the sources publish through 2026-12-31, follow the HANDOFF steps: update END in scripts/fund_snapshot.py, pin the 2026-12-09 FOMC date, then run scripts.fund_snapshot discover/macro and scripts.extend fund in a fresh directory.",
+          "owner": "time"
+        },
+        {
+          "dimension": "post_kit",
+          "issue": "Visual approval of both cards and authorization to publish posts belong to the project owner.",
+          "fix": "Owner reviews the regenerated cards and drafts in posts/DRAFTS.md and decides on approval and posting.",
+          "owner": "rahil"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "overall": 8,
+      "head": "3bd67cb087469db90e4bff75d04903a024b3bbe9",
+      "scores": {
+        "answer": 8,
+        "evidence": 8,
+        "reproducibility": 10,
+        "usefulness": 9,
+        "completeness": 10,
+        "documentation": 9,
+        "post_kit": 8,
+        "code": 8
+      },
+      "reviewed_at": "2026-11-28T19:21:41Z"
     }
   ]
 }
