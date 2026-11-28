@@ -16,7 +16,7 @@ Attach [The yield dip is uncertain](../evidence/stablecoin-yield-response.png).
 
 The 3-month yield estimate per $3.5B of stablecoin flow is about −3.5 bp at day 10. The simultaneous 95% interval spans zero at every horizon from impact through day 40. The diamond marks the modified impact controls.
 
-## What reserve adjustment changes
+## Removing mapped reserves cut the 2026 outflow estimate from 5.97 to 4.88 bp per $100M
 
 Through Nov. 24, 2026, a $100M Ethereum BUIDL outflow was associated with 5.97 bp higher 3-month yields after 10 weekdays [3.87, 8.07]. After removing mapped stablecoin reserves, the estimate was 4.88 bp [1.85, 7.90]. Both intervals are pointwise 95%.
 
