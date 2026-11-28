@@ -96,3 +96,7 @@ The benchmark uses CoinMarketCap, DeFiLlama, FRED, the U.S. Treasury and Coin Me
 The [MIT License](LICENSE) applies to the code. Third-party data retain their provider terms. The figures use [OFL-licensed fonts](assets/fonts/README.md). [Treasury extract reuse](docs/SOURCES.md#archive-and-redistribution)
 
 Part of [Rahil Bhavan's projects](https://github.com/RahilBhavan).
+
+## Roadmap
+
+Where this study goes next and what each step needs: [ROADMAP.md](ROADMAP.md).
