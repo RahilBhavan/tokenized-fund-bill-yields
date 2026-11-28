@@ -31,6 +31,33 @@ def slope_range(by_month):
     }
 
 
+DEPENDENCE_MONTHS = ("2025-10", "2026-08")  # the October 2025 Anchorage transfer and the August 2026 outflows
+
+
+def per_100m_outflow(coefficient):
+    """Convert a negative-flow slope in bp per $1B of flow to bp per $100M of outflow, with its interval."""
+    low, high = coefficient["pointwise95"]
+    return {"estimate": -coefficient["estimate"] / 10, "pointwise95": [-high / 10, -low / 10]}
+
+
+def month_dependence(base, leave_out, months=DEPENDENCE_MONTHS):
+    """Day-10 outflow and inflow slopes with all months and with one month left out (bp per $1B and per $100M)."""
+    output = {}
+    for month in months:
+        if month not in leave_out:
+            continue
+        rows = {}
+        for sign in ("positive", "negative"):
+            kept = leave_out[month]["split"]["coefficients"][sign]
+            rows[sign] = {"all_months": base["split"]["coefficients"][sign], "left_out": kept}
+        rows["outflow_per_100m"] = {
+            "all_months": per_100m_outflow(base["split"]["coefficients"]["negative"]),
+            "left_out": per_100m_outflow(leave_out[month]["split"]["coefficients"]["negative"]),
+        }
+        output[month] = rows
+    return output
+
+
 TREATMENT_WEEKDAYS = 6  # a day-t row's flow window is the five weekday changes ending at t, so six dated closes
 LEAD_PLACEBO_SHIFT = 16  # flow dated t+11 to t+16 (the five-weekday change ending at t+16)
 LAG_PLACEBO_SHIFT = 10   # flow dated t-15 to t-10
@@ -99,6 +126,7 @@ def day10_checks(rows, flow, calendar):
                 "month_of_maximum_upper95": max_upper_month,
             },
             "split_slopes": split_slopes,
+            "month_dependence": month_dependence(base, leave_out),
             "by_month": leave_out,
         },
     }
