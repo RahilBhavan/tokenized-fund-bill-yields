@@ -1,5 +1,56 @@
 # Quality review
 
+## Round 7 (final): November 28, 2026 UTC
+
+This independent review covers HEAD `8509ee05cec423e43c94aac6f9b3a716e72c173a`, the round-6 repair, and is the last round of the review loop. Rubric v1; the overall score is the lowest dimension; owner-only and date-bound work does not lower a score. Reviewer: `claude-opus-5-5` (the builder is GPT-6.2 Sol).
+
+| Answer | Evidence | Reproducibility | Usefulness | Completeness | Documentation | Post kit | Code | **Overall (min)** |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 9 | 10 | 9 | 10 | 9 | 8 | 8 | **8** |
+
+The repair fixed what round 6 asked for: the lede is three sentences, the ex-October figure is labelled a sensitivity with its 1-of-33 denominator, and the rule-based mint/burn-only adjustment now exists. Every number I checked is right. Three dimensions sit at 8, for the reasons below.
+
+### Independent rerun
+
+| Check | Result |
+|---|---|
+| `python -m unittest discover -s tests` (uv venv Python 3.14, venv interpreter path) | **60 tests OK**, golden rebuild ran (data/ present) |
+| `python -m scripts.leave_out` | Adjusted 1 of 33 deletions off zero (2025-10); mint/burn-only +1.53 [+0.09, +2.98], 26 of 33; gross 33 of 33. Matches README, RESULTS and STATE |
+| `scripts.extend fund` offline to scratch | Daily CSV byte-identical; `fund-results.json` 37,270 floats within 1e-9 relative, no key or value differences |
+| `scripts.figure --kind fund/stablecoin --check` | Both pass; PNG hashes equal `posts/DRAFTS.md` |
+| `scripts/mutation_probe.py` | 36/36 killed |
+| 13 fresh single-line mutants of my own | 7 of 12 non-equivalent killed (bridge sign is equivalent: the bridge balance is zero on every close) |
+
+Spot checks: NBER share 1,268.68 / 15,600 = 8.13%; mapped shares 39.4% and 78.9%; variance drop 1 − (29.3/85.2)² = 88%; ex-October −15.56 bp/$B = +1.56 per $100M; 2026 gross +5.97 [3.87, 8.07].
+
+### Does the lede pass a 10-second read, and is it honest?
+
+The verdict is in the first six words and it is honest: nothing is overclaimed. But the lede now explains "cannot tell" with the fragile part (a near-zero adjusted number that it immediately attributes to one transfer). The stronger reasons are elsewhere. Full-sample inflows also preceded higher yields (+7.18 bp/$B), which is the V shape that points to confounding. And the rule-based mint/burn-only adjustment gives +1.53 [+0.09, +2.98], agreeing with the ex-October figure. So both ways of removing the Anchorage artefact give a small positive outflow association with a marginal lower bound. A stranger leaves thinking "the estimate is fragile" rather than "outflows and inflows both precede higher yields, so this does not identify a price effect". Answer 8.
+
+### Round-6 gaps
+
+| Gap | Status |
+| --- | --- |
+| Answer: lede too dense; ex-October read as the corrected number | **Partly closed.** Three sentences and the 1-of-33 denominator are there. The reason it gives is the weaker one |
+| Evidence: no rule-based sensitivity | **Closed.** `mint_burn_mapped_only` with limits and a deletion count |
+| Post kit: Draft 2 density, missing units | **Partly closed.** Units back, alt text three numbers. The draft still has seven numeric items |
+| Code: fresh survivors on printed numbers | **Mostly closed.** Golden rebuild and unit cases added. HAC df guard and the leave_out counterparty slice still survive |
+| Rahil / time items | Open, not scored |
+
+### Fresh mutants (13, all reverted)
+
+Killed: active-pair minimum 5→4, baseline pass band forced true, snapshot SHA guard, duplicate-transfer guard, same-day subtraction, slope_range estimates, leave_out month listing. Survived: figure word limit 20→21, contrast 4.5→1.0, clipped-interval upper check, snapshot HTTP-status guard, UTC-day bisection `>`→`>=`. Re-checked round-6 survivors: HAC df guard and the leave_out slice still survive. With data/ absent (clean clone) the same-day and slope_range mutants also survive, because the golden test skips.
+
+### What remains (loop closed)
+
+Agent, if commissioned later:
+1. **Answer.** Give the V shape and the rule-based estimate as the reason for "cannot tell"; move −0.07 and 1-of-33 to RESULTS.
+2. **Post kit.** Make Draft 2 the gross 5.97 claim plus one August-dependence sentence, no intervals.
+3. **Code.** Negative tests for the three figure-check guards, a non-200 snapshot receipt, the day-boundary bisection, the HAC df guard and both leave_out counterparty lines.
+4. **Docs nits.** `deletion_counts` docstring (says 4-tuple, returns 3); a missing "and" in the RESULTS reproduction paragraph.
+
+Rahil: approve or reject both cards; decide on posting; decide on a keyed multichain source. Time: the calendar-2026 rerun after December 31.
+
 ## Round 6: November 28, 2026 UTC
 
 This independent review covers HEAD `7c0abc454ad52877ae3f21fce8c4c8954b01e420`, the round-5 repair. It scores against rubric v1. The overall score is the lowest dimension. Owner-only and date-bound work does not lower a score. Reviewer: `claude-opus-5-5` (the builder is GPT-6.2 Sol).

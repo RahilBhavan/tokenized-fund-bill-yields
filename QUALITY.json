@@ -1,45 +1,45 @@
 {
   "rubric_version": 1,
-  "round": 6,
+  "round": 7,
   "reviewer": "claude-opus-5-5",
-  "reviewed_head": "7c0abc454ad52877ae3f21fce8c4c8954b01e420",
-  "reviewed_at": "2026-11-28T21:35:46Z",
-  "reviewed_scope": "Round-5 repair 7c0abc4 at HEAD 7c0abc4: withdrawn full-sample claim, October 2025 leave-out (scripts/leave_out.py, month_dependence), Draft 2 and alt text, ROADMAP, mutation probe and 10 new tests",
+  "reviewed_head": "8509ee05cec423e43c94aac6f9b3a716e72c173a",
+  "reviewed_at": "2026-11-28T23:51:45Z",
+  "reviewed_scope": "Round-6 repair 8509ee0 at HEAD 8509ee0 (final round of the loop): three-sentence lede, 1-of-33 deletion count, mint/burn-only sensitivity, Draft 2 trim, golden offline rebuild test, 13 new probe mutants",
   "scores": {
-    "answer": 7,
-    "evidence": 8,
+    "answer": 8,
+    "evidence": 9,
     "reproducibility": 10,
     "usefulness": 9,
     "completeness": 10,
     "documentation": 9,
-    "post_kit": 7,
+    "post_kit": 8,
     "code": 8
   },
-  "overall": 7,
+  "overall": 8,
   "gaps": [
     {
       "dimension": "answer",
       "owner": "agent",
-      "issue": "The lede now runs about 190 words with 14 estimates and intervals, so a stranger cannot get the answer in 10 seconds. It also presents the October 2025 leave-out (+1.56 bp [+0.10, +3.01]) as the alternative full-sample adjusted estimate without its denominator. Recomputed from by_month: October 2025 is the only one of 33 single-month deletions whose adjusted outflow interval excludes zero; the other 32 keep it near zero (the next most negative is +0.23 bp/$B, i.e. -0.02 bp per $100M). The deletion is the extreme of 33, and its lower bound (+0.10) is marginal. The month was chosen for a mechanism (a $1.8B no-mint, no-burn transfer into Anchorage), and RESULTS shows the full range ([-15.56, 1.60] bp/$B), so this is not a hidden cherry-pick. But the lede reads the extreme deletion as the corrected number.",
-      "fix": "Cut the lede to three sentences: the answer ('the data cannot tell'), the 2026 gross and adjusted outflow numbers with the August qualifier, and one sentence saying the full-sample adjusted estimate is near zero in 32 of 33 single-month deletions, and only dropping October 2025 (a $1.8B transfer into Anchorage that minted and burned nothing) moves it to +1.56 [+0.10, +3.01]. Move the gross ex-October figure to RESULTS. Better still, replace the month drop with the pre-defined mint/burn-only (or reserve-transfer-netted) adjusted series, which removes the transfer by rule rather than by month."
+      "issue": "The lede passes a 10-second read for the verdict (\"the data cannot tell\") and is honest, but it gives the weaker reason. It leads with the full-sample adjusted estimate (-0.07 bp per $100M) and then disowns it as an artefact of one transfer. The two reasons that actually carry \"cannot tell\" are not in the lede: full-sample inflows also preceded higher yields (+7.18 bp/$B, the V shape that points to confounding or reverse causality), and the rule-based mint/burn-only adjustment the round-6 review asked for gives +1.53 bp per $100M [+0.09, +2.98] (26 of 33 deletions off zero), which agrees with the ex-October figure. A reader takes away \"the estimate is fragile\", not \"outflows and inflows both precede higher yields, so the sign test cannot identify an effect\".",
+      "fix": "Rewrite sentence 2-3 of the lede: \"Outflows preceded slightly higher yields (about +1.5 bp per $100M once transfers into reserve wallets are removed by rule, lower bound barely above zero), but inflows preceded higher yields too, so the association does not identify a price effect.\" Keep the -0.07 artefact and the 1-of-33 count in RESULTS."
     },
     {
       "dimension": "post_kit",
       "owner": "agent",
-      "issue": "The round-5 overclaim is fixed in Draft 2 and its alt text, but Draft 2 now carries eight estimates and five intervals (5.97, 4.88, 6.35, -0.07, 1.56 plus the August band), against the rubric's 'every number into one claim'. The final sentence drops 'per $100M' again. The alt text has eight numbers.",
-      "fix": "End Draft 2 after the August sentence, or replace the full-sample sentence with 'The full-sample adjusted estimate is near zero; see RESULTS for why.' Keep at most three numbers in the alt text."
+      "issue": "Draft 2 still carries seven numeric items (5.97 [3.87, 8.07], 4.88 [1.85, 7.90], $100M-$120M, 6.35 [-6.12, 18.81]) and two claims. Its title (\"still preceded higher bill yields after removing mapped reserves\") states the adjusted result that the body says rests on one August episode.",
+      "fix": "Make Draft 2 the gross claim the card shows (5.97 bp per $100M, survives every month deletion) and one sentence that the reserve-adjusted version depends on late August. Drop the intervals from the post; RESULTS has them."
     },
     {
       "dimension": "code",
       "owner": "agent",
-      "issue": "All 23 scripted mutants are killed, but they are the reviewers' earlier survivors. This round's 14 fresh single-line mutants killed 7 (13 non-equivalent, 7 killed). Survivors that change printed numbers: trim-scenario quantile 0.99 to 0.98 (RESULTS 'Trim largest 1%' row), NBER share denominator 15.6e9 to 15.7e9 (the 8.1% in README and Draft 4), ambiguous_mapped_closing_days > to >= (the 'lot-order uncertainty is zero at all closes' claim), pooled max-upper-month key [1] to [0] (the '8.93 (2025-10)' label), the HAC df guard <= to < and the leave_out counterparty slice. Bridge-escrow sign flip survived but is equivalent on the pinned data (the bridge row equals the adjusted row). The offline rebuild comparison would catch the printed-number survivors, but it is not in the test suite.",
-      "fix": "Add a test that runs extend fund on the pinned archive when data/ is present and compares to evidence/fund-results.json (minus macro_input_sha256) and the daily CSV, skipping with an explicit message otherwise. Add synthetic unit cases for the trim cutoff, the NBER share, ambiguous-day counting and slope_range month labels."
+      "issue": "All 36 scripted mutants are killed and the new golden rebuild test locks the fund pipeline when data/ is present. Of 12 fresh non-equivalent single-line mutants, 7 were killed. Survivors: the card check guards in scripts/figure.py (word limit > 20 to > 21, contrast < 4.5 to < 1.0, clipped-interval upper bound removed), the snapshot HTTP-status guard (snapshot.py: http_status != 200 dropped) and the UTC-day block bisection boundary (fund_snapshot.py: > cutoff to >= cutoff). Two round-6 survivors remain: the HAC df guard (projections.py len(score) <= to <) and the leave_out counterparty slice [:2] to [:1]. In a clean clone (data/ absent, golden test skipped) the extend.py same-day subtraction and slope_range mutants also survive.",
+      "fix": "Add negative tests that feed scripts.figure a 21-word title, a low-contrast colour and an interval outside the x range and assert ValueError; a snapshot receipt with http_status 500; a synthetic block pair at exactly the cutoff timestamp; a HAC call with len(score) == max(k, lags); and assert both counterparty lines in the leave_out output."
     },
     {
-      "dimension": "evidence",
+      "dimension": "documentation",
       "owner": "agent",
-      "issue": "The adjusted treatment books every transfer between unmapped holders and mapped wallets as a flow, and the only evidence that this distorts the estimate is a calendar-month drop. A mint/burn-only or reserve-transfer-netted sensitivity, which the docs list as not built, would test it by rule.",
-      "fix": "Build the mint/burn-only adjusted sensitivity (or net transfers into mapped wallets that have no matching burn within the settlement lag) and report it next to the month leave-out."
+      "issue": "Nits: leave_out.deletion_counts docstring says it returns a 4-tuple but returns 3 values; RESULTS reproduction paragraph reads \"the fixed-b width the October 2025 leave-out summary\" (missing \"and\").",
+      "fix": "Fix the docstring and the sentence."
     },
     {
       "dimension": "usefulness",
@@ -57,13 +57,14 @@
       "dimension": "post_kit",
       "owner": "rahil",
       "issue": "Visual approval of both cards and authorization to publish belong to the owner.",
-      "fix": "Rahil approves or rejects the exact cards (hashes in posts/DRAFTS.md) and decides on posting."
+      "fix": "Rahil approves or rejects the exact cards (fund c1074338..., stablecoin 0cd3bfb5..., hashes in posts/DRAFTS.md) and decides on posting."
     }
   ],
   "rahil_decisions": [
     "Approve or reject the exact fund and stablecoin cards (hashes in posts/DRAFTS.md).",
     "Authorize or decline X posting and any outreach; none is authorized now.",
-    "Authorize a keyed historical multichain source to extend BUIDL coverage beyond Ethereum, or accept the keyless Ethereum scope as final."
+    "Authorize a keyed historical multichain source to extend BUIDL coverage beyond Ethereum, or accept the keyless Ethereum scope as final.",
+    "Decide whether to commission the remaining agent fixes listed in gaps after the loop closes (lede reason, Draft 2 trim, card-check and snapshot negative tests)."
   ],
   "pending_exempt": [
     "Coverage beyond two Ethereum BUIDL classes needs an owner-authorized keyed provider.",
@@ -71,15 +72,15 @@
     "Visual approval of the cards and authorization to publish posts belong to the project owner."
   ],
   "verification": {
-    "environment": "Fresh clone of 7c0abc4 in ~/scratch, uv venv Python 3.14, requirements-figure.txt; offline rebuild run in the working tree against its private data/ with outputs to scratch; heavy steps under workload_budget; PYTHONDONTWRITEBYTECODE=1",
-    "tests": "Ran 50 tests, OK",
-    "mutation_probe": "23/23 killed (r5 8/8, r4 7/7, x 8/8) with the venv interpreter",
-    "fresh_mutants": "14 applied, 7 killed; 1 equivalent on data (bridge sign)",
-    "leave_out": "python -m scripts.leave_out output matches README, RESULTS and Draft 2",
-    "rebuild": "extend fund offline: daily CSV byte-identical; fund-results.json identical after deleting macro_input_sha256",
-    "figures": "fund and stablecoin --check pass; fund PNG SHA-256 c1074338... equals evidence",
-    "systematic_leave_out": "Full adjusted outflow: 1 of 33 month deletions (2025-10) excludes zero; full gross 33/33 exclude zero; 2026 gross 11/11; 2026 adjusted 10/11 (2026-08 is the exception)",
-    "reviewer_note": "A first mutant pass used realpath on the venv interpreter, which resolved to system Python without numpy, so every mutant 'died' on ImportError. Rerun with the venv path. mutation_probe.py uses sys.executable and is safe only when launched with the venv interpreter."
+    "environment": "uv venv Python 3.14 + requirements-figure.txt, interpreter invoked by venv path, PYTHONDONTWRITEBYTECODE=1, under workload_budget.py",
+    "unit_suite": "Ran 60 tests, OK (golden rebuild ran: data/ present)",
+    "leave_out": "matches README/RESULTS: 1 of 33 adjusted deletions (2025-10); mint/burn-only +1.53 [+0.09, +2.98], 26 of 33; gross 33 of 33",
+    "offline_rebuild": "scripts.extend fund to scratch: daily CSV byte-identical; fund-results.json 37,270 floats within 1e-9 relative, 0 key or value differences",
+    "figure_check": "fund and stablecoin --check pass; PNG SHA-256 c1074338.../0cd3bfb5... equal posts/DRAFTS.md",
+    "mutation_probe": "36/36 killed (r6 13, r5 8, r4 7, x 8)",
+    "fresh_mutants": "13 applied and reverted; 1 equivalent (bridge sign: bridge balance is zero on every close); 7 of 12 non-equivalent killed",
+    "spot_checks": "NBER share 1,268.68/15,600 = 8.13%; mapped shares 195.41/496.10 = 39.4% and 1,000.38/1,268.68 = 78.9%; variance drop 1-(29.3/85.2)^2 = 88%; ex-October 15.56 bp/$B = 1.56 per $100M; 2026 gross +5.97 [3.87, 8.07]",
+    "tree": "clean after review"
   },
   "history": [
     {
@@ -505,13 +506,31 @@
         "code": 8
       },
       "reviewed_at": "2026-11-28T21:35:46Z"
+    },
+    {
+      "round": 7,
+      "overall": 8,
+      "head": "8509ee05cec423e43c94aac6f9b3a716e72c173a",
+      "scores": {
+        "answer": 8,
+        "evidence": 9,
+        "reproducibility": 10,
+        "usefulness": 9,
+        "completeness": 10,
+        "documentation": 9,
+        "post_kit": 8,
+        "code": 8
+      },
+      "reviewed_at": "2026-11-28T23:51:45Z"
     }
   ],
-  "round5_gap_status": {
-    "answer (full-sample 'removes the association' overclaim)": "closed: withdrawn everywhere; new framing issue logged",
-    "evidence ('driven by mapped reserve moves')": "closed: deleted; ex-October gross +0.99 [+0.21, +1.77] reported",
-    "post_kit (Draft 2 repeats the claim, drops unit, dense)": "partly: claim qualified, density worse and unit dropped again",
-    "documentation (ROADMAP and 'keeps the point estimate')": "closed",
-    "code (8 survivors of 13)": "closed for those 8; fresh probe 7/13 non-equivalent killed"
+  "round6_gap_status": {
+    "answer (lede too dense; ex-October read as the corrected number)": "partly closed: three sentences, 1-of-33 stated, ex-October labelled a sensitivity; the lede still omits the V shape and the rule-based estimate",
+    "post_kit (Draft 2 eight estimates; per $100M dropped)": "partly closed: ends after the August sentence, units restored, alt text three numbers; still seven numeric items",
+    "code (fresh mutants 7/13; printed-number survivors)": "mostly closed: golden offline rebuild plus trim, NBER, ambiguous-day and slope_range unit cases; HAC df guard and leave_out slice still survive",
+    "evidence (no rule-based reserve-transfer sensitivity)": "closed: mint_burn_mapped_only built from the FIFO ledger, reported with its limits and deletion count",
+    "usefulness (multichain source)": "open, rahil-owned",
+    "completeness (calendar-2026 rerun)": "open, time-owned",
+    "post_kit (card approval)": "open, rahil-owned"
   }
 }
