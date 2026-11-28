@@ -31636,6 +31636,28 @@
               "maximum_upper95": 8.925264804507295,
               "month_of_maximum_upper95": "2025-10"
             },
+            "split_slopes": {
+              "positive": {
+                "estimates": [
+                  4.341899510121105,
+                  9.356657555215673
+                ],
+                "minimum_lower95": -1.4289369755330643,
+                "month_of_minimum_lower95": "2025-03",
+                "maximum_upper95": 14.481202617111354,
+                "month_of_maximum_upper95": "2025-10"
+              },
+              "negative": {
+                "estimates": [
+                  -9.862971736826376,
+                  -5.714122908091889
+                ],
+                "minimum_lower95": -17.669591186957497,
+                "month_of_minimum_lower95": "2025-10",
+                "maximum_upper95": -2.0563522866952555,
+                "month_of_maximum_upper95": "2025-10"
+              }
+            },
             "by_month": {
               "2024-03": {
                 "split": {
@@ -34756,6 +34778,940 @@
               ]
             }
           ],
+          "largest_outflow_windows": [
+            {
+              "start_exclusive": "2025-10-17",
+              "end": "2025-10-24",
+              "flow_usd": -1498444654.32,
+              "day10_yield_change_bp": -3.000000000000025,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x2004f7f7b600d962170d7f28114cc123c5e98451",
+                  "group": "mapped_reserve",
+                  "flow_usd": -1498936904.77
+                },
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": 199925.56
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 109443.28
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 71973.02
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 37206.52
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 10744.14
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 8445.06
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8165.56
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7043.34
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3959.68
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3773.4
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3736.36
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3733.86
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3697.7
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3638.12
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3572.24
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3568.73
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 3329.04
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3264.07
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1238.32
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 733.03
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 355.74
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 259.69
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 213.54
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 70.93
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 70.72
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 35.88
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 35.47
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 8.7
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 7.28
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 0.07
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2025-10-16",
+              "end": "2025-10-23",
+              "flow_usd": -1498278503.92,
+              "day10_yield_change_bp": -2.9999999999999805,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x2004f7f7b600d962170d7f28114cc123c5e98451",
+                  "group": "mapped_reserve",
+                  "flow_usd": -1498771360.87
+                },
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": 200162.3
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 109572.88
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 72067.53
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 37255.38
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 10758.24
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 8456.15
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8176.29
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7052.59
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3964.88
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3778.36
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3741.27
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3738.76
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3702.56
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3642.9
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3576.93
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3573.42
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 3333.41
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3268.35
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1239.95
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 734.0
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 356.21
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 260.03
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 213.82
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 71.02
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 70.81
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 35.93
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 35.51
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 8.71
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 7.29
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 0.07
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2025-10-22",
+              "end": "2025-10-29",
+              "flow_usd": -999149128.53,
+              "day10_yield_change_bp": 6.000000000000005,
+              "fomc_decisions_in_window": [
+                "2025-10-29"
+              ],
+              "counterparties": [
+                {
+                  "address": "0x2004f7f7b600d962170d7f28114cc123c5e98451",
+                  "group": "mapped_reserve",
+                  "flow_usd": -999643356.82
+                },
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": 200709.7
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 109872.54
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 72273.84
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 37362.02
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 10789.06
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 8480.38
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8199.7
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7072.77
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3976.26
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3789.18
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3751.96
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3749.45
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3713.19
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3653.34
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3587.19
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3583.63
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 3342.96
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3277.68
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1243.49
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 736.11
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 260.77
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 255.36
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 214.42
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 101.84
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 71.26
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 71.0
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 36.03
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 35.65
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 8.74
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 7.3
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 0.07
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2025-10-20",
+              "end": "2025-10-27",
+              "flow_usd": -998932974.16,
+              "day10_yield_change_bp": 2.0000000000000018,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x2004f7f7b600d962170d7f28114cc123c5e98451",
+                  "group": "mapped_reserve",
+                  "flow_usd": -999426094.55
+                },
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": 200271.73
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 109632.79
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 72104.54
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 37274.5
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 10763.79
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 8460.51
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8180.5
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7056.21
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3966.94
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3780.3
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3743.17
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3740.67
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3704.48
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3644.78
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3578.78
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3575.24
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 3335.13
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3270.01
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1240.57
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 734.38
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 260.17
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 213.93
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 203.46
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 152.91
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 71.08
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 70.84
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 35.94
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 35.56
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 8.73
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 7.28
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 0.07
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2025-10-15",
+              "end": "2025-10-22",
+              "flow_usd": -498469831.69,
+              "day10_yield_change_bp": 0.0,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x2004f7f7b600d962170d7f28114cc123c5e98451",
+                  "group": "mapped_reserve",
+                  "flow_usd": -498963796.92
+                },
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": 200596.3
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 109810.46
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 72239.38
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 37344.21
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 10783.9
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 8476.32
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8195.79
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7069.41
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3974.34
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3787.37
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3750.2
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3747.67
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3711.39
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3651.59
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3585.46
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3581.94
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 3341.36
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3276.14
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1242.9
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 735.75
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 357.06
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 260.65
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 214.33
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 71.19
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 70.98
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 36.02
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 35.6
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 8.74
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 7.31
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 0.07
+                }
+              ]
+            }
+          ],
           "concentration": {
             "n": 572,
             "total_sd_usd_bn": 0.16927961343223813,
@@ -35120,6 +36076,28 @@
               ],
               "maximum_upper95": 11.924683459585534,
               "month_of_maximum_upper95": "2025-10"
+            },
+            "split_slopes": {
+              "positive": {
+                "estimates": [
+                  0.36547657607447304,
+                  8.639433522641136
+                ],
+                "minimum_lower95": -4.665834754845623,
+                "month_of_minimum_lower95": "2025-03",
+                "maximum_upper95": 13.479156758549738,
+                "month_of_maximum_upper95": "2025-10"
+              },
+              "negative": {
+                "estimates": [
+                  -15.558315603190554,
+                  1.601794502975001
+                ],
+                "minimum_lower95": -30.0684655777398,
+                "month_of_minimum_lower95": "2025-10",
+                "maximum_upper95": 4.096762833701507,
+                "month_of_maximum_upper95": "2024-09"
+              }
             },
             "by_month": {
               "2024-03": {
@@ -38185,6 +39163,883 @@
                   "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
                   "group": "rest",
                   "flow_usd": 0.02
+                }
+              ]
+            }
+          ],
+          "largest_outflow_windows": [
+            {
+              "start_exclusive": "2025-10-10",
+              "end": "2025-10-17",
+              "flow_usd": -1798960381.06,
+              "day10_yield_change_bp": -12.999999999999945,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x2004f7f7b600d962170d7f28114cc123c5e98451",
+                  "group": "mapped_reserve",
+                  "flow_usd": -1799830904.73
+                },
+                {
+                  "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
+                  "group": "rest",
+                  "flow_usd": 365243.8
+                },
+                {
+                  "address": "0x3a526b3a4e72efb90554b18b6f268ffdc81ccb8b",
+                  "group": "rest",
+                  "flow_usd": 222656.55
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 109818.43
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 72252.28
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 37350.86
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 8477.84
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8197.25
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7070.64
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3975.04
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3788.08
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3750.87
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3748.33
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3712.08
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3652.25
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3586.1
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3582.57
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 3341.94
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3276.7
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1243.1
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 735.91
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 357.11
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 260.7
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 214.33
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 71.22
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 71.01
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 36.03
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 35.62
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 8.74
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 7.31
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 0.07
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2025-10-08",
+              "end": "2025-10-15",
+              "flow_usd": -1798820710.94,
+              "day10_yield_change_bp": -8.999999999999941,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x2004f7f7b600d962170d7f28114cc123c5e98451",
+                  "group": "mapped_reserve",
+                  "flow_usd": -1799830904.73
+                },
+                {
+                  "address": "0x3a526b3a4e72efb90554b18b6f268ffdc81ccb8b",
+                  "group": "rest",
+                  "flow_usd": 613740.23
+                },
+                {
+                  "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
+                  "group": "rest",
+                  "flow_usd": 365243.68
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": -246650.84
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 109280.32
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 71868.88
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 37152.65
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 8432.85
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8153.75
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7033.11
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3953.95
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3767.98
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3730.95
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3728.45
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3692.38
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3632.86
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3567.07
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3563.56
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3259.32
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1236.5
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 748.74
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 355.21
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 259.32
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 213.19
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 70.84
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 70.63
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 35.84
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 35.43
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 8.69
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 7.27
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 0.07
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2025-10-09",
+              "end": "2025-10-16",
+              "flow_usd": -1798765778.63,
+              "day10_yield_change_bp": -11.000000000000032,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x2004f7f7b600d962170d7f28114cc123c5e98451",
+                  "group": "mapped_reserve",
+                  "flow_usd": -1799830904.73
+                },
+                {
+                  "address": "0x3a526b3a4e72efb90554b18b6f268ffdc81ccb8b",
+                  "group": "rest",
+                  "flow_usd": 417937.4
+                },
+                {
+                  "address": "0xa38ee4a24886fee6f696c65a7b26ce5f42f73f68",
+                  "group": "rest",
+                  "flow_usd": 365243.74
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 109564.42
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 72071.37
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 37257.33
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 8456.61
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8176.72
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7052.93
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3965.09
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3778.59
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3741.47
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3738.95
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3702.78
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3643.1
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3577.12
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3573.6
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 3333.58
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3268.5
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1239.98
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 742.42
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 356.22
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 260.05
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 213.8
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 71.04
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 70.83
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 35.94
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 35.53
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 8.72
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 7.29
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.49
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 0.07
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2025-07-14",
+              "end": "2025-07-21",
+              "flow_usd": -264359082.71,
+              "day10_yield_change_bp": -5.000000000000071,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x7eca708deec36bfc93f9c69afbafd909ff70483b",
+                  "group": "rest",
+                  "flow_usd": -204000000.0
+                },
+                {
+                  "address": "0x5eaff7af80488033bc845709806d5fae5291eb88",
+                  "group": "rest",
+                  "flow_usd": -54952249.9
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": -11991523.43
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 5005331.5
+                },
+                {
+                  "address": "0x3a526b3a4e72efb90554b18b6f268ffdc81ccb8b",
+                  "group": "rest",
+                  "flow_usd": 1046822.04
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 200042.63
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 114283.86
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 111650.25
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 39071.83
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 13869.33
+                },
+                {
+                  "address": "0xb1748c79709f4ba2dd82834b8c82d4a505003f27",
+                  "group": "rest",
+                  "flow_usd": 11282.78
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8574.95
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 4158.23
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3962.58
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3923.68
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3921.04
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3883.12
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3820.53
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3747.64
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3427.67
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 997.95
+                },
+                {
+                  "address": "0xcf28710273b55f9dd6d19088ed4b994af560266b",
+                  "group": "rest",
+                  "flow_usd": 838.14
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 373.54
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 272.73
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 190.7
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 74.52
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 74.26
+                },
+                {
+                  "address": "0xb224228b0fe71cebf95ee25339166cd626759b52",
+                  "group": "rest",
+                  "flow_usd": 48.08
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 37.48
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 9.14
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2025-07-16",
+              "end": "2025-07-23",
+              "flow_usd": -210739173.03,
+              "day10_yield_change_bp": -8.999999999999986,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x7eca708deec36bfc93f9c69afbafd909ff70483b",
+                  "group": "rest",
+                  "flow_usd": -199000000.0
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": -18264374.07
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 5006367.79
+                },
+                {
+                  "address": "0x3a526b3a4e72efb90554b18b6f268ffdc81ccb8b",
+                  "group": "rest",
+                  "flow_usd": 993255.69
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 200042.63
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 113904.28
+                },
+                {
+                  "address": "0x72be8c14b7564f7a61ba2f6b7e50d18dc1d4b63d",
+                  "group": "rest",
+                  "flow_usd": 111243.29
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 38929.42
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 13818.77
+                },
+                {
+                  "address": "0xb1748c79709f4ba2dd82834b8c82d4a505003f27",
+                  "group": "rest",
+                  "flow_usd": 11241.66
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 8543.7
+                },
+                {
+                  "address": "0x5eaff7af80488033bc845709806d5fae5291eb88",
+                  "group": "rest",
+                  "flow_usd": -5826.7
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 4143.07
+                },
+                {
+                  "address": "0xd15a8a4e008629c2149d8d69c80d4eddd2e90797",
+                  "group": "rest",
+                  "flow_usd": 3948.14
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3909.38
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 3906.75
+                },
+                {
+                  "address": "0x8b5f3a121f1a90d0009ece69e4a680f77374227b",
+                  "group": "rest",
+                  "flow_usd": 3868.96
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3806.6
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3733.98
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3415.17
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1068.34
+                },
+                {
+                  "address": "0xcf28710273b55f9dd6d19088ed4b994af560266b",
+                  "group": "rest",
+                  "flow_usd": 835.09
+                },
+                {
+                  "address": "0xcf64a444c3aaa68d7bcbf353c7f3f654b139729e",
+                  "group": "rest",
+                  "flow_usd": 372.18
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 271.74
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 190.0
+                },
+                {
+                  "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
+                  "group": "rest",
+                  "flow_usd": 74.24
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 73.99
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 37.34
+                },
+                {
+                  "address": "0xb224228b0fe71cebf95ee25339166cd626759b52",
+                  "group": "rest",
+                  "flow_usd": 16.02
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 9.1
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xed6699aa862437ae698fc2a326637cad2826e46b",
+                  "group": "rest",
+                  "flow_usd": 0.14
                 }
               ]
             }
@@ -69602,6 +71457,28 @@
               "maximum_upper95": 0.7742174727982913,
               "month_of_maximum_upper95": "2026-08"
             },
+            "split_slopes": {
+              "positive": {
+                "estimates": [
+                  -8.169564042446487,
+                  5.642114830793604
+                ],
+                "minimum_lower95": -21.62697994295715,
+                "month_of_minimum_lower95": "2026-03",
+                "maximum_upper95": 21.557197175754666,
+                "month_of_maximum_upper95": "2026-01"
+              },
+              "negative": {
+                "estimates": [
+                  -68.36906243880904,
+                  -47.275398345683826
+                ],
+                "minimum_lower95": -95.23787796605086,
+                "month_of_minimum_lower95": "2026-08",
+                "maximum_upper95": -25.320384107233902,
+                "month_of_maximum_upper95": "2026-06"
+              }
+            },
             "by_month": {
               "2026-01": {
                 "split": {
@@ -71343,6 +73220,1018 @@
               ]
             }
           ],
+          "largest_outflow_windows": [
+            {
+              "start_exclusive": "2026-09-10",
+              "end": "2026-09-17",
+              "flow_usd": -384459246.14,
+              "day10_yield_change_bp": 3.000000000000025,
+              "fomc_decisions_in_window": [
+                "2026-09-16"
+              ],
+              "counterparties": [
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": -374681639.9
+                },
+                {
+                  "address": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
+                  "group": "rest",
+                  "flow_usd": -9995000.0
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 75945.72
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 33436.8
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 31404.13
+                },
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 11853.29
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 9655.56
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7401.45
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": 6757.35
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 3897.55
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3558.49
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3357.8
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3269.51
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3210.31
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3207.15
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3071.34
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 2933.33
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 2932.46
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2584.44
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2120.03
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 1873.16
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1682.78
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 1502.23
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 503.84
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 319.69
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 233.39
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 159.91
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 155.32
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 154.19
+                },
+                {
+                  "address": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
+                  "group": "rest",
+                  "flow_usd": 100.0
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 63.54
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 32.25
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 7.64
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.52
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.68
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2026-09-11",
+              "end": "2026-09-18",
+              "flow_usd": -361493602.26,
+              "day10_yield_change_bp": 7.000000000000028,
+              "fomc_decisions_in_window": [
+                "2026-09-16"
+              ],
+              "counterparties": [
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": -349716872.22
+                },
+                {
+                  "address": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
+                  "group": "rest",
+                  "flow_usd": -9995000.0
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": -1996067.22
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 76569.47
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 33739.07
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 31688.03
+                },
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 10935.12
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 9742.84
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7468.36
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": 6818.44
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3590.66
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3388.15
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3299.07
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3239.33
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3236.14
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3099.11
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 2959.85
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 2958.97
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2607.8
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2139.2
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 1890.09
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1697.99
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 1515.81
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 508.39
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 322.58
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 235.5
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 161.35
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 156.73
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 155.58
+                },
+                {
+                  "address": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
+                  "group": "rest",
+                  "flow_usd": 100.01
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 64.12
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 32.54
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 7.7
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.58
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.69
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2026-09-15",
+              "end": "2026-09-22",
+              "flow_usd": -347693878.1828,
+              "day10_yield_change_bp": 4.0000000000000036,
+              "fomc_decisions_in_window": [
+                "2026-09-16"
+              ],
+              "counterparties": [
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": -324845791.81
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": -11067054.8928
+                },
+                {
+                  "address": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
+                  "group": "rest",
+                  "flow_usd": -9995000.0
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": -1996666.71
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 79062.6
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 34947.89
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 32823.35
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 10091.92
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7735.94
+                },
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7262.19
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3719.32
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3509.53
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3417.29
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3355.4
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3352.09
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3210.15
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3065.89
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 3064.97
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2701.22
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2215.86
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 1957.78
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1758.8
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 1570.14
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 526.61
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 334.13
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 243.93
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 167.14
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 162.36
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 161.14
+                },
+                {
+                  "address": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
+                  "group": "rest",
+                  "flow_usd": 100.05
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 66.43
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 33.7
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 7.95
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.82
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.73
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2026-09-14",
+              "end": "2026-09-21",
+              "flow_usd": -347664092.7728,
+              "day10_yield_change_bp": 8.000000000000007,
+              "fomc_decisions_in_window": [
+                "2026-09-16"
+              ],
+              "counterparties": [
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": -324816347.49
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": -11066091.0028
+                },
+                {
+                  "address": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
+                  "group": "rest",
+                  "flow_usd": -9995000.0
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": -1996516.68
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 78441.41
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 34646.72
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 32540.48
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 10004.95
+                },
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 8180.97
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7669.27
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3687.26
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3479.29
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3387.84
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3326.48
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3323.2
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3182.48
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3039.47
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 3038.56
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2677.94
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2196.77
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 1940.91
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1743.65
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 1556.61
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 522.07
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 331.25
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 241.83
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 165.7
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 160.96
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 159.75
+                },
+                {
+                  "address": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
+                  "group": "rest",
+                  "flow_usd": 100.04
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 65.86
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 33.41
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 7.88
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.76
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.72
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2026-09-16",
+              "end": "2026-09-23",
+              "flow_usd": -288628254.7128,
+              "day10_yield_change_bp": 5.999999999999961,
+              "fomc_decisions_in_window": [
+                "2026-09-16"
+              ],
+              "counterparties": [
+                {
+                  "address": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+                  "group": "mapped_reserve",
+                  "flow_usd": -274876644.43
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": -11071100.2828
+                },
+                {
+                  "address": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
+                  "group": "rest",
+                  "flow_usd": -9995000.0
+                },
+                {
+                  "address": "0xa318d9af160110330d7e3b56cb7da0d9f7d6d67b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 9100000.0
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": -1996819.47
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 79651.14
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 35233.19
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 33091.3
+                },
+                {
+                  "address": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+                  "group": "mapped_reserve",
+                  "flow_usd": 10174.31
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7799.09
+                },
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 6333.89
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3749.68
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3538.18
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3445.19
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3382.79
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3379.46
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3236.35
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3090.92
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 3089.99
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2723.27
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2233.95
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 1973.76
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1773.15
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 1582.96
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 530.91
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 336.85
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 245.92
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 168.5
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 163.69
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 162.46
+                },
+                {
+                  "address": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
+                  "group": "rest",
+                  "flow_usd": 100.06
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 66.98
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 33.98
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 8.01
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.88
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.75
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            }
+          ],
           "concentration": {
             "n": 187,
             "total_sd_usd_bn": 0.0852144385227865,
@@ -71707,6 +74596,28 @@
               ],
               "maximum_upper95": 22.764508420986136,
               "month_of_maximum_upper95": "2026-09"
+            },
+            "split_slopes": {
+              "positive": {
+                "estimates": [
+                  -15.899820653460496,
+                  60.04776065936229
+                ],
+                "minimum_lower95": -39.74993576014618,
+                "month_of_minimum_lower95": "2026-07",
+                "maximum_upper95": 159.84545707887077,
+                "month_of_maximum_upper95": "2026-07"
+              },
+              "negative": {
+                "estimates": [
+                  -63.454315979279414,
+                  -44.44991012133781
+                ],
+                "minimum_lower95": -188.13618265922912,
+                "month_of_minimum_lower95": "2026-08",
+                "maximum_upper95": 61.22755070067031,
+                "month_of_maximum_upper95": "2026-08"
+              }
             },
             "by_month": {
               "2026-01": {
@@ -73330,6 +76241,923 @@
                   "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
                   "group": "rest",
                   "flow_usd": 0.21
+                }
+              ]
+            }
+          ],
+          "largest_outflow_windows": [
+            {
+              "start_exclusive": "2026-08-18",
+              "end": "2026-08-25",
+              "flow_usd": -119752558.15,
+              "day10_yield_change_bp": 6.999999999999984,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -99950047.65
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -14965973.62
+                },
+                {
+                  "address": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
+                  "group": "rest",
+                  "flow_usd": -5000000.0
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 75928.66
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 33443.17
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 8320.07
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": 6758.64
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3559.16
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3358.44
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3270.15
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3210.93
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3207.74
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3071.96
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 2980.9
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 2933.9
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 2932.99
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2584.92
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2120.44
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1683.08
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 1339.47
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 585.3
+                },
+                {
+                  "address": "0xce90bf97f11efe8967febe4159fc636f0d09ada6",
+                  "group": "rest",
+                  "flow_usd": 534.02
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 503.95
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 319.74
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 233.42
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 159.93
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 155.38
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 154.2
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 63.56
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 32.25
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 7.61
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.55
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.68
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2026-08-14",
+              "end": "2026-08-21",
+              "flow_usd": -119707576.59,
+              "day10_yield_change_bp": 4.0000000000000036,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -99909710.8
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -14960841.0
+                },
+                {
+                  "address": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
+                  "group": "rest",
+                  "flow_usd": -5000000.0
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 75710.79
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 33339.98
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 8294.41
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": 6737.78
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3548.2
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3348.06
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3260.05
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3201.03
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3197.84
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3062.48
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 2971.7
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 2924.84
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 2923.96
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2576.96
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2113.91
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1677.9
+                },
+                {
+                  "address": "0xce90bf97f11efe8967febe4159fc636f0d09ada6",
+                  "group": "rest",
+                  "flow_usd": 1601.43
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 583.47
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 502.37
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 318.76
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 266.29
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 232.72
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 159.46
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 154.9
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 153.73
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 63.36
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 32.14
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 7.58
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.52
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.68
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2026-08-19",
+              "end": "2026-08-26",
+              "flow_usd": -113263936.84,
+              "day10_yield_change_bp": 9.00000000000003,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -99960173.23
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -14967275.96
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 1502981.81
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 75951.07
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 33453.42
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 8322.62
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": 6760.71
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3560.25
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3359.47
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3271.15
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3211.92
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3208.72
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3072.9
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 2934.8
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 2933.89
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2585.71
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2121.09
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1683.6
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 1607.83
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 585.48
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 504.1
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 319.84
+                },
+                {
+                  "address": "0xce90bf97f11efe8967febe4159fc636f0d09ada6",
+                  "group": "rest",
+                  "flow_usd": 266.23
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 233.49
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 159.98
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 155.43
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 154.25
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 63.57
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 32.26
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 7.61
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.56
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.68
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2026-08-20",
+              "end": "2026-08-27",
+              "flow_usd": -98274556.46,
+              "day10_yield_change_bp": 14.999999999999991,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -99969757.53
+                },
+                {
+                  "address": "0xf19a4fcc98c96a063ab06f3f5781e34a845a49e8",
+                  "group": "rest",
+                  "flow_usd": 1503115.01
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 76002.46
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 33477.76
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 31442.59
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 8328.68
+                },
+                {
+                  "address": "0xf2f489b17effb79b3f389df66728c0efe73d510f",
+                  "group": "rest",
+                  "flow_usd": 6765.63
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3562.85
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3361.91
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3273.53
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3214.25
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3211.05
+                },
+                {
+                  "address": "0x9ef9f05250d8d484358e335f14be2a06767a8192",
+                  "group": "rest",
+                  "flow_usd": 3075.13
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 2936.94
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 2936.03
+                },
+                {
+                  "address": "0x12c0de58d3b720024324d5b216ddfe8b29adb0b4",
+                  "group": "rest",
+                  "flow_usd": 2587.59
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2122.63
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 1875.42
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1684.82
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 585.9
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 504.47
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 320.07
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 233.66
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 160.1
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 155.54
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 154.37
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 63.62
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 32.29
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 7.62
+                },
+                {
+                  "address": "0x4838273660118842441261996093c9507d3390a4",
+                  "group": "rest",
+                  "flow_usd": 6.56
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.68
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.42
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                }
+              ]
+            },
+            {
+              "start_exclusive": "2026-10-19",
+              "end": "2026-10-26",
+              "flow_usd": -31286071.73,
+              "day10_yield_change_bp": 2.000000000000046,
+              "fomc_decisions_in_window": [],
+              "counterparties": [
+                {
+                  "address": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
+                  "group": "rest",
+                  "flow_usd": -22988500.0
+                },
+                {
+                  "address": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -19975336.64
+                },
+                {
+                  "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 15012160.66
+                },
+                {
+                  "address": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+                  "group": "top_10_unmapped",
+                  "flow_usd": -3493235.76
+                },
+                {
+                  "address": "0x68a99f89e475a078645f4bac491360afe255dff1",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 81964.14
+                },
+                {
+                  "address": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 36334.74
+                },
+                {
+                  "address": "0xa318d9af160110330d7e3b56cb7da0d9f7d6d67b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 7090.8
+                },
+                {
+                  "address": "0xe6a8cc634da37d85b5f048bfd65d1e5eff6613b8",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3866.92
+                },
+                {
+                  "address": "0xc0d9ed97ccdfca762b1bbeb40c9c7679a7290e43",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3648.83
+                },
+                {
+                  "address": "0xe3b11b7a5845727406935e0951ba77901dc4a48b",
+                  "group": "top_10_unmapped",
+                  "flow_usd": 3552.9
+                },
+                {
+                  "address": "0x71b39fdc5369db226d00abe703c56f405c1901c9",
+                  "group": "rest",
+                  "flow_usd": 3488.53
+                },
+                {
+                  "address": "0xf76d5dfba4544eb96e8d60d3cf817a34df019e8e",
+                  "group": "rest",
+                  "flow_usd": 3485.11
+                },
+                {
+                  "address": "0x225c19beb8f6ad683b1d3a091dca0fcfc603ecde",
+                  "group": "rest",
+                  "flow_usd": 3187.56
+                },
+                {
+                  "address": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+                  "group": "rest",
+                  "flow_usd": 3186.61
+                },
+                {
+                  "address": "0x9283c5125f4a0886b9e63e0b0fe7037382215800",
+                  "group": "rest",
+                  "flow_usd": 2303.78
+                },
+                {
+                  "address": "0x41d7d4d3352b2c7f2d65244320cb9bdbaa41deb4",
+                  "group": "rest",
+                  "flow_usd": 2035.49
+                },
+                {
+                  "address": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+                  "group": "rest",
+                  "flow_usd": 1828.63
+                },
+                {
+                  "address": "0x0cb4a346edd1b0c1f7b3ee8b1879630a1cc0b78b",
+                  "group": "rest",
+                  "flow_usd": 1632.43
+                },
+                {
+                  "address": "0x9c2541356b947e2605c8551f00141a623a22c003",
+                  "group": "rest",
+                  "flow_usd": 347.39
+                },
+                {
+                  "address": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+                  "group": "rest",
+                  "flow_usd": 253.62
+                },
+                {
+                  "address": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+                  "group": "rest",
+                  "flow_usd": 173.77
+                },
+                {
+                  "address": "0x198e577e6abb7b4fc475e03d0d3332f5363eab6f",
+                  "group": "rest",
+                  "flow_usd": 168.8
+                },
+                {
+                  "address": "0x78605581e6543e41600439b448aa652943a96ba2",
+                  "group": "rest",
+                  "flow_usd": 167.54
+                },
+                {
+                  "address": "0xa2af0b03aaf167cfc9624c6ef587581b6fcced92",
+                  "group": "rest",
+                  "flow_usd": 69.06
+                },
+                {
+                  "address": "0x58ff00529ca1df1eb145016fe178a70189851e98",
+                  "group": "rest",
+                  "flow_usd": 35.05
+                },
+                {
+                  "address": "0x568430c66f9a256f609ac07190d70c2c2573e065",
+                  "group": "rest",
+                  "flow_usd": 8.29
+                },
+                {
+                  "address": "0xc26a6c6b61199a570a98344105802b731482367d",
+                  "group": "rest",
+                  "flow_usd": 7.11
+                },
+                {
+                  "address": "0x6a80ad7d51721d6e617df559a4ed030fc9575a1e",
+                  "group": "rest",
+                  "flow_usd": 1.82
+                },
+                {
+                  "address": "0x713f842954acda74a2a67a405f359ad21b7aecba",
+                  "group": "rest",
+                  "flow_usd": 0.45
+                },
+                {
+                  "address": "0x8613c69abfbb7b619e9fae24cf8c739508d88ef1",
+                  "group": "rest",
+                  "flow_usd": 0.28
+                },
+                {
+                  "address": "0xef9a3ce48678d7e42296166865736899c3638b0e",
+                  "group": "rest",
+                  "flow_usd": 0.21
+                },
+                {
+                  "address": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
+                  "group": "rest",
+                  "flow_usd": 0.08
+                },
+                {
+                  "address": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+                  "group": "rest",
+                  "flow_usd": 0.07
                 }
               ]
             }

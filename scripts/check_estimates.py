@@ -92,6 +92,11 @@ def main():
     parser.add_argument("--fund-directory", type=Path, default=Path("data/funds"))
     parser.add_argument("--stablecoin-directory", type=Path, default=Path("data/stablecoin/refetch"))
     args = parser.parse_args()
+    for directory, command in ((args.fund_directory, "python -m scripts.fund_snapshot chain && python -m scripts.fund_snapshot macro"),
+                               (args.stablecoin_directory,
+                                f"python -m scripts.snapshot refetch --directory {args.stablecoin_directory}")):
+        if not directory.is_dir():
+            parser.exit(1, f"Missing input directory {directory}. Create it first with: {command}\n")
     datasets = [
         ("Fund", "fund-results.json", fund_comparisons, args.fund_directory),
         ("Stablecoin reduced form", "stablecoin-extension.json", stablecoin_comparisons, args.stablecoin_directory),

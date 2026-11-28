@@ -98,7 +98,7 @@ The gross two-class treatment is five-weekday net supply change. Positive and ne
 
 If fund purchases compress bill yields and fund sales raise them, both signed slopes should be negative. The full-sample day-10 inflow slope of +7.18 [1.72, 12.64] has the opposite sign. Together with the negative outflow slope, it forms a V and is consistent with confounding or reverse causality. The gross equality rejection captures that shape. Comparing absolute effects would ask a different question about which side is larger.
 
-The gross difference band excludes zero at h=6–12 and 22–23 for the full sample, and h=4–19 and 23 in 2026. At day 10, a $100M 2026 gross net burn is associated with **+5.97 bp** (pointwise 95% interval **[+3.87, +8.07]**). The reserve-adjusted counterpart is **+4.88 bp** (interval **[+1.85, +7.90]**). The adjusted negative slope also excludes zero in the day-10 simultaneous band (−48.76 bp/$B, band [−95.61, −1.90]). The adjusted equality difference is 42.19 [9.88, 74.51] bp/$B at day 10 (p=.0105) with simultaneous bounds [−7.39, 91.78]. The latest usable treatment date at impact is November 20 and at day 10 it is November 10. Outcome and control availability determine complete-case dates. A complete December 2026 sample awaits source releases.
+The gross difference band excludes zero at h=6–12 and 22–23 for the full sample, and h=4–19 and 23 in 2026. At day 10, a $100M 2026 gross net burn is associated with **+5.97 bp** (pointwise 95% interval **[+3.87, +8.07]**). The reserve-adjusted counterpart is **+4.88 bp** (interval **[+1.85, +7.90]**). The adjusted negative slope also excludes zero in the day-10 simultaneous band (−48.76 bp/$B, band [−95.61, −1.90]). **The adjusted 2026 outflow estimate rests on one late-August episode.** Four overlapping five-weekday windows ending August 21–27, 2026 carry the largest adjusted outflows (−$98M to −$120M), almost all from `0xf8b2…2e0c`, an unlabeled holder that also supplied the July inflows below ([windows](#largest-day-10-outflow-windows)). The next largest adjusted outflow is −$31M (window ending October 26). Leaving August out keeps the sign and the point estimate (−63.45 bp/$B, or +6.35 bp per $100M outflow) but widens the interval to [−188.14, 61.23] bp/$B, or [−6.12, +18.81] bp per $100M, which includes zero. No other single-month deletion does that: every other upper bound is at most −11.2 bp/$B. The gross 2026 outflow estimate does not depend on any one month (largest leave-out upper bound −25.3 bp/$B, June). **In the full sample, removing mapped reserves removes the outflow association:** 0.67 bp/$B [−2.00, 3.35], or −0.07 bp per $100M outflow [−0.34, 0.20], against −6.57 gross. The full-sample gross outflow association is therefore driven by mapped reserve moves, mainly Anchorage in October 2025. The adjusted equality difference is 42.19 [9.88, 74.51] bp/$B at day 10 (p=.0105) with simultaneous bounds [−7.39, 91.78]. The latest usable treatment date at impact is November 20 and at day 10 it is November 10. Outcome and control availability determine complete-case dates. A complete December 2026 sample awaits source releases.
 
 ### Coverage and control sensitivities
 
@@ -115,6 +115,16 @@ Each row reports the day-10 signed-slope difference in bp/$B [pointwise 95% inte
 | Also subtract mapped bridge escrow | 5.12 [−1.66, 11.89] | 42.19 [9.88, 74.51] |
 | Legacy same-day wallet subtraction | 4.96 [−1.83, 11.74] | 17.84 [−20.28, 55.96] |
 | Book all redemption-wallet inflows on transfer date | 5.04 [−1.75, 11.83] | 43.33 [10.37, 76.29] |
+
+Day-10 signed slopes behind the adjusted and gross differences, in bp/$B with pointwise 95% intervals. The last column restates the outflow slope as the implied reaction to a $100M outflow in bp (outflow slope × −0.1).
+
+| Sample and treatment | Positive slope | Negative slope | Implied bp per $100M outflow |
+| --- | ---: | ---: | ---: |
+| Full, gross | 7.18 [1.72, 12.64] | −6.57 [−9.72, −3.43] | +0.66 [0.34, 0.97] |
+| Full, less mapped reserves | 5.79 [0.00, 11.58] | 0.67 [−2.00, 3.35] | −0.07 [−0.34, 0.20] |
+| 2026, gross | −1.08 [−12.89, 10.72] | −59.67 [−80.68, −38.66] | +5.97 [3.87, 8.07] |
+| 2026, less mapped reserves | −6.56 [−26.59, 13.47] | −48.76 [−79.03, −18.49] | +4.88 [1.85, 7.90] |
+| 2026, less mapped reserves, August 2026 left out | −12.28 [−30.14, 5.59] | −63.45 [−188.14, 61.23] | +6.35 [−6.12, 18.81] |
 
 At day 13, the corrected reserve-adjusted difference is 10.06 [0.56, 19.56] bp/$B in the full sample and 101.47 [59.28, 143.66] in 2026. The respective simultaneous intervals are [−3.76, 23.88] and [36.74, 166.21]. The 2026 adjusted outflow association excludes zero in both the day-10 and day-13 simultaneous bands. Booking all inflows to the redemption wallet on transfer date gives a similar 2026 day-10 outflow slope (−49.90 [−80.75, −19.06] bp/$B) and pooled slope (−20.66 [−42.20, 0.87]). Across the full 2026 grid, gross five-weekday flows range from −$384.5M to +$156.7M. The per-$1B slope is a scaling convention. The card uses $100M. Unmapped holdings, class and chain moves, yield-driven subscriptions and shared market shocks remain possible. Monthly dividend issuance can change token supply without an equivalent purchase or sale of bills.
 
@@ -148,6 +158,10 @@ Entries are day-10 signed-slope differences in bp/$B with pointwise 95% interval
 | Leave one month out, pooled slope range | [−3.47, 2.83] | [0.68, 5.76] | [−35.97, −14.11] | [−37.33, −6.59] |
 | Largest leave-out upper 95% bound, pooled slope | 8.93 (2025-10) | 11.92 (2025-10) | 0.77 (2026-08) | 22.76 (2026-09) |
 | Fixed-b 95% interval, signed difference | [6.58, 20.92] | [−1.87, 12.11] | [33.71, 83.46] | [6.71, 77.68] |
+| Leave one month out, positive slope range | [4.34, 9.36] | [0.37, 8.64] | [−8.17, 5.64] | [−15.90, 60.05] |
+| Leave one month out, negative slope range | [−9.86, −5.71] | [−15.56, 1.60] | [−68.37, −47.28] | [−63.45, −44.45] |
+| Largest leave-out upper 95% bound, negative slope | −2.06 (2025-10) | 4.10 (2024-09) | −25.32 (2026-06) | 61.23 (2026-08) |
+| Smallest leave-out lower 95% bound, negative slope | −17.67 (2025-10) | −30.07 (2025-10) | −95.24 (2026-08) | −188.14 (2026-08) |
 
 The gross difference stays positive in all month deletions and rejects with fixed-b critical values of 2.02 (full sample) and 2.15 (2026), against t-statistics of 3.88 and 5.07. The corrected 2026 adjusted equality test rejects pointwise with the FOMC exclusion, the decision-day dummy and the fixed-b interval. The minimum lower bound over month deletions is negative. The full-sample adjusted lag placebo still excludes zero pointwise. These timing checks leave room for confounding.
 
@@ -179,6 +193,21 @@ The five largest absolute flows per treatment and sample are ranked among the da
 | 2026 less mapped reserves | 2026-07-10 → 2026-07-17 | +134.4 | -1 | 0xf8b2…2e0c +135.2, 0x68a9…dff1 −4.9, 0xf19a…49e8 +4.0 |
 | 2026 less mapped reserves | 2026-07-09 → 2026-07-16 | +130.4 | -1 | 0xf8b2…2e0c +135.2, 0x68a9…dff1 −4.9 |
 | 2026 less mapped reserves | 2026-07-08 → 2026-07-15 | +130.3 | -1 | 0xf8b2…2e0c +135.2, 0x68a9…dff1 −4.9 |
+
+### Largest day-10 outflow windows
+
+The same ranking applied to net outflows only, which are the windows behind the negative slope. Open the JSON (`largest_outflow_windows`) for every address. `0xf8b2…2e0c` and `0x7137…a258` carry no published label, and their beneficial owners are unknown. [Window and address evidence](../evidence/fund-results.json)
+
+| Sample and flow | Window (t−5, t] | Net flow, $M | Yield change, bp | Largest address contributions, $M |
+| --- | --- | ---: | ---: | --- |
+| 2026 less mapped reserves | 2026-08-18 → 2026-08-25 | −119.8 | +7 | 0xf8b2…2e0c −100.0, 0x7137…a258 −15.0, 0x2e18…c4a8 −5.0 |
+| 2026 less mapped reserves | 2026-08-14 → 2026-08-21 | −119.7 | +4 | 0xf8b2…2e0c −99.9, 0x7137…a258 −15.0, 0x2e18…c4a8 −5.0 |
+| 2026 less mapped reserves | 2026-08-19 → 2026-08-26 | −113.3 | +9 | 0xf8b2…2e0c −100.0, 0x7137…a258 −15.0 |
+| 2026 less mapped reserves | 2026-08-20 → 2026-08-27 | −98.3 | +15 | 0xf8b2…2e0c −100.0 |
+| 2026 less mapped reserves | 2026-10-19 → 2026-10-26 | −31.3 | +2 | 0x2e18…c4a8 −23.0, 0x7137…a258 −20.0, 0xf8b2…2e0c +15.0 |
+| Full less mapped reserves | 2025-10-10 → 2025-10-17 | −1,799.0 | −13 | Anchorage −1,799.8 |
+
+The four August 2026 windows overlap and are one episode. The 2026 gross outflow windows are different: September 2026 gross windows (up to −$384.5M) are dominated by Grove (`0x491e…a44e`), a mapped reserve wallet, and drop out of the adjusted series. That is why the gross estimate does not depend on August while the adjusted estimate does.
 
 ### Concentration and reserve accounting
 
@@ -227,7 +256,7 @@ The May 2025 BIS draft tested asymmetry with a crypto-price IV and reported roug
 
 Use the [README commands](../README.md#run-it) with Python 3.13.15 and the pinned dependencies. The November 27 repair rerun started with empty input directories. The stablecoin refetch matched 18 files by bytes and 39 by canonical observations. The Ethereum refetch recovered all 19,408 transfers and matched normalized SHA-256 `95c9048a0f60d99fd05b3c29c0f9e057b043ad2380d0a3eb0cfe10478bf1da40`. The normalized macro panel matched `a6606e5a53e4340d728dd54b0bc77c68f858d2442d23efbde01c352d65c6d187`. Provider revisions or access changes may affect future refetches. [Source receipts and terms](SOURCES.md#archive-and-redistribution)
 
-All 32 tests passed, including delayed mapped redemption, mixed-sender partial settlement and a fund-analysis run that recovers known signed slopes with a delayed $200M mapped burn. Run `python -m scripts.check_estimates` after the refetch. Its full-design least-squares and direct-lag Bartlett HAC cross-check matched 1,684 fund fits to 8.70 × 10⁻¹⁰ bp/$B in coefficients and 4.91 × 10⁻⁸ bp/$B in standard errors. The 41 stablecoin signed reduced-form fits matched to 3.09 × 10⁻¹¹ in coefficients and 9.83 × 10⁻¹² in standard errors. The stablecoin diagnostic, daily ledger and both charts matched byte for byte. The gross fund paths and non-reserve sensitivities match the assessed revision within 2 × 10⁻¹¹ across numeric fields. The legacy same-day sensitivity reproduces the former adjusted paths within the same tolerance. [Regression and inference tests](../tests)
+All 40 tests passed, including delayed mapped redemption, mixed-sender partial settlement, a fund-analysis run that recovers known signed slopes with a delayed $200M mapped burn, and unit cases for the equality-difference contrast, interval symmetry, the six-weekday FOMC window, the placebo alignments, partial-lot FIFO order and the redemption lag audit. Run `python -m scripts.check_estimates` after the refetch. Its full-design least-squares and direct-lag Bartlett HAC cross-check matched 1,684 fund fits to 8.70 × 10⁻¹⁰ bp/$B in coefficients and 4.91 × 10⁻⁸ bp/$B in standard errors. The 41 stablecoin signed reduced-form fits matched to 3.09 × 10⁻¹¹ in coefficients and 9.83 × 10⁻¹² in standard errors. The stablecoin diagnostic, daily ledger and both charts matched byte for byte. The gross fund paths and non-reserve sensitivities match the assessed revision within 2 × 10⁻¹¹ across numeric fields. The legacy same-day sensitivity reproduces the former adjusted paths within the same tolerance. [Regression and inference tests](../tests)
 
 Run these comparisons after the README commands. The stablecoin extension metadata fields identify its fetch mode. The fund comparison also ignores response-byte hashes, which may change without affecting observations. The normalized macro panel hash and all estimates remain in the comparisons.
 

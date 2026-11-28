@@ -190,6 +190,8 @@ def fund_analysis(raw, daily_output=None):
                 diagnostics[label] = day10_checks(rows[10], flows[treatment], FUND_GRID)
                 diagnostics[label]["largest_windows"] = counterparties.windows(
                     rows[10], adjusted=label == "net_mapped_reserve")
+                diagnostics[label]["largest_outflow_windows"] = counterparties.windows(
+                    rows[10], adjusted=label == "net_mapped_reserve", outflows=True)
                 diagnostics[label]["concentration"] = counterparties.variance(
                     rows[10], adjusted=label == "net_mapped_reserve")
         ten = scenarios["primary"][10]

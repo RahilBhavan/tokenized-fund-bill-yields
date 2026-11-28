@@ -16,9 +16,9 @@ Attach [The yield dip is uncertain](../evidence/stablecoin-yield-response.png).
 
 The 3-month yield estimate per $3.5B of stablecoin flow is about −3.5 bp at day 10. The simultaneous 95% interval spans zero at every horizon from impact through day 40. The diamond marks the modified impact controls.
 
-## Removing mapped reserves cut the 2026 outflow estimate from 5.97 to 4.88 bp per $100M
+## 2026 BUIDL outflows still preceded higher bill yields after removing mapped reserves
 
-Through Nov. 24, 2026, a $100M Ethereum BUIDL outflow was associated with 5.97 bp higher 3-month yields after 10 weekdays [3.87, 8.07]. After removing mapped stablecoin reserves, the estimate was 4.88 bp [1.85, 7.90]. Both intervals are pointwise 95%.
+Through Nov. 24, 2026, a $100M Ethereum BUIDL outflow was associated with 5.97 bp higher 3-month yields after 10 weekdays [3.87, 8.07]. After removing mapped stablecoin reserves, it was still 4.88 bp [1.85, 7.90]. Both intervals are pointwise 95%. The adjusted estimate rests on one late-August episode of about $100M–$120M in outflows: leaving August out gives 6.35 bp [−6.12, 18.81], which includes zero. In the full sample, removing the reserves removes the outflow association (−0.07 bp [−0.34, 0.20]).
 
 [2026 estimates](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#sign-asymmetry-test)
 
@@ -26,7 +26,7 @@ Attach [2026 BUIDL outflows preceded higher bill yields](../evidence/fund-yield-
 
 **Alt text**
 
-Day-10 conditional 3-month yield estimates per $100M of Ethereum BUIDL flow. In the full sample, gross inflows and outflows correspond to +0.72 and +0.66 bp. In 2026 through November 24, gross outflows correspond to +5.97 bp [3.87, 8.07] and reserve-adjusted outflows to +4.88 bp [1.85, 7.90]. Whiskers show pointwise 95% intervals.
+Day-10 conditional 3-month yield estimates per $100M of Ethereum BUIDL flow. In the full sample, gross inflows and outflows correspond to +0.72 and +0.66 bp, and reserve-adjusted outflows to −0.07 bp. In 2026 through November 24, gross outflows correspond to +5.97 bp [3.87, 8.07] and reserve-adjusted outflows to +4.88 bp [1.85, 7.90]. Whiskers show pointwise 95% intervals.
 
 ## What the stablecoin instrument identifies
 

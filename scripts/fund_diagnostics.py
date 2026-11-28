@@ -19,9 +19,40 @@ ROUTING = set(RAMPS.values()) | {REDEMPTION}
 GROUPS = ("mapped_reserve", "issuer_routing", "top_10_unmapped", "rest")
 
 
+def slope_range(by_month):
+    """Range of leave-one-month-out estimates and the months behind the extreme pointwise bounds."""
+    low = min(by_month, key=lambda month: by_month[month]["pointwise95"][0])
+    high = max(by_month, key=lambda month: by_month[month]["pointwise95"][1])
+    estimates = [row["estimate"] for row in by_month.values()]
+    return {
+        "estimates": [min(estimates), max(estimates)],
+        "minimum_lower95": by_month[low]["pointwise95"][0], "month_of_minimum_lower95": low,
+        "maximum_upper95": by_month[high]["pointwise95"][1], "month_of_maximum_upper95": high,
+    }
+
+
+TREATMENT_WEEKDAYS = 6  # a day-t row's flow window is the five weekday changes ending at t, so six dated closes
+LEAD_PLACEBO_SHIFT = 16  # flow dated t+11 to t+16 (the five-weekday change ending at t+16)
+LAG_PLACEBO_SHIFT = 10   # flow dated t-15 to t-10
+
+
+def decision_days_in_window(calendar, decision_days=FOMC_DAYS):
+    """Flag each calendar weekday whose six-close treatment window includes a decision date."""
+    flags = pd.Series(calendar.isin(decision_days), index=calendar)
+    return flags.rolling(TREATMENT_WEEKDAYS, min_periods=1).max().astype(bool)
+
+
+def lead_placebo(rows, flow):
+    return rows.assign(flow=flow.shift(-LEAD_PLACEBO_SHIFT)).dropna()
+
+
+def lag_placebo(rows, flow):
+    return rows.assign(flow=flow.shift(LAG_PLACEBO_SHIFT)).dropna()
+
+
 def day10_checks(rows, flow, calendar):
     decision_days = pd.Series(calendar.isin(FOMC_DAYS), index=calendar)
-    inside = decision_days.rolling(6, min_periods=1).max().astype(bool).reindex(rows.index)
+    inside = decision_days_in_window(calendar).reindex(rows.index)
 
     def fit(frame):
         return {model: fit_slopes(frame, calendar, 10, model, "flow")[0]
@@ -46,13 +77,17 @@ def day10_checks(rows, flow, calendar):
     differences = [row["split"]["coefficients"]["difference"] for row in leave_out.values()]
     pooled = {month: row["linear"]["coefficients"]["flow"] for month, row in leave_out.items()}
     max_upper_month = max(pooled, key=lambda month: pooled[month]["pointwise95"][1])
+    split_slopes = {
+        sign: slope_range({month: row["split"]["coefficients"][sign] for month, row in leave_out.items()})
+        for sign in ("positive", "negative")
+    }
     return {
         "fomc_source": FOMC_SOURCE, "fomc_dates": FOMC_DAYS.strftime("%Y-%m-%d").tolist(),
         "fomc_treatment_exclusion": fit(rows.loc[~inside]),
         "fomc_excluded_rows": int(inside.sum()),
         "fomc_day_dummy": fit(rows.assign(fomc_day=decision_days.astype(int))),
-        "placebo_post_outcome_t11_to_t16": fit(rows.assign(flow=flow.shift(-16)).dropna()),
-        "placebo_pre_treatment_tminus15_to_tminus10": fit(rows.assign(flow=flow.shift(10)).dropna()),
+        "placebo_post_outcome_t11_to_t16": fit(lead_placebo(rows, flow)),
+        "placebo_pre_treatment_tminus15_to_tminus10": fit(lag_placebo(rows, flow)),
         "fixed_b_bartlett": fixed_b | {"source": FIXED_B_SOURCE},
         "leave_one_month_out": {
             "estimates": [min(row["estimate"] for row in differences), max(row["estimate"] for row in differences)],
@@ -63,6 +98,7 @@ def day10_checks(rows, flow, calendar):
                 "maximum_upper95": pooled[max_upper_month]["pointwise95"][1],
                 "month_of_maximum_upper95": max_upper_month,
             },
+            "split_slopes": split_slopes,
             "by_month": leave_out,
         },
     }
@@ -230,9 +266,10 @@ class Counterparties:
             "standalone_variance_over_total": (components.var() / variance).to_dict(),
         }
 
-    def windows(self, rows, *, adjusted):
+    def windows(self, rows, *, adjusted, outflows=False):
         output = []
-        for day in rows["flow"].abs().nlargest(5).index:
+        ranked = (-rows["flow"] if outflows else rows["flow"].abs()).nlargest(5)
+        for day in ranked.index:
             start = self.calendar[self.calendar.get_loc(day) - 5]
             dates = pd.date_range(start, day)
             amounts = Counter()
