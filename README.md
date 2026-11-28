@@ -39,7 +39,7 @@ NBER Working Paper 35412 measures tokenized Treasury sector flows and leaves the
 
 ## Run it
 
-Use Python 3.12 or 3.13, curl and network access. The analysis endpoints use public reads and require zero credentials.
+Use Python 3.12, 3.13 or 3.14, curl and network access. The analysis endpoints use public reads and require zero credentials.
 
 ```bash
 python3.13 -m venv .venv
