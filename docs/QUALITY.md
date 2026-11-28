@@ -1,5 +1,72 @@
 # Quality review
 
+## Round 5: November 28, 2026 UTC
+
+This independent review covers HEAD `cc5340a9dd84f688af04b9511716c5d06edeba52`: the round-4 repair (`e2bbb13`) and the numpy/pandas pin bump (`cc5340a`). It scores against rubric v1. The overall score is the lowest dimension. Owner-only and date-bound work does not lower a score. Reviewer: `claude-opus-5-5` (Claude family). Builder: GPT-6.2 Sol. [Scores and gaps](../QUALITY.json)
+
+| Answer | Evidence | Reproducibility | Usefulness | Completeness | Documentation | Post kit | Code | **Overall (min)** |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 7 | 10 | 9 | 10 | 8 | 7 | 8 | **7** |
+
+Round 4 scored 8 at `3bd67cb`. The August disclosure is accurate and well placed. The score falls because the repair added a new full-sample claim to the lede, and the evidence does not support it. The round-4 review suggested that wording. This round finds the suggestion was wrong.
+
+### Independent rerun
+
+| Check | Result |
+|---|---|
+| `python -m unittest discover -s tests` (fresh clone, uv venv Python 3.14.8, `requirements-figure.txt`) | **40 tests OK** |
+| `scripts.extend fund --output rerun.json --daily-output daily.csv`, offline from the pinned archive | Both files are **byte-identical** to `evidence/` (so also after `jq 'del(.macro_input_sha256)'`) |
+| `scripts.figure --kind fund --check` and `--kind stablecoin --check` | Pass (20 words, 13.20:1) |
+
+Numbers checked against the rebuilt JSON, with no mismatches:
+- Leaving August 2026 out moves the adjusted negative slope to −63.45 [−188.14, 61.23] bp/$B. The next-largest upper bounds are −11.46 (October) and −11.23 (February), so "at most −11.2" holds.
+- The largest gross 2026 leave-out upper bound is −25.32 (June).
+- The full-sample adjusted negative slope is 0.67 [−2.00, 3.35], or −0.07 [−0.34, 0.20] per $100M.
+- August outflow windows: −119.7, −119.8, −113.3 and −98.3 $M, about $100M of each from `0xf8b2…2e0c`. The next window is −31.3 $M (October 26).
+
+### Round-4 gaps
+
+| Gap | Status |
+|---|---|
+| August dependence of the +4.88 bp estimate | **Closed.** Stated next to every use, with signed leave-out rows and an outflow-window table |
+| Full-sample adjusted null missing from prose | **Closed as asked, but overclaims.** See the new gap below |
+| Draft 2 heading | **Closed.** Retitled around survival, with the August qualifier |
+| Five surviving mutants and lag audit | **Closed.** All seven re-run mutants are killed |
+| Stale round-3 language and the `check_estimates` traceback | **Closed.** ROADMAP is newly stale |
+
+### New finding: the full-sample adjusted null is one transfer
+
+On 2025-10-13, $1.8B of BUIDL moved from unmapped holders (mainly `0x3a52…cb8b` and `0x7492…f9ec`) through `0xa38e…3f68` into Anchorage (`0x2004…8451`). There was no mint or burn. Gross supply is unchanged that day. The adjusted series subtracts mapped balances, so it books a **−$1.8B non-reserve outflow**. That outflow makes up the three largest full-sample adjusted windows (−$1,799M, raw yield change −9 to −13 bp). In the JSON:
+
+| Day-10 outflow slope, bp/$B | All months | October 2025 left out |
+|---|---:|---:|
+| Full, gross | −6.57 [−9.72, −3.43] | −9.86 [−17.67, −2.06] |
+| Full, less mapped reserves | 0.67 [−2.00, 3.35] | **−15.56 [−30.07, −1.05]** |
+
+So the README sentence "removing mapped stablecoin reserves removes the outflow association" rests on a holder-to-reserve transfer that moved no bills. Without that month the adjusted association comes back, larger than the gross one (+1.56 bp per $100M [0.10, 3.01]). The RESULTS sentence "the full-sample gross outflow association is therefore driven by mapped reserve moves, mainly Anchorage in October 2025" is also contradicted: dropping October 2025 makes the gross slope stronger. The influence table already prints the −30.07 (2025-10) bound, but the prose ignores it.
+
+### Mutation probe
+
+13 fresh single-line mutants, 5 killed. The survivors:
+- The p-value formula, so no printed p is tested.
+- The counterparty window start, which changes the printed address contributions.
+- The transfer-date sensitivity (`pending["mapped"]` instead of `pending["total"]`).
+- Two audit counts (`mapped_positive_closing_days`, `active_weekdays`).
+- `flow_sd` ddof and the `hac_lags` label.
+- A near-equivalent epsilon in `signed()`.
+
+The evidence rebuild catches the reporting mutants, but that is a reproduction step, not a test. All mutants were reverted and the trees are clean.
+
+### Remaining agent fixes
+
+1. Replace or qualify the full-sample adjusted sentence in the lede, results row, RESULTS, HANDOFF and STATE (October 2025 transfer; +1.56 [0.10, 3.01] without it).
+2. Delete "driven by … mainly Anchorage". Disclose next to the adjusted results that the adjusted treatment counts secondary transfers into mapped wallets as flows. Optionally add a mint/burn-only sensitivity.
+3. Remove or qualify the full-sample clause in Draft 2 and the alt text.
+4. Refresh ROADMAP. Correct "keeps the point estimate" to "keeps the sign".
+5. Add tests for the p-value, the window start, the sensitivity and the audit fields.
+
+Owner and time items are unchanged: card approval and posting, the keyed multichain source decision, and the post-December-31 calendar-2026 rerun.
+
 ## Round 4: November 28, 2026 UTC
 
 This independent review covers HEAD `3bd67cb087469db90e4bff75d04903a024b3bbe9`: the settlement repair (`1df2cb8`) and its recheck (`3bd67cb`). It scores against rubric v1, and the overall score is the lowest dimension. Owner-only and date-bound work does not lower a score. Reviewer: `claude-opus-5-5` (Claude family). Builder: GPT-6.2 Sol, recorded in DECISIONS, so the families differ. [Scores and gaps](../QUALITY.json)

@@ -1,69 +1,69 @@
 {
   "rubric_version": 1,
-  "round": 4,
+  "round": 5,
   "reviewer": "claude-opus-5-5",
-  "reviewed_head": "3bd67cb087469db90e4bff75d04903a024b3bbe9",
-  "reviewed_at": "2026-11-28T19:21:41Z",
-  "reviewed_scope": "Settlement repair 1df2cb8 and recheck 3bd67cb at HEAD 3bd67cb: FIFO redemption-lot code, adjusted treatment, docs, drafts, cards, tests; offline rebuild from the pinned private archive",
+  "reviewed_head": "cc5340a9dd84f688af04b9511716c5d06edeba52",
+  "reviewed_at": "2026-11-28T20:45:37Z",
+  "reviewed_scope": "Round-4 repair e2bbb13 and pin bump cc5340a at HEAD cc5340a: August disclosure, full-sample adjusted statement, Draft 2, new split-slope and outflow-window diagnostics, mutant-killing tests; offline rebuild on Python 3.14",
   "scores": {
-    "answer": 8,
-    "evidence": 8,
+    "answer": 7,
+    "evidence": 7,
     "reproducibility": 10,
     "usefulness": 9,
     "completeness": 10,
-    "documentation": 9,
-    "post_kit": 8,
+    "documentation": 8,
+    "post_kit": 7,
     "code": 8
   },
-  "overall": 8,
+  "overall": 7,
   "gaps": [
     {
-      "dimension": "evidence",
-      "issue": "The lede, the 2026 results row and Draft 2 quote the reserve-adjusted 2026 day-10 outflow estimate, +4.88 bp per $100M [1.85, 7.90]. Its precision rests on one late-August 2026 episode. Across 2026 the largest adjusted five-weekday outflows are five overlapping windows ending August 21-27 (about -$98M to -$120M). The next largest is -$31M (October 26). In evidence/fund-results.json, leaving out August 2026 keeps the point estimate (-63.45 bp/$B, or +6.35 bp per $100M) but widens the interval to [-188.14, 61.23] bp/$B, which includes zero. RESULTS reports leave-one-month-out ranges for the signed difference and the pooled slope, but not for the negative slope that the headline quotes. The gross 2026 outflow slope is robust: its largest leave-out upper bound is -25.3 bp/$B.",
-      "fix": "Add a leave-one-month-out row for the positive and negative signed slopes to the calendar/influence table. Next to the 4.88 bp claim (README, RESULTS sign-asymmetry paragraph, Draft 2), state that the adjusted outflow estimate rests on one late-August ~$120M episode and that dropping August leaves the point estimate but makes the interval include zero. Name the addresses behind the August windows from the counterparty evidence.",
-      "owner": "agent"
+      "dimension": "answer",
+      "owner": "agent",
+      "issue": "New overclaim introduced by the round-4 repair (wording the round-4 reviewer itself suggested, which this round finds wrong). The README lede, the fund results row, RESULTS and HANDOFF now say that in the full sample removing mapped reserves 'removes the outflow association' (-0.07 bp per $100M [-0.34, 0.20]). That null rests on one event. On 2025-10-13, $1.8B of BUIDL moved from unmapped holders (mainly 0x3a52...cb8b and 0x7492...f9ec) through 0xa38e...3f68 into Anchorage (0x2004...8451), with no mint or burn. Gross supply is unchanged, but the adjusted series (supply minus mapped balances) books a -$1.8B 'non-reserve outflow'. The three largest full-sample adjusted outflow windows (ending 2025-10-15/16/17, -$1,799M) are this transfer, and they carry -9 to -13 bp raw yield changes. In evidence/fund-results.json, leaving out October 2025 moves the full-sample adjusted outflow slope from 0.67 [-2.00, 3.35] to -15.56 [-30.07, -1.05] bp/$B, an implied +1.56 bp per $100M outflow [0.10, 3.01]. That is larger than the gross estimate, and it excludes zero. The RESULTS influence table already prints the -30.07 (2025-10) lower bound, but the prose does not.",
+      "fix": "Replace the full-sample sentence in the README lede, results row, RESULTS sign paragraph, HANDOFF and STATE with something like: 'In the full sample the adjusted outflow estimate is near zero (-0.07 bp per $100M [-0.34, 0.20]) only because the adjusted series counts the October 13, 2025 $1.8B transfer into Anchorage as an outflow. Leaving October 2025 out gives +1.56 bp [0.10, 3.01].' Or drop the full-sample adjusted claim from the lede."
     },
     {
-      "dimension": "answer",
-      "issue": "The README lede gives the full-sample gross V and both 2026 outflow estimates. It omits the full-sample reserve-adjusted result, where the outflow association vanishes: 0.67 bp/$B [-2.00, 3.35], an implied -0.07 bp per $100M outflow, against -6.57 gross. The full-sample gross outflow association is therefore driven by mapped reserve moves, mainly Anchorage in October 2025. The card shows this as a zero diamond, but no prose in README or RESULTS gives the full-sample adjusted signed slopes. The sensitivity table reports only their difference, 5.12 [-1.66, 11.89].",
-      "fix": "Add one clause to the lede and the fund results row, for example: 'In the full sample, removing mapped reserves removes the outflow association (-0.07 bp per $100M outflow [-0.34, 0.20])'. Add the full-sample and 2026 adjusted signed slopes, not only their difference, to the sensitivity section.",
-      "owner": "agent"
+      "dimension": "evidence",
+      "owner": "agent",
+      "issue": "RESULTS and the README results row say 'The full-sample gross outflow association is therefore driven by mapped reserve moves, mainly Anchorage in October 2025.' The JSON contradicts this. Leaving out October 2025, the gross full-sample outflow slope is -9.86 [-17.67, -2.06], stronger than the -6.57 baseline, so the Anchorage October burns weaken the gross association rather than drive it. The adjusted measure also counts holder-to-reserve transfers as flows, although no bills are bought or sold. METHOD and the concentration note disclose this, but the claim relies on exactly such a transfer.",
+      "fix": "Delete the 'driven by ... mainly Anchorage' sentence. Next to the adjusted results, state that the adjusted treatment counts secondary transfers into or out of mapped wallets as flows, and name the October 13, 2025 transfer. Optionally add a mint/burn-only non-reserve treatment as a labelled sensitivity (counterparty attribution already exists), and report its full-sample and 2026 day-10 outflow slopes."
     },
     {
       "dimension": "post_kit",
-      "issue": "Draft 2's heading, 'Removing mapped reserves cut the 2026 outflow estimate from 5.97 to 4.88 bp per $100M', presents a reduction between two heavily overlapping pointwise intervals ([3.87, 8.07] and [1.85, 7.90]) whose difference was never tested. The point the evidence supports is that the 2026 outflow association survives the reserve adjustment. The draft also omits the August dependence in the first gap.",
-      "fix": "Retitle Draft 2 around survival, for example: '2026 BUIDL outflows still preceded higher bill yields after removing mapped reserves'. Add a short qualifier that the adjusted estimate rests on one August episode, or quote only the gross estimate.",
-      "owner": "agent"
-    },
-    {
-      "dimension": "code",
-      "issue": "Reviewer mutation probe: 15 single-line mutants of core calculations, 10 killed by the unit suite. Five survived. (1) The equality-difference score column (scores[:,0]-scores[:,1] changed to +) leaves the Wald test and the difference interval untested at unit level. (2) An asymmetric lower pointwise bound. (3) FOMC treatment-window length (rolling 6 changed to 5). (4) The lead-placebo shift (-16 changed to -15). (5) Re-queuing a partly consumed redemption lot at the back instead of the front. scripts.check_estimates and the byte-for-byte evidence rebuild catch mutants 1-3, but they are reproduction steps, not tests. Mutant 5 leaves the observed outputs byte-identical, consistent with the documented order invariance, but the mixed-sender FIFO unit test does not pin partial-lot order. The audit field max_mapped_lag_calendar_days is also untested (lag forced to 0 survives).",
-      "fix": "Add a synthetic test that checks the difference coefficient's SE against a hand-computed [1,-1] contrast and the pointwise interval symmetry. Add a test with a known FOMC date that pins the six-weekday window and the t+11..t+16 placebo alignment. Add a FIFO case where a partly consumed lot must be debited before a later lot. Assert the redemption audit lag fields.",
-      "owner": "agent"
+      "owner": "agent",
+      "issue": "Draft 2 ends with 'In the full sample, removing the reserves removes the outflow association (-0.07 bp [-0.34, 0.20])', which repeats the claim above. It drops the 'per $100M' unit, and it now has four estimates and three intervals in one post. The card alt text repeats the -0.07. The August qualifier itself is accurate.",
+      "fix": "Drop the full-sample clause from Draft 2, or replace it with the October-2025 qualified version. Keep Draft 2 to the 2026 gross and adjusted estimates plus the August qualifier. Update the alt text to match."
     },
     {
       "dimension": "documentation",
-      "issue": "STATE, HANDOFF, DECISIONS, README and docs/README.md describe round 3 as the final assessment and the settlement repair as 'unscored under the three-round limit'. This round 4 review scores the repair, so those lines are now stale. scripts.check_estimates also exits with a raw FileNotFoundError traceback when the stablecoin refetch directory is absent. The README documents the order, but the script gives no clean message.",
-      "fix": "Update the score trend to 5 -> 6 -> 7 -> 8 with reviewed head 3bd67cb in STATE, HANDOFF, DECISIONS and both READMEs. In check_estimates, report a missing refetch with the command to run.",
-      "owner": "agent"
+      "owner": "agent",
+      "issue": "ROADMAP.md (added after the round-4 review) says round 3 scored 7/10 as 'the latest score' and that the settlement repair is 'awaiting re-review', and it lists 'leave-one-month-out ranges missing from RESULTS' as open. Rounds 4 and 5 and the repair contradict all three. RESULTS also says leaving August out 'keeps the point estimate (-63.45 bp/$B)', but the estimate moves from -48.76 to -63.45. Only the sign is kept.",
+      "fix": "Refresh the ROADMAP current-state paragraph and feature 1 to the round-5 state. In the RESULTS August sentence, say 'keeps the sign (the point estimate moves to -63.45 bp/$B)'."
+    },
+    {
+      "dimension": "code",
+      "owner": "agent",
+      "issue": "Fresh reviewer probe: 13 single-line mutants, 5 killed by the 40-test suite. Survivors: (1) p-value formula erfc(|t|/sqrt2) changed to erfc(|t|/2), which leaves every printed p untested; (2) the counterparty window start (get_loc(day)-5 changed to -4), which changes the printed address contributions; (3) the redemption_transfer_date sensitivity using pending['mapped'] instead of pending['total']; (4) the mapped_positive_closing_days audit (>0 changed to >=0); (5) the active_weekdays threshold; (6) flow_sd ddof; (7) the hac_lags output label; (8) a near-equivalent signed() epsilon. The byte-for-byte evidence rebuild catches 1-6, but that is a reproduction step, not a test. The seven round-4 mutants are all killed.",
+      "fix": "Add one synthetic test that asserts p against a hand-computed normal tail. Add a counterparties.windows test with a known five-weekday window. Add a read_funds fixture that pins the transfer-date sensitivity, the audit counts and active_weekdays. Or add a test that hashes evidence/fund-results.json from the pinned archive when data/ is present."
     },
     {
       "dimension": "usefulness",
-      "issue": "Coverage is two Ethereum BUIDL classes, 8.1% of the NBER May 4, 2026 universe. Keyless multichain history is unavailable, and a wider panel needs a keyed or paid historical provider.",
-      "fix": "Owner decision: authorize a keyed historical multichain source or accept the Ethereum scope as final.",
-      "owner": "rahil"
+      "owner": "rahil",
+      "issue": "Coverage is two Ethereum BUIDL classes, 8.1% of the NBER May 4, 2026 universe. Keyless multichain history is unavailable.",
+      "fix": "Owner decision: authorize a keyed historical multichain source, or accept the Ethereum scope as final."
     },
     {
       "dimension": "completeness",
+      "owner": "time",
       "issue": "A full calendar-2026 subsample needs December 2026 yields, macro data and onchain observations.",
-      "fix": "After December 31, 2026 data are published, follow the HANDOFF calendar-2026 commands (END, FOMC_DAYS add 2026-12-09, discover, macro, extend fund) and refresh the documented numbers.",
-      "owner": "time"
+      "fix": "After December 31, 2026 data are published, follow the HANDOFF calendar-2026 commands (END, add FOMC 2026-12-09, discover, macro, extend fund) and refresh the documented numbers."
     },
     {
       "dimension": "post_kit",
+      "owner": "rahil",
       "issue": "Visual approval of both cards and authorization to publish posts belong to the project owner.",
-      "fix": "Rahil reviews the exact card hashes in posts/DRAFTS.md and decides on posting.",
-      "owner": "rahil"
+      "fix": "Rahil reviews the exact card hashes in posts/DRAFTS.md and decides on posting."
     }
   ],
   "rahil_decisions": [
@@ -77,14 +77,12 @@
     "Visual approval of the cards and authorization to publish posts belong to the project owner."
   ],
   "verification": {
-    "environment": "Fresh local clone of 3bd67cb in ~/scratch, Python 3.13.15 venv, pip --only-binary=:all: -r requirements-figure.txt; the private provider archive (data/) copied from the working tree; heavy steps under the shared workload budget",
-    "tests": "32 tests OK (7.4 s)",
-    "fund_rebuild": "scripts.extend fund offline from the pinned archive (history digest checked by read_funds): evidence/fund-results.json and evidence/buidl-ethereum-daily.csv byte-identical",
-    "figures": "fund --check from the rebuild and stablecoin --check pass (20 words, 13.20:1); the fund PNG is byte-identical to evidence",
-    "check_estimates": "Fund 1,684 fits, max coefficient error 8.70e-10, max SE error 4.91e-08; the stablecoin half needs the live refetch, which was not rerun this round (round 3 ran it)",
-    "number_check": "Lede and table numbers checked against evidence/fund-results.json: -59.67 and -48.76 bp/$B (5.97 and 4.88 per $100M), adjusted difference 42.19 [9.88, 74.51] p=.0105, adjusted pooled -20.17 [-41.28, 0.94], gross SD 85.2 and adjusted SD 29.3 ($M, 88% variance drop), mapped shares 39.4% and 78.9%, and the redemption audit ($5.169B burned, $3.431B mapped, $425.0M overnight, 11 positive closes, $200M peak, zero ordering ambiguity). No mismatches",
-    "fifo_review": "redemption_lots sorts by (block, log index), rejects duplicates and overdrafts, and debits FIFO with partial-lot remainders kept at the front. Adjusted supply subtracts mapped direct balances plus mapped-origin pending lots. A mapped send therefore leaves adjusted supply unchanged, and the later burn lowers gross and pending together. Both series reconcile to the attributed flows in integer units at every close. Correct",
-    "mutation_probe": "15 single-line mutants; unit suite killed 10. Survivors: difference-score sign, asymmetric lower bound, FOMC window length, lead-placebo shift, partial-lot requeue position (plus untested audit lag). The evidence rebuild catches the first three. The requeue mutant leaves outputs byte-identical. All mutants reverted; both trees clean"
+    "environment": "Fresh local clone of cc5340a in ~/scratch, uv venv Python 3.14.8, uv pip install -r requirements-figure.txt (numpy 2.3.5, pandas 2.3.3 wheels); private archive data/ copied from the working tree; heavy steps under the shared workload budget",
+    "tests": "Ran 40 tests, OK (7.8 s)",
+    "fund_rebuild": "python -m scripts.extend fund --output rerun.json --daily-output daily.csv: rerun.json byte-identical to evidence/fund-results.json (so also equal after jq del .macro_input_sha256); daily.csv byte-identical to evidence/buidl-ethereum-daily.csv; 7 s",
+    "figures": "scripts.figure --kind fund --check and --kind stablecoin --check pass (20 words, 13.20:1)",
+    "number_check": "Against rerun.json: 2026 adjusted negative slope by month (August out -63.45 [-188.14, 61.23]; next-largest upper bounds -11.46 (2026-10) and -11.23 (2026-02)); gross 2026 maximum leave-out upper bound -25.32 (2026-06); full adjusted negative 0.67 [-2.00, 3.35] -> -0.07 [-0.34, 0.20] per $100M; outflow windows Aug 21/25/26/27 at -119.7/-119.8/-113.3/-98.3 $M, mostly 0xf8b2 (-100), next -31.3 (Oct 26). All printed values match. New finding: full adjusted, October 2025 left out, gives -15.56 [-30.07, -1.05]; full gross, October 2025 left out, gives -9.86 [-17.67, -2.06]. The daily CSV shows the $1.8B Anchorage balance step on 2025-10-13 with gross unchanged, and transfers.json shows 0x3a52/0x7492 -> 0xa38e -> 0x2004 that day",
+    "mutation_probe": "13 fresh single-line mutants; 5 killed, 8 survived (p formula, window start, transfer-date sensitivity, two audit fields, flow_sd ddof, hac_lags label, near-equivalent epsilon). All reverted; scratch clone and repo trees clean"
   },
   "history": [
     {
@@ -426,7 +424,81 @@
         "post_kit": 8,
         "code": 8
       },
-      "reviewed_at": "2026-11-28T19:21:41Z"
+      "reviewed_at": "2026-11-28T19:21:41Z",
+      "gaps": [
+        {
+          "dimension": "evidence",
+          "issue": "The lede, the 2026 results row and Draft 2 quote the reserve-adjusted 2026 day-10 outflow estimate, +4.88 bp per $100M [1.85, 7.90]. Its precision rests on one late-August 2026 episode. Across 2026 the largest adjusted five-weekday outflows are five overlapping windows ending August 21-27 (about -$98M to -$120M). The next largest is -$31M (October 26). In evidence/fund-results.json, leaving out August 2026 keeps the point estimate (-63.45 bp/$B, or +6.35 bp per $100M) but widens the interval to [-188.14, 61.23] bp/$B, which includes zero. RESULTS reports leave-one-month-out ranges for the signed difference and the pooled slope, but not for the negative slope that the headline quotes. The gross 2026 outflow slope is robust: its largest leave-out upper bound is -25.3 bp/$B.",
+          "fix": "Add a leave-one-month-out row for the positive and negative signed slopes to the calendar/influence table. Next to the 4.88 bp claim (README, RESULTS sign-asymmetry paragraph, Draft 2), state that the adjusted outflow estimate rests on one late-August ~$120M episode and that dropping August leaves the point estimate but makes the interval include zero. Name the addresses behind the August windows from the counterparty evidence.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "answer",
+          "issue": "The README lede gives the full-sample gross V and both 2026 outflow estimates. It omits the full-sample reserve-adjusted result, where the outflow association vanishes: 0.67 bp/$B [-2.00, 3.35], an implied -0.07 bp per $100M outflow, against -6.57 gross. The full-sample gross outflow association is therefore driven by mapped reserve moves, mainly Anchorage in October 2025. The card shows this as a zero diamond, but no prose in README or RESULTS gives the full-sample adjusted signed slopes. The sensitivity table reports only their difference, 5.12 [-1.66, 11.89].",
+          "fix": "Add one clause to the lede and the fund results row, for example: 'In the full sample, removing mapped reserves removes the outflow association (-0.07 bp per $100M outflow [-0.34, 0.20])'. Add the full-sample and 2026 adjusted signed slopes, not only their difference, to the sensitivity section.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "post_kit",
+          "issue": "Draft 2's heading, 'Removing mapped reserves cut the 2026 outflow estimate from 5.97 to 4.88 bp per $100M', presents a reduction between two heavily overlapping pointwise intervals ([3.87, 8.07] and [1.85, 7.90]) whose difference was never tested. The point the evidence supports is that the 2026 outflow association survives the reserve adjustment. The draft also omits the August dependence in the first gap.",
+          "fix": "Retitle Draft 2 around survival, for example: '2026 BUIDL outflows still preceded higher bill yields after removing mapped reserves'. Add a short qualifier that the adjusted estimate rests on one August episode, or quote only the gross estimate.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "code",
+          "issue": "Reviewer mutation probe: 15 single-line mutants of core calculations, 10 killed by the unit suite. Five survived. (1) The equality-difference score column (scores[:,0]-scores[:,1] changed to +) leaves the Wald test and the difference interval untested at unit level. (2) An asymmetric lower pointwise bound. (3) FOMC treatment-window length (rolling 6 changed to 5). (4) The lead-placebo shift (-16 changed to -15). (5) Re-queuing a partly consumed redemption lot at the back instead of the front. scripts.check_estimates and the byte-for-byte evidence rebuild catch mutants 1-3, but they are reproduction steps, not tests. Mutant 5 leaves the observed outputs byte-identical, consistent with the documented order invariance, but the mixed-sender FIFO unit test does not pin partial-lot order. The audit field max_mapped_lag_calendar_days is also untested (lag forced to 0 survives).",
+          "fix": "Add a synthetic test that checks the difference coefficient's SE against a hand-computed [1,-1] contrast and the pointwise interval symmetry. Add a test with a known FOMC date that pins the six-weekday window and the t+11..t+16 placebo alignment. Add a FIFO case where a partly consumed lot must be debited before a later lot. Assert the redemption audit lag fields.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "documentation",
+          "issue": "STATE, HANDOFF, DECISIONS, README and docs/README.md describe round 3 as the final assessment and the settlement repair as 'unscored under the three-round limit'. This round 4 review scores the repair, so those lines are now stale. scripts.check_estimates also exits with a raw FileNotFoundError traceback when the stablecoin refetch directory is absent. The README documents the order, but the script gives no clean message.",
+          "fix": "Update the score trend to 5 -> 6 -> 7 -> 8 with reviewed head 3bd67cb in STATE, HANDOFF, DECISIONS and both READMEs. In check_estimates, report a missing refetch with the command to run.",
+          "owner": "agent"
+        },
+        {
+          "dimension": "usefulness",
+          "issue": "Coverage is two Ethereum BUIDL classes, 8.1% of the NBER May 4, 2026 universe. Keyless multichain history is unavailable, and a wider panel needs a keyed or paid historical provider.",
+          "fix": "Owner decision: authorize a keyed historical multichain source or accept the Ethereum scope as final.",
+          "owner": "rahil"
+        },
+        {
+          "dimension": "completeness",
+          "issue": "A full calendar-2026 subsample needs December 2026 yields, macro data and onchain observations.",
+          "fix": "After December 31, 2026 data are published, follow the HANDOFF calendar-2026 commands (END, FOMC_DAYS add 2026-12-09, discover, macro, extend fund) and refresh the documented numbers.",
+          "owner": "time"
+        },
+        {
+          "dimension": "post_kit",
+          "issue": "Visual approval of both cards and authorization to publish posts belong to the project owner.",
+          "fix": "Rahil reviews the exact card hashes in posts/DRAFTS.md and decides on posting.",
+          "owner": "rahil"
+        }
+      ],
+      "reviewed_scope": "Settlement repair 1df2cb8 and recheck 3bd67cb at HEAD 3bd67cb: FIFO redemption-lot code, adjusted treatment, docs, drafts, cards, tests; offline rebuild from the pinned private archive"
+    },
+    {
+      "round": 5,
+      "overall": 7,
+      "head": "cc5340a9dd84f688af04b9511716c5d06edeba52",
+      "scores": {
+        "answer": 7,
+        "evidence": 7,
+        "reproducibility": 10,
+        "usefulness": 9,
+        "completeness": 10,
+        "documentation": 8,
+        "post_kit": 7,
+        "code": 8
+      },
+      "reviewed_at": "2026-11-28T20:45:37Z"
     }
-  ]
+  ],
+  "round4_gap_status": {
+    "evidence (August dependence of +4.88 bp)": "closed: README, RESULTS, HANDOFF and Draft 2 state it, with positive and negative leave-out rows and an outflow-window table. Numbers verified: -63.45 [-188.14, 61.23]; every other month's upper bound is <= -11.23; the gross maximum upper bound is -25.32 (2026-06)",
+    "answer (full-sample adjusted null)": "closed as asked, but the requested wording overclaims (see the new answer and evidence gaps)",
+    "post_kit (Draft 2 retitle)": "closed: retitled around survival, August qualifier added",
+    "code (five surviving mutants + lag audit)": "closed: all seven re-run mutants are killed by the new tests",
+    "documentation (stale round-3 language, check_estimates traceback)": "closed in STATE, HANDOFF, DECISIONS, README and docs/README. check_estimates exits with the command to run. ROADMAP is newly stale"
+  }
 }
