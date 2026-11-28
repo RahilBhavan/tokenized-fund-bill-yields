@@ -1,5 +1,62 @@
 # Quality review
 
+## Round 6: November 28, 2026 UTC
+
+This independent review covers HEAD `7c0abc454ad52877ae3f21fce8c4c8954b01e420`, the round-5 repair. It scores against rubric v1. The overall score is the lowest dimension. Owner-only and date-bound work does not lower a score. Reviewer: `claude-opus-5-5` (the builder is GPT-6.2 Sol).
+
+| Answer | Evidence | Reproducibility | Usefulness | Completeness | Documentation | Post kit | Code | **Overall (min)** |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 8 | 10 | 9 | 10 | 9 | 7 | 8 | **7** |
+
+The round-5 overclaim is gone, and every printed number I checked is right. The score stays at 7 for two reasons. The lede is now too dense to read in 10 seconds. It also treats the October 2025 leave-out as the corrected full-sample estimate without saying that this is the one deletion out of 33 that moves the estimate. Draft 2 got denser too.
+
+### Independent rerun
+
+| Check | Result |
+|---|---|
+| `python -m unittest discover -s tests` (fresh clone, uv venv Python 3.14) | **50 tests OK** |
+| `scripts.extend fund` offline from the pinned archive, outputs to scratch | Daily CSV **byte-identical**. `fund-results.json` identical after `del(.macro_input_sha256)` |
+| `python -m scripts.leave_out` | Matches the README, the RESULTS month-dependence table and Draft 2. The 2025-10-12 to 10-13 closes show a gross change of +$0.0M and an Anchorage change of +$1,799.1M |
+| `scripts.figure --kind fund/stablecoin --check` | Both pass. The fund PNG hash `c1074338…` equals the evidence file |
+| `scripts/mutation_probe.py` (venv interpreter) | 23/23 killed |
+| 14 fresh single-line mutants of my own | 7 killed. One survivor (bridge sign) is equivalent on the pinned data |
+
+These checked out against the JSON: 2026 day-10 negative slopes −59.67 [−80.68, −38.66] gross and −48.76 [−79.03, −18.49] adjusted (5.97 and 4.88 bp per $100M); full gross +7.18 / −6.57; the pooled −1.31 and −20.17; ex-October −15.56 [−30.07, −1.05] adjusted and −9.86 [−17.67, −2.06] gross; the flow SD of 85.2 to 29.3 $M (an 88% variance drop); the mapped shares of 39.4% and 78.9%; and the NBER share of 8.13%.
+
+Reviewer note: my first mutant pass called `realpath` on the venv interpreter. That resolved to system Python without numpy, so every mutant "died" from an ImportError. I discarded that pass and reran with the venv path. `mutation_probe.py` uses `sys.executable`, so it gives a true result only when launched with the venv interpreter.
+
+### Is leaving out October 2025 cherry-picking?
+
+I recomputed the systematic leave-one-month-out from `leave_one_month_out.by_month`, looking at the day-10 negative slope:
+
+| Sample, treatment | Deletions | Interval excludes zero | Extreme deletion |
+|---|---:|---:|---|
+| Full, gross | 33 | 33 | 2025-10 (−9.86) |
+| Full, adjusted | 33 | **1** (2025-10 only) | 2025-10 (−15.56); next is 2025-04 at +0.23 |
+| 2026, gross | 11 | 11 | 2026-08 |
+| 2026, adjusted | 11 | 10 | 2026-08 is the only exception |
+
+There is a mechanism behind choosing October: a $1.8B transfer into Anchorage that minted and burned nothing, which the adjusted series books as an outflow. RESULTS also shows the full range (adjusted negative-slope range [−15.56, 1.60]). So this is not a hidden cherry-pick. Still, the lede presents the extreme of 33 deletions, with a marginal lower bound of +0.10, as the alternative estimate. It never says that the other 32 deletions keep the near-zero estimate. The honest summary: the full-sample adjusted estimate is near zero unless October 2025 is dropped, and October holds a non-redemption transfer. The rule-based fix is a mint/burn-only adjusted sensitivity, which is still not built.
+
+### Round-5 gaps
+
+| Gap | Status |
+|---|---|
+| Answer: "removes the full-sample outflow association" overclaim | **Closed.** Withdrawn everywhere. A new framing gap is logged below |
+| Evidence: "driven by mapped reserve moves" | **Closed.** Deleted. Ex-October gross +0.99 [+0.21, +1.77] is reported |
+| Post kit: Draft 2 repeats the claim, drops the unit and is dense | **Partly.** The claim is qualified. The draft now has eight estimates, and the last sentence drops "per $100M" again |
+| Documentation: ROADMAP stale; "keeps the point estimate" | **Closed** |
+| Code: 8 surviving mutants | **Closed** for those 8. A fresh probe killed 7 of 13 non-equivalent mutants |
+
+### Remaining agent gaps
+
+1. **Answer.** Cut the lede to three sentences. Say that the full-sample adjusted estimate is near zero in 32 of 33 single-month deletions, and that only dropping October 2025 gives +1.56 [+0.10, +3.01]. Move the gross ex-October figure to RESULTS.
+2. **Post kit.** End Draft 2 after the August sentence and keep at most three numbers in its alt text.
+3. **Code.** Add a golden test that runs the offline rebuild against `evidence/` when `data/` is present. Add unit cases for the trim cutoff, the NBER share denominator, ambiguous-day counting and the `slope_range` month labels. Each of these survived a fresh mutant.
+4. **Evidence.** Build the mint/burn-only (reserve-transfer-netted) adjusted sensitivity so the October transfer is handled by rule, not by calendar month.
+
+Rahil: card approval, posting, and whether to buy multichain coverage. Time: the calendar-2026 rerun after December 31.
+
 ## Round 5: November 28, 2026 UTC
 
 This independent review covers HEAD `cc5340a9dd84f688af04b9511716c5d06edeba52`: the round-4 repair (`e2bbb13`) and the numpy/pandas pin bump (`cc5340a`). It scores against rubric v1. The overall score is the lowest dimension. Owner-only and date-bound work does not lower a score. Reviewer: `claude-opus-5-5` (Claude family). Builder: GPT-6.2 Sol. [Scores and gaps](../QUALITY.json)
