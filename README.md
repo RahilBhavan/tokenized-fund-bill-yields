@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-The data cannot tell whether Ethereum BUIDL flows move 3-month T-bill yields: with mapped reserve holdings subtracted, the full-sample outflow estimate is near zero (−0.07 bp per $100M of outflow). That near-zero figure rests on one $1.8B transfer into Anchorage on October 13, 2025, which minted and burned nothing but which the adjustment counts as an outflow. As a sensitivity, not a corrected estimate, leaving out October 2025 gives +1.56 bp [+0.10, +3.01], a lower bound barely above zero, and it is the only one of the 33 single-month deletions that moves the adjusted estimate away from zero (`python -m scripts.leave_out` prints the count). [Results](docs/RESULTS.md#month-dependence-of-the-outflow-estimates)
+The data cannot tell whether Ethereum BUIDL flows move 3-month T-bill yields. Outflows preceded slightly higher yields (about +1.5 bp per $100M once transfers into reserve wallets are removed by rule, lower bound barely above zero), but inflows preceded higher yields too, so the association does not identify a price effect (`python -m scripts.leave_out` prints the sensitivities and deletion counts). [Results](docs/RESULTS.md#month-dependence-of-the-outflow-estimates)
 
 ![Day-10 conditional 3-month yield estimates per $100M of Ethereum BUIDL flow. In 2026, gross and reserve-adjusted outflows correspond to rises of 5.97 and 4.88 bp, respectively. Whiskers show pointwise 95% intervals.](evidence/fund-yield-response.png)
 

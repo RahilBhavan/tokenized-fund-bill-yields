@@ -14,9 +14,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 P, D, E = "scripts/projections.py", "scripts/fund_diagnostics.py", "scripts/extend.py"
-L = "scripts/leave_out.py"
+L, F, S, FS = "scripts/leave_out.py", "scripts/figure.py", "scripts/snapshot.py", "scripts/fund_snapshot.py"
 # (name, file, old text, new text, group)
 MUTANTS = [
+    ("figure word limit > 20 to > 21", F, "if words > 20:", "if words > 21:", "r7"),
+    ("figure contrast < 4.5 to < 1.0", F, "if contrast < 4.5:", "if contrast < 1.0:", "r7"),
+    ("figure clipped upper bound dropped", F, "if bounds[0] < x_min or bounds[1] > x_max:", "if bounds[0] < x_min:", "r7"),
+    ("snapshot HTTP status != 200 dropped", S, 'if record.get("url") != url or record.get("http_status") != 200:', 'if record.get("url") != url:', "r7"),
+    ("fund_snapshot UTC day cutoff > to >=", FS, 'if int(current["timestamp"], 16) > cutoff:', 'if int(current["timestamp"], 16) >= cutoff:', "r7"),
+    ("HAC df guard <= to <", P, "if len(score) <= max(k, lags):", "if len(score) < max(k, lags):", "r7"),
+    ("leave_out counterparty slice [:2] to [:1]", L, 'for entry in top["counterparties"][:2]:', 'for entry in top["counterparties"][:1]:', "r7"),
+    ("same_day_wallet_subtraction drops mapped", E, '"same_day_wallet_subtraction": observed["supply"] - mapped,', '"same_day_wallet_subtraction": observed["supply"],', "r7"),
     ("trim cutoff quantile .99 to .98", E, "quantile(0.99) if trim", "quantile(0.98) if trim", "r6"),
     ("trim keeps rows strictly below the cutoff", E, 'frame["flow"].abs() <= cutoff', 'frame["flow"].abs() < cutoff', "r6"),
     ("NBER share denominator 15.6e9 to 15.0e9", E, '"gross"] / 15.6e9)', '"gross"] / 15.0e9)', "r6"),
@@ -80,7 +88,7 @@ def main(only=None, repo=ROOT):
             run = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
                                  cwd=work, capture_output=True, text=True)
             results.append((name, group, "killed" if run.returncode else "SURVIVED"))
-    for group in ("r6", "r5", "r4", "x"):
+    for group in ("r7", "r6", "r5", "r4", "x"):
         rows = [r for r in results if r[1] == group]
         if rows:
             print(f"group {group}: killed {sum(r[2] == 'killed' for r in rows)}/{len(rows)}")
@@ -91,5 +99,5 @@ def main(only=None, repo=ROOT):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=("r6", "r5", "r4", "x"))
+    parser.add_argument("--only", choices=("r7", "r6", "r5", "r4", "x"))
     sys.exit(main(parser.parse_args().only))
