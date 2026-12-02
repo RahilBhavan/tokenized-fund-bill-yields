@@ -24,7 +24,7 @@ def excluding_zero(coefficient):
 def deletion_counts(results):
     """Count single-month deletions whose day-10 negative-slope (outflow) interval excludes zero.
 
-    Returns {(sample, key): (months deleted, months whose deletion excludes zero, those months, all months excluded zero)}."""
+    Returns {(sample, key): (months deleted, months whose deletion excludes zero, those months)}."""
     counts = {}
     for sample in ("full", "2026"):
         diagnostics = results["samples"][sample]["exploratory_day10"]

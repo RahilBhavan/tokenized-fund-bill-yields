@@ -16,9 +16,9 @@ Attach [The yield dip is uncertain](../evidence/stablecoin-yield-response.png).
 
 The 3-month yield estimate per $3.5B of stablecoin flow is about −3.5 bp at day 10. The simultaneous 95% interval spans zero at every horizon from impact through day 40. The diamond marks the modified impact controls.
 
-## 2026 BUIDL outflows still preceded higher bill yields after removing mapped reserves
+## 2026 BUIDL outflows preceded higher bill yields
 
-Through Nov. 24, 2026, a $100M Ethereum BUIDL outflow was associated with 5.97 bp higher 3-month yields after 10 weekdays [3.87, 8.07]. After removing mapped stablecoin reserves, it was still 4.88 bp [1.85, 7.90]. Both intervals are pointwise 95%. The adjusted estimate rests on one late-August episode of about $100M–$120M in outflows: leaving August out gives 6.35 bp per $100M [−6.12, 18.81], which includes zero.
+Through Nov. 24, 2026, a $100M gross Ethereum BUIDL outflow was associated with 5.97 bp higher 3-month yields after 10 weekdays, a gross result that survives every single-month deletion. Removing mapped stablecoin reserves leaves a reserve-adjusted estimate that depends on one late-August episode and no longer excludes zero without August.
 
 [2026 estimates](https://github.com/RahilBhavan/tokenized-fund-bill-yields/blob/main/docs/RESULTS.md#sign-asymmetry-test)
 
